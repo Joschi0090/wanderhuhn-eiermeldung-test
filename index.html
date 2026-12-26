@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#e3973d"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Eiermeldung">
+<title>TEST · Wanderhuhn · Eiermeldung</title>
+<style>
+:root{--bg:#f4efe6;--card:#fff;--ink:#211c17;--ink2:#6c6255;--muted:#988d7c;--line:#e7dfd1;
+--orange:#e3973d;--orangedk:#c2762a;--orangebg:#fbeede;--green:#2f9e63;--greendk:#24784b;--greenbg:#e6f4ec;
+--shadow:0 10px 30px rgba(70,50,20,.10);--acc:var(--orange);--accdk:var(--orangedk);--accbg:var(--orangebg);}
+body.final{--acc:var(--green);--accdk:var(--greendk);--accbg:var(--greenbg);}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center}
+.app{width:100%;max-width:460px;min-height:100%;padding-bottom:112px}
+.draft{position:sticky;top:0;z-index:40;background:#7b2fa0;color:#fff;font-size:11.5px;font-weight:700;text-align:center;padding:6px}
+header{padding:18px 22px 6px;display:flex;align-items:center;gap:13px}
+.logo{width:44px;height:44px;border-radius:13px;flex:0 0 auto;background:radial-gradient(circle at 32% 30%,#fff 0 16%,transparent 17%),linear-gradient(150deg,#f7b25c,var(--orangedk));box-shadow:0 6px 16px rgba(227,151,61,.32)}
+.htxt .t{font-weight:800;font-size:18px;letter-spacing:-.3px}.htxt .s{color:var(--muted);font-size:12.5px}
+.hello{margin:12px 18px 4px;background:linear-gradient(160deg,#fff,#fbf7f0);border:1px solid var(--line);border-radius:20px;padding:16px 20px;box-shadow:var(--shadow)}
+.hello .chg{float:right;color:var(--acc);font-size:12.5px;font-weight:800;text-decoration:none;margin-top:3px}
+.hello .hi{font-size:21px;font-weight:800;letter-spacing:-.4px}
+.hello .kw{display:inline-flex;margin-top:8px;background:var(--accbg);color:var(--accdk);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+.sec{margin:16px 18px 0}
+.sec>.lbl{font-size:12.5px;font-weight:750;letter-spacing:.3px;text-transform:uppercase;color:var(--muted);margin:0 4px 9px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec>.lbl .sub{text-transform:none;letter-spacing:0;font-weight:600;font-size:11.5px}
+.pscard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.psrow{display:flex;align-items:center;gap:10px}
+.psic{width:34px;height:34px;border-radius:10px;background:var(--accbg);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+.pscard select{flex:1;min-width:0;height:50px;border:1.5px solid var(--line);border-radius:12px;background:#faf7f1;font-size:16px;font-weight:750;font-family:inherit;color:var(--ink);padding:0 10px}
+.pscard select:focus{outline:2px solid var(--acc);background:#fff}
+.pshint{color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.4}
+.pshint b{color:var(--ink2)} .warnps{color:var(--orangedk);font-weight:800}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;background:#ece3d6;border-radius:16px;padding:6px}
+.seg button{height:56px;border:none;border-radius:12px;background:transparent;font-size:15px;font-weight:800;color:var(--ink2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.seg button small{font-weight:600;font-size:11px;opacity:.75}
+.seg button.on{background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+.seg button.on.pg{color:var(--orangedk)} .seg button.on.fi{color:var(--greendk)} .seg button.on.pkb{color:var(--blue,#3f5f80)}
+body.pkmode .app>.sec:not(.keep),body.pkmode .bar{display:none!important}
+#pkSec{display:none}body.pkmode #pkSec{display:block}
+#pkSel{width:100%;height:46px;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:0 12px;font-size:15px;font-weight:700;font-family:inherit}
+@media print{body.pkmode .draft,body.pkmode header,body.pkmode .hello,body.pkmode .stat,body.pkmode .app>.sec.keep:not(#pkSec),body.pkmode #pkSel,body.pkmode .pkbtn{display:none!important}}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:6px}
+.dot.o{background:var(--orange)} .dot.g{background:var(--green)}
+.segHint{color:var(--muted);font-size:12px;margin:8px 4px 0;line-height:1.4}
+.wk{display:flex;flex-direction:column;gap:8px}
+.wkrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.wkrow .d{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12.5px;flex:0 0 auto}
+.wkrow .d.o{background:var(--orangebg);color:var(--orangedk)} .wkrow .d.g{background:var(--greenbg);color:var(--greendk)}
+.wkrow .vv{flex:1;font-size:14px;font-weight:650}
+.st{font-size:10px;font-weight:800;border-radius:999px;padding:3px 8px;text-transform:uppercase;letter-spacing:.4px}
+.st.o{background:var(--orangebg);color:var(--orangedk)} .st.g{background:var(--greenbg);color:var(--greendk)}
+.wkrow .ed{color:var(--acc);font-weight:800;font-size:13px;cursor:pointer;background:none;border:none;padding:6px 2px}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.day{height:58px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700}
+.day .dn{font-size:10px;color:var(--muted);font-weight:600}
+.wklbl{font-size:11.5px;font-weight:750;color:var(--muted);margin:8px 2px 6px}
+/* Korrektur vergangener Liefertage (Jasmin 09.12.2026): nur bei Liefermenge */
+#wk0,#days0,#bueroBox{display:none} body.final #wk0{display:block} body.final #days0{display:grid} body.final.buero #bueroBox{display:flex}
+#days0 .day{border-style:dashed}#days0 .day.on{border-style:solid}
+#bueroBox{align-items:center;gap:8px;margin-top:8px;padding:8px 10px;border-radius:12px;background:#fff4d6;border:1.5px solid #e0b400;font-size:13px;font-weight:750}
+#bueroBox input{flex:1;height:40px;border:1.5px solid #c9b98f;border-radius:10px;padding:0 8px;font-size:15px;font-family:inherit}
+.buetog{margin-top:8px;background:none;border:1.5px dashed #cdbfa8;border-radius:12px;width:100%;padding:8px;font-weight:750;font-size:13px;color:var(--ink2);cursor:pointer}
+body.buero .buetog{background:#211c17;color:#fff;border-style:solid;border-color:#211c17}
+.day.on{background:var(--acc);border-color:var(--acc);color:#fff}.day.on .dn{color:rgba(255,255,255,.85)}
+.stall{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.stallHead{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.stallHead .ic{width:32px;height:32px;border-radius:9px;background:var(--accbg);color:var(--accdk);display:grid;place-items:center;font-size:13px;font-weight:800}
+.stallHead .nm{font-weight:750;font-size:15.5px}
+.stallHead .cap{margin-left:auto;color:var(--muted);font-size:11.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fld .fl{font-size:11.5px;font-weight:700;color:var(--ink2);margin:0 0 5px 2px}
+.fld input{width:100%;height:52px;border:1.5px solid var(--line);background:#faf7f1;border-radius:13px;text-align:center;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.fld input:focus{outline:2px solid var(--acc);background:#fff}
+.fld input::placeholder{color:#cbbfab}
+.amt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.amt .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.amt .em{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:19px}
+.amt.p .em{background:var(--orangebg)} .amt.w .em{background:#e9f2e4}
+.amt .nm{font-weight:750;font-size:16px}.amt .hint{color:var(--muted);font-size:11.5px}
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;gap:10px;align-items:center}
+.stepper button{height:56px;border-radius:14px;border:1.5px solid var(--line);background:#faf6ef;font-size:27px;color:var(--accdk);cursor:pointer;line-height:1}
+.stepper input{width:100%;height:58px;border:none;background:#f7f2e9;border-radius:14px;text-align:center;font-size:29px;font-weight:800;font-variant-numeric:tabular-nums}
+.stepper input:focus{outline:2px solid var(--acc);background:#fff}
+.sum{background:var(--accbg);border:1.5px solid var(--acc);border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:12px}
+.sum .lb{font-size:12px;font-weight:800;color:var(--accdk);text-transform:uppercase;letter-spacing:.4px}
+.sum .note{font-size:11px;color:var(--accdk);opacity:.85;margin-top:3px;font-weight:600}
+.sum .vals{margin-left:auto;font-size:16px;font-weight:800}
+.mhd{background:var(--card);border:1.5px solid var(--green);border-radius:18px;padding:14px 16px 16px;box-shadow:var(--shadow)}
+.mhd .top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.mhd .em{width:32px;height:32px;border-radius:9px;background:var(--greenbg);display:grid;place-items:center;font-size:16px}
+.mhd .nm{font-weight:750;font-size:15.5px}
+.mhd input[type=date]{width:100%;height:52px;border:1.5px solid var(--line);background:#faf7f1;border-radius:13px;padding:0 14px;font-size:17px;font-weight:700;font-family:inherit}
+.mhd .hint{color:var(--muted);font-size:11.5px;margin-top:8px;line-height:1.45}
+.mhdz{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
+/* Legeperiode (Jasmin 02.12.2026): Pflicht bei der finalen Liefermenge, MHD = 1. Tag + 28 Tage */
+.lpz{display:none;grid-template-columns:1fr 1fr;gap:4px 8px;margin:10px 0 4px}
+.lpz{display:grid}   /* Legeperiode auch bei der Prognose Pflicht (Jasmin 09.12.2026) */
+.lpz .lpt{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--ink2)}
+.lpz label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;font-weight:700;color:var(--muted);min-width:0}
+.lpz input{width:100%;min-width:0;box-sizing:border-box;height:42px;border:1.5px solid #c9b98f;border-radius:10px;padding:0 8px;font-size:15px;font-weight:700;font-family:inherit;background:#fffdf6}
+.lpz .lph{grid-column:1/-1;font-size:11.5px;font-weight:600;color:var(--muted)}
+#mhd,input[data-f="d"]{background:#eef3ea!important;color:#1f6b45}
+.mhdz .zk{display:flex;justify-content:space-between;align-items:center;font-weight:750;font-size:13.5px;margin-bottom:8px}
+.mhdz .zk button{border:0;background:none;color:#9a3324;font-weight:700;font-size:12.5px;cursor:pointer}
+.mhdz .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mhdz .duo input{width:100%;height:44px;border:1.5px solid var(--line);background:#faf7f1;border-radius:11px;padding:0 10px;font-size:16px;font-weight:700;font-family:inherit}
+.mhdz .duo .fl{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.mhdadd{width:100%;margin-top:16px;height:44px;border:1.5px dashed var(--acc);background:var(--accbg);color:var(--accdk);border-radius:12px;font-weight:750;font-size:14px;cursor:pointer;font-family:inherit}
+.mhdsum{margin-top:10px;font-size:12.5px;font-weight:650}
+.blkh{display:flex;align-items:center;gap:10px;background:var(--accbg);border:1.5px solid var(--acc);border-radius:14px;padding:8px 10px 8px 14px;margin-bottom:12px}
+.blkh .bt{font-weight:800;font-size:14px;color:var(--accdk);white-space:nowrap}
+.blkh input[type=date]{flex:1;min-width:0;height:42px;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:0 10px;font-size:15px;font-weight:700;font-family:inherit}
+.blkh .x{border:0;background:none;color:#9a3324;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.blkbox,.blk2{border:2px solid var(--acc);border-radius:20px;padding:10px 10px 2px;background:rgba(232,150,58,.05)}
+body.final .blkbox,body.final .blk2{background:rgba(47,158,99,.04)}
+.blk2{margin-top:16px}
+.blkbox .stall,.blk2 .stall{box-shadow:none}
+.tag{display:inline-block;background:#fff4e2;color:#8a5a1c;border:1px solid #eddcc0;border-radius:999px;padding:2px 8px;font-size:10.5px;font-weight:800;margin-left:6px}
+.bar{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(244,239,230,0),var(--bg) 34%)}
+.bar .inner{width:100%;max-width:424px}
+.send{width:100%;height:60px;border:none;border-radius:18px;background:var(--acc);color:#fff;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.done{position:fixed;inset:0;background:linear-gradient(180deg,#fff,var(--bg));z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.done.show{display:flex;animation:fade .3s ease}@keyframes fade{from{opacity:0}to{opacity:1}}
+.check{width:92px;height:92px;border-radius:50%;background:var(--accbg);display:grid;place-items:center;margin-bottom:16px;animation:pop .45s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes pop{0%{transform:scale(.3);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.check svg{width:50px;height:50px}.check svg path{stroke:var(--accdk);stroke-width:8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h2{font-size:23px;font-weight:820}
+.done .badge{display:inline-block;margin-top:9px;background:var(--accbg);color:var(--accdk);border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:800;text-transform:uppercase}
+.done .card{margin:14px 0 6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);min-width:275px}
+.done .r{display:flex;justify-content:space-between;gap:20px;padding:6px 0;font-size:14.5px}
+.done .r+.r{border-top:1px solid var(--line)}.done .r .k{color:var(--ink2)}
+.done .stbx{padding-bottom:2px}
+.done .stb{text-align:left;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 8px;background:#fff}
+.done .sth{font-weight:800;font-size:15px;margin-bottom:3px}.done .sto{color:#1f6b45}
+.done .sta{font-size:14.5px;padding:2px 0}
+.done .msg{color:var(--ink2);font-size:13px;margin:10px 0 20px;max-width:31ch;line-height:1.5}
+.btn2{height:50px;padding:0 22px;border-radius:14px;font-size:15px;font-weight:750;cursor:pointer;border:1.5px solid var(--line);background:#fff}
+.btn2.pri{background:var(--acc);border-color:var(--acc);color:#fff}.acts{display:flex;gap:10px}
+.pick{position:fixed;inset:0;background:rgba(30,24,18,.5);z-index:70;display:none;align-items:flex-end;justify-content:center}
+.pick.show{display:flex;animation:fade .25s ease}
+.pick .sheet{background:#fff;width:100%;max-width:460px;border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:84vh;overflow:auto}
+.pick h3{font-size:19px;font-weight:800;margin-bottom:3px}.pick p{color:var(--ink2);font-size:13px;margin-bottom:12px}
+.pick .grp{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:12px 2px 6px}
+.pick .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pick .grid button{min-height:52px;border-radius:13px;border:1.5px solid var(--line);background:#faf6ef;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
+.pick .grid button small{font-weight:600;font-size:10.5px;color:var(--muted)}
+.pick .grid button.on{border-color:var(--acc);background:var(--accbg)}
+.vpcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.vprow{display:grid;grid-template-columns:96px 1fr 1fr;gap:9px;align-items:center;margin-bottom:9px}
+.vprow:last-child{margin-bottom:0}
+.vprow .pl{font-weight:750;font-size:14px}
+.vpf{position:relative}
+.vpf label{position:absolute;top:-7px;left:9px;background:var(--card);padding:0 5px;font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.vpf input{width:100%;height:46px;border:1.5px solid var(--line);background:#faf7f1;border-radius:11px;text-align:center;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.vpf input:focus{outline:2px solid var(--acc);background:#fff}
+.vpf input::placeholder{color:#cbbfab}
+.vpedit{display:flex;flex-direction:column;gap:8px;margin-bottom:4px}
+.vpe{display:grid;grid-template-columns:1fr 42px 48px 42px;gap:8px;align-items:center}
+.vpe .nm{font-weight:700;font-size:13.5px}
+.vpe button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:#faf6ef;font-size:19px;color:var(--accdk);cursor:pointer;line-height:1}
+.vpe button:active{background:#f0e6d5}
+.vpe .cnt{height:40px;border:1.5px solid var(--line);border-radius:10px;background:#f7f2e9;display:grid;place-items:center;font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.vphead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.vphead .tt{font-weight:800;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
+.vplink{background:none;border:none;color:var(--acc);font-weight:800;font-size:12.5px;cursor:pointer;padding:4px 2px}
+.vprow2{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+.vprow2:last-child{border-bottom:none}
+.vprow2 .pl{font-weight:750;font-size:14.5px;display:flex;flex-direction:column}
+.vprow2 .pl small{font-weight:600;font-size:11px;color:var(--muted);margin-top:2px}
+.vprow2 .vpv{margin-left:auto;text-align:right;font-size:14px;font-weight:650;color:var(--ink2)}
+.vprow2 .vpv b{color:var(--ink);font-size:17px}
+.vprow2 .rst{display:block;font-size:11px;font-weight:800;color:#c25a3a;margin-top:2px}
+.vprow2 .ok{display:block;font-size:11px;font-weight:800;color:var(--greendk);margin-top:2px}
+.vpcalc{margin-top:10px;background:var(--accbg);border:1.5px solid var(--acc);border-radius:14px;padding:11px 14px;font-size:13px;font-weight:700;color:var(--accdk);line-height:1.5}
+.vpcalc b{color:var(--ink)} .vpcalc .neg{color:#c25a3a}
+.vpnote{color:var(--muted);font-size:11px;margin-top:7px;line-height:1.4}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:18px;line-height:1.5}
+
+.vk{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.vk .vkh{display:flex;justify-content:space-between;align-items:center;font-weight:750;font-size:14px}
+.vk .vkt{color:var(--ink2);font-size:12px;margin-top:4px;line-height:1.45}
+.vk .vkw{color:#9a3324;font-size:12.5px;margin-top:8px;line-height:1.45}
+.vk .vkrow{margin-top:10px}.vk .vkrow .sn{font-size:12.5px;font-weight:750;color:var(--ink2);margin-bottom:6px}
+.vk .vkg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.vk .vkgt{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;border-radius:6px;padding:3px 8px;margin:8px 0 5px}
+.vk .vkg label{display:flex;flex-direction:column;font-size:11px;color:var(--ink2);font-weight:700;gap:3px}
+.vk .vkg input{height:42px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-size:16px;font-weight:750;width:100%;background:#fbf8f2}
+.vktog{background:none;border:1.5px dashed #cdbfa8;border-radius:14px;width:100%;padding:12px;font-weight:750;color:var(--ink2);font-size:14px;cursor:pointer}
+.vkx{background:none;border:none;color:#9a3324;font-weight:750;font-size:13px;cursor:pointer}
+.sperre{margin-top:8px;background:#fff4e0;border:1px solid #f0c98a;color:#7a4e0e;border-radius:12px;padding:9px 12px;font-size:12.5px;line-height:1.45}
+.stat{margin:10px 18px 0;display:flex;flex-direction:column;gap:6px}.stat:empty{display:none}
+.si{border-radius:12px;padding:9px 12px;font-size:13px;line-height:1.4;border:1px solid}
+.si.o{background:#fff4e0;border-color:#f0c98a;color:#7a4e0e}.si.g{background:#e4f2ea;border-color:#b9dcc7;color:#1f6b45}.si.r{background:#fbe9e6;border-color:#efc2ba;color:#9a3324}
+.master{display:none;max-width:720px;margin:0 auto;padding:22px 16px 60px}
+body.ismaster .app,body.ismaster .bar{display:none!important}body.ismaster .master{display:block}
+.pack{display:none;max-width:760px;margin:0 auto;padding:22px 16px 60px}body.ispack .app,body.ispack .bar{display:none!important}body.ispack .pack{display:block}
+.pack h1{font-size:24px;margin:2px 0 4px}.pack .pt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--acc)}
+.pday{margin-top:18px;font-weight:800;font-size:15px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.prow{background:var(--card);border:1px solid var(--line);border-left:5px solid #e8963a;border-radius:14px;padding:10px 12px;margin-top:8px}
+.prow.fin{border-left-color:#2f9e63}.prow .h{display:flex;justify-content:space-between;gap:8px;font-weight:750}
+.prow .m{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.45}.prow .ov{font-weight:800;color:#1f6b45}
+.pday{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pdp{font:inherit;font-size:12px;font-weight:750;border:1.5px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;cursor:pointer;color:var(--ink);white-space:nowrap}
+@media print{body.printone .pgrp:not(.printme){display:none!important}.pdp{display:none!important}}
+@media print{body.ispack{background:#fff}.pack{max-width:none;padding:0}.pkbtn{display:none!important}.prow{break-inside:avoid;border-left-width:3px}}
+.pkbtn{margin-top:10px;height:40px;padding:0 16px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-weight:750;font-family:inherit;cursor:pointer}
+.pk{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-weight:700;text-decoration:none;color:var(--ink)}
+.master .mk{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#b9701f}
+.master h1{font-size:24px;margin:4px 0 4px;letter-spacing:-.4px}.master .msub{color:var(--ink2);font-size:13px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:0 6px 18px rgba(70,50,20,.06)}
+.mcard .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.mcard .who{font-weight:800;font-size:17px}.mcard .when{font-size:12px;color:var(--muted)}
+.mcard .chg{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:10px 0 12px;font-size:14px}
+.mcard .chg .k{color:var(--ink2)}.mcard .old{text-decoration:line-through;color:var(--muted);margin-right:8px}.mcard .new{font-weight:800;color:#b9701f}
+.mcard .acts{display:flex;gap:8px}
+.mbtn{flex:1;height:48px;border-radius:12px;font-weight:800;font-size:15px;border:none;cursor:pointer}
+.mbtn.ok{background:#2f9e63;color:#fff}.mbtn.no{background:#fff;border:1.5px solid #e2b7ae;color:#9a3324}.mbtn:disabled{opacity:.5}
+.mempty{background:#e4f2ea;border:1px solid #b9dcc7;color:#1f6b45;border-radius:14px;padding:14px 16px;margin-top:14px;font-weight:700}
+.mlog{margin-top:26px}.mlog .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-top:1px solid var(--line)}
+.pinbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.pinbox input{width:100%;height:52px;font-size:24px;text-align:center;letter-spacing:8px;border:1.5px solid var(--line);border-radius:12px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;font-size:13px;background:#fff;margin:0 6px 6px 0;cursor:pointer;user-select:none}
+.chip.on{background:#fbe7e4;border-color:#e2a59b;color:#9a3324}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 8px}
+.seg3 button{height:40px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-weight:750;font-size:13px;cursor:pointer}
+.seg3 button.on{background:#211c17;color:#fff;border-color:#211c17}
+.matbtn{width:100%;height:46px;border-radius:12px;border:none;background:#9a3324;color:#fff;font-weight:800;font-size:15px;margin-top:8px;cursor:pointer}.matbtn:disabled{opacity:.5}
+.vbgt{margin:12px 0 4px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.vbr{display:grid;grid-template-columns:1fr 96px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #f0e8da}
+.vbr .an{font-size:13.5px;font-weight:700;line-height:1.25}.vbr .an small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;margin-top:1px}
+.vbr input{height:42px;width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-size:16px;font-weight:750;background:#fbf8f2}
+.vbr.on input{border-color:#1f6b45;background:#eef6ef}
+.vbo{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid #f0e8da}
+.vbo .an{font-size:13.5px;font-weight:700;line-height:1.25}.vbo .an small{display:block;font-weight:600;color:var(--muted);font-size:11.5px;margin-top:2px}
+.vbo button{height:40px;padding:0 12px;border-radius:10px;border:none;background:#1f6b45;color:#fff;font-weight:800;font-size:13.5px;cursor:pointer}.vbo button:disabled{opacity:.5}
+.vbst{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;margin-left:4px}
+.vbst.offen{background:#fde7d3;color:#9a5a14}.vbst.versandt{background:#e3eefc;color:#1d4f91}.vbst.erhalten{background:#dff1e4;color:#1f6b45}
+.vbbtn{width:100%;height:48px;border-radius:12px;border:none;background:#1f6b45;color:#fff;font-weight:800;font-size:15px;margin-top:10px;cursor:pointer}.vbbtn:disabled{opacity:.5}
+.matin{width:100%;height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px;background:#fbf8f2}
+.vkin{margin-top:10px;border-top:1px dashed var(--line);padding-top:4px}
+.vkt2{width:100%;display:flex;align-items:center;gap:6px;background:none;border:none;padding:8px 0 4px;font-weight:750;font-size:13.5px;color:var(--ink2);cursor:pointer;text-align:left}
+.vkt2 .chev{margin-left:auto;transition:transform .2s;font-size:14px}.vkt2.open .chev{transform:rotate(180deg)}.vkt2.open{color:var(--ink)}
+.vkcnt{color:#b9701f;font-weight:800}
+.vkhint{color:var(--ink2);font-size:11.5px;margin:2px 0 2px}
+.vkpanel .vkgt{display:inline-block;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;border-radius:6px;padding:3px 8px;margin:8px 0 5px}
+.vkpanel .vkg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-items:end}
+.anr{font-weight:600;color:var(--muted)}
+/* Verpackungsbereich hervorgehoben (Michael 17.11.2026) */
+.vkin.vkbox{border:2px solid var(--acc);border-top:2px solid var(--acc);border-radius:14px;padding:4px 12px 12px;margin-top:12px;background:var(--accbg)}
+.vkin.vkbox>.vkt2{font-size:15.5px;color:var(--ink);padding:10px 0 6px}
+/* TWG gut sichtbar – gelb wie in der Artikeltabelle */
+.twgbox{margin-top:14px;border:2px solid #e0b400;background:#fff8d6;border-radius:12px;padding:10px 10px 12px}
+.twgh{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-weight:750;font-size:13px;color:#5c4a00;margin-bottom:8px}
+.twgh small{width:100%;font-weight:600;color:#7a6a2a;font-size:11.5px;margin-top:-4px}
+.twgb{background:#e0b400;color:#fff;font-weight:900;font-size:14px;letter-spacing:.06em;border-radius:7px;padding:3px 9px}
+.twgbox .vkg input{background:#fff}
+.vkpanel .vkg label.nv input{background:#fde4e1;border-color:#e8a59c}
+.nvbox{margin-top:12px;border:2px solid #e8a59c;background:#fdf1ef;border-radius:12px;padding:8px 10px 10px}
+.nvbox .vkg{margin-top:0!important}.nvbox label.nv>span,.nvbox label.nv .anr{color:#b3261e!important}   /* nicht verwertbare Eier leicht rot (Jasmin 07.12.2026) */
+.vkpanel .vkg label{display:flex;flex-direction:column;font-size:11px;color:var(--ink2);font-weight:700;gap:3px}
+.vkpanel .vkg input{height:42px;border:1.5px solid var(--line);border-radius:10px;text-align:center;font-size:16px;font-weight:750;width:100%;background:#fbf8f2}
+.vkpanel .vkw{color:#9a3324;font-size:12.5px;margin-top:8px;line-height:1.45}
+.vkhost{padding:6px 14px 10px}
+.mtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:14px 0 4px}.mtabs button{min-height:42px;padding:4px 6px;line-height:1.15;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-weight:800;font-size:14px;cursor:pointer}
+.mtabs button.on{background:#211c17;color:#fff;border-color:#211c17}
+.ztage{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#biTage{row-gap:6px}.ztage button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:8px 0;font-weight:800;font-size:15px;cursor:pointer}
+.ztage button small{display:block;font-size:10.5px;font-weight:600;color:var(--muted)}.ztage button.on{background:#e3973d;border-color:#e3973d;color:#fff}.ztage button.on small{color:#fff}
+.ztit{font-weight:800;font-size:15px;margin:18px 0 6px}.ztit span{font-weight:600;color:var(--ink2);font-size:12.5px;margin-left:6px}
+.zt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13px}
+.zt th{background:#efe7d8;text-align:left;padding:7px 8px;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;color:var(--ink2)}
+.zt td{padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+.zs{display:inline-block;background:#fbeede;color:#8a5212;border-radius:7px;padding:2px 7px;margin:1px 2px;font-size:12px;font-weight:700}
+.qok{color:#1f7047;font-weight:800}.qlow{color:#9a3324;font-weight:800}
+.zhint{color:var(--ink2);font-size:12px;margin-top:10px;line-height:1.5}
+</style></head>
+<body class="prognose">
+<div class="app">
+  <div class="draft">🧪 TESTVERSION – nichts wird übertragen, alles bleibt nur auf deinem Handy · <a href="#" id="testReset" style="color:#fff;text-decoration:underline">Testdaten löschen</a></div>
+  <header><div class="logo"></div><div class="htxt"><div class="t">Eiermeldung</div><div class="s">Wanderhuhn · Kommissionierung</div></div></header>
+  <div class="hello"><a class="chg" id="changeFarm" href="#">Betrieb wechseln</a>
+    <div class="hi" id="greet">Servus 👋</div><div class="kw" id="kw">Kalenderwoche –</div></div>
+  <div class="stat" id="statBox"></div>
+
+  <div class="sec">
+    <div class="lbl">Packstelle</div>
+    <div class="pscard">
+      <div class="psrow"><div class="psic">📦</div><select id="ps"></select></div>
+      <div class="pshint" id="psHint"></div>
+    </div>
+  </div>
+
+  <div class="sec keep"><div class="lbl">Was meldest du?</div>
+    <div class="seg">
+      <button class="pg on" id="btnP" type="button"><span><span class="dot o"></span>Prognose</span><small>voraussichtlich &amp; verbindlich</small></button>
+      <button class="fi" id="btnF" type="button"><span><span class="dot g"></span>Liefermenge</span><small>final &amp; verbindlich</small></button>
+      <button class="pkb" id="btnK" type="button"><span>📦 Packstelle</span><small>Liste aller Meldungen</small></button>
+    </div>
+    <div class="segHint" id="segHint"></div>
+  </div>
+
+  <div class="sec keep" id="pkSec"><div class="lbl">Meldungen für die Packstelle</div><select id="pkSel"></select>
+    <div class="msub" id="pkiSub" style="margin-top:8px"></div><button type="button" class="pkbtn" onclick="window.print()">🖨️ Liste drucken</button><div id="pkiList"></div></div>
+  <div class="sec" id="weekSec" style="display:none"><div class="lbl">Diese Woche gemeldet</div><div class="wk" id="weekList"></div></div>
+  <div class="sec"><div class="lbl">Für welchen Liefertag?</div><div class="wklbl" id="wk1">Nächste Liefertage</div><div class="days" id="days"></div><div class="wklbl" id="wk2">Woche danach</div><div class="days" id="days2"></div><div class="wklbl" id="wk0">Korrektur: vergangene Liefertage</div><div class="days" id="days0"></div><div id="bueroBox">🔑 Büro: Tag wählen<input type="date" id="bueroD"></div><button type="button" class="buetog" id="bueroTog" style="display:none">🔑 Büro-Korrektur (nur Wanderhuhn)</button><div class="sperre" id="sperreHint" style="display:none"></div></div>
+  <div class="sec"><div class="lbl"><span>Wie viele Eier?</span><span class="sub" id="stallInfo"></span></div>
+    <div class="blkbox" id="blk1"><div class="blkh" id="blk1h"><span class="bt" id="mhdTitel">MHD</span><input type="date" id="mhd"></div>
+    <div class="lpz"><span class="lpt">Legeperiode *</span><label>1. Tag<input type="date" id="lpA"></label><label>letzter Tag<input type="date" id="lpB"></label><span class="lph">1. und letzter Legetag der gelieferten Eier · MHD = 1. Tag + 28 Tage (wird automatisch berechnet)</span></div>
+    <div id="mengen"></div></div><div id="mhdRows"></div>
+    <button type="button" class="mhdadd" id="mhdAdd">＋ Weitere Prognose mit anderem MHD</button><div class="mhdsum" id="mhdSum"></div>
+    <div id="sumBox"></div></div>
+  <div class="sec" id="vkSec" style="display:none"><button class="vktog" id="vkTog" type="button">📦 Bereits verpackte Ware angeben</button>
+    <div class="vk" id="vkBox" style="display:none"><div class="vkh"><span>📦 Bereits verpackt</span><button class="vkx" id="vkClose" type="button">Entfernen</button></div>
+      <div class="vkt">Was du für diesen Liefertag schon fertig verpackt hast – wie in der Mengeneinteilung: <b>IFCO</b> und <b>Karton</b> in GVE (Boxen), <b>lose</b> Ware in Stück.</div><div id="vkRows"></div><div class="vkw" id="vkWarn"></div></div></div>
+  <div class="sec" id="matSec" style="display:none"><button class="vktog" id="matTog" type="button" style="border-color:#e2a59b;color:#9a3324">⚠️ Verpackung geht aus? Hier melden</button>
+    <div class="vk" id="matBox" style="display:none"><div class="vkh"><span>⚠️ Verpackung geht aus</span><button class="vkx" id="matClose" type="button">Schließen</button></div>
+      <div class="vkt">Welche Verpackung fehlt dir? Wanderhuhn sieht die Meldung sofort und kümmert sich um Nachschub. Gilt unabhängig von deiner Prognose.</div>
+      <div id="matChips" style="margin-top:10px"></div>
+      <div class="seg3" id="matStand"><button type="button" data-s="aus">Keine mehr</button><button type="button" data-s="knapp">Wird knapp</button><button type="button" data-s="wieder">Wieder da</button></div>
+      <input class="matin" id="matNote" type="text" maxlength="200" placeholder="Bemerkung (optional), z. B. reicht noch bis Freitag">
+      <button class="matbtn" id="matSend" type="button">An Wanderhuhn melden</button><div class="vkt" id="matMsg"></div></div></div>
+  <div class="sec" id="vbOffSec" style="display:none"><div class="vk" style="border:2px solid #9cc3a6"><div class="vkh"><span>📦 Bestellte Verpackung – Erhalt bestätigen</span></div>
+      <div class="vkt">Bitte jeden Artikel bestätigen, sobald er bei dir angekommen ist.</div><div id="vbOffList"></div></div></div>
+  <div class="sec" id="vbSec"><button class="vktog" id="vbTog" type="button" style="border-color:#9cc3a6;color:#1f6b45">📦 Verpackung bestellen</button>
+    <div class="vk" id="vbBox" style="display:none"><div class="vkh"><span>📦 Verpackung bestellen</span><button class="vkx" id="vbClose" type="button">Schließen</button></div>
+      <div class="vkt">Menge je Artikel eintragen. <b>Paletten ab 0,5</b> (in 0,5er-Schritten), alles andere ab 1. Wanderhuhn bekommt die Bestellung sofort.</div>
+      <div id="vbList"></div>
+      <input class="matin" id="vbNote" type="text" maxlength="200" placeholder="Bemerkung (optional), z. B. bitte bis Freitag" style="margin-top:12px">
+      <button class="vbbtn" id="vbSend" type="button">Bestellung an Wanderhuhn senden</button><div class="vkt" id="vbMsg"></div></div></div>
+  <div class="sec" id="vpSec" style="display:none"><div class="lbl"><span>Verpackung</span><span class="sub" id="vpInfo"></span></div>
+    <div class="vpcard"><div class="vphead"><span class="tt" id="vpMode">Vorschlag der App</span><button class="vplink" id="vpToggle" type="button">Anpassen</button></div><div id="vpRows"></div><div class="vpcalc" id="vpCalc"></div>
+      <div class="vpnote"><b>Vorschlag der App</b> – berechnet aus der gemeldeten Menge, so dass möglichst wenig Eier lose bleiben. IFCO: 6er = 120 Eier, 10er = 140 Eier (laut Formel in AL Mo).</div></div></div>
+  <footer>Wanderhuhn Eiermeldung · Pilot<br>Änderungen an bestehenden Prognosen nach 08:30 brauchen die Freigabe des Büros.</footer>
+</div>
+<div class="pack" id="pack"><div class="pt">Wanderhuhn · Packstelle</div><h1 id="pkTitel">Packstelle</h1><div class="msub" id="pkSub">Lade Meldungen …</div><button type="button" class="pkbtn" id="pkPrint" onclick="window.print()">🖨️ Liste drucken</button><div id="pkList"></div></div>
+<div class="master" id="master"><div class="mk">Wanderhuhn · Master-Zugang</div><h1>Änderungen freigeben</h1>
+  <div class="msub" id="mSub">Änderungen an Prognosen nach 08:30 warten hier auf deine Freigabe.</div>
+  <div class="mtabs"><button type="button" id="mtF" class="on">Freigaben &amp; Meldungen</button><button type="button" id="mtZ">Prognosen &amp; Zuteilung</button><button type="button" id="mtB">Bestellungen</button><button type="button" id="mtV">Verpackung</button></div>
+  <div class="pinbox" id="mPin" style="display:none"><b>PIN eingeben</b><input id="mPinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off"><button class="mbtn ok" id="mPinBtn" type="button" style="width:100%">Anmelden</button><div id="mPinErr" style="color:#9a3324;font-size:13px;margin-top:8px"></div></div>
+  <div id="mF"><div id="mList"></div><div class="mlog" id="mLog"></div></div>
+  <div id="mZ" style="display:none"><div class="lbl" style="margin:14px 0 6px">Liefertag</div><div class="ztage" id="zTage"></div><div id="zOut"></div></div>
+  <div id="mV" style="display:none"><div class="lbl" style="margin:14px 0 6px">Verpackungsbestellungen der Landwirte</div><div id="mVOut"><div class="msub">Lade …</div></div></div>
+  <div id="mB" style="display:none"><div class="lbl" style="margin:14px 0 6px">Lieferrückstände aus Modern Office einlesen</div>
+    <div class="zhint" style="margin-top:0">Excel „Lieferrückstände mit Bestellnummer“ wählen, Woche antippen, <b>Prüfen</b>. Wanderhuhn kann die Liste von Montag bis Freitag beliebig oft neu hochladen – die App vergleicht jedes Mal mit dem letzten Stand und zeigt neu, geändert, unverändert und weggefallen. Erst mit <b>Übernehmen</b> wird in die Bestellsübersicht geschrieben.</div>
+    <input type="file" id="biFile" accept=".xlsx,.xls" style="margin:12px 0;width:100%">
+    <div class="lbl" style="margin:6px 0 6px">Für welche Woche?</div><div class="ztage" id="biTage"></div>
+    <div class="zhint">Die Lieferrückstände sind Wochenbestellungen und kommen immer in den <b>Donnerstag</b>-Block der Wochendatei. Beim zweiten Hochladen werden nur die Änderungen nachgezogen.</div>
+    <button type="button" class="mbtn ok" id="biCheck" style="width:100%;margin-top:12px">Prüfen</button><div id="biOut"></div></div></div>
+<div class="bar"><div class="inner"><button class="send" id="send">Prognose senden</button></div></div>
+<div class="done" id="done"><div class="check"><svg viewBox="0 0 100 100"><path d="M26 52l16 16 32-34"/></svg></div>
+  <h2 id="doneTitle">Danke!</h2><div class="badge" id="doneBadge">Prognose</div>
+  <div class="card" id="doneSum"></div><div class="msg" id="doneMsg"></div>
+  <div class="acts"><button class="btn2" id="editAgain">Ändern</button><button class="btn2 pri" id="newOne">Fertig</button></div></div>
+<div class="pick" id="pick"><div class="sheet"><h3>Welcher Betrieb bist du?</h3>
+  <p>Einmal auswählen – die App merkt es sich. Gruppiert nach Packstelle.</p><div id="pickGrid"></div></div></div>
+<script>
+/* Packstelle + Sheet-Zeile + LW-Nummer + Liefertag: aus "Kommissionierung_KW 25_2026.xlsm" (Reiter AL Mo, Spalte E = Packstelle als Gruppenkopf).
+   Ställe (echte Stallnummern + Hennen): aus dem Management-Dashboard, Stand 27.05.2026.
+   Stall-Aufteilung existiert NUR in der App – ins Sheet geht die Summe auf die Betriebszeile. */
+const CONFIG = {
+  /* demo:true = nichts wird zentral geschrieben (Entwurf, sicher zum Herzeigen).
+     demo:false = Prognose wird live in die Kommissionierung geschrieben (Spalten H/I = "Prognose Premium"/"Prognose Wiese").
+     Final/MHD/Verpackung werden bewusst NICHT geschrieben - Zielspalten sind noch offen. */
+  demo:false,
+  vpAn:false,   /* Verpackungsvorschlag ausgeblendet (Wunsch Jasmin 21.10.2026) */
+  webhook:"" /* Testversion: kein Server */,
+  token:"wh2026",
+  spreadsheetId:"1LXb2tMdL8nRSLLW1hn9HtOKFgA1_0t3eV-U3EIbj2P4", // Kommissionierung_PILOT_App
+  colPremium:"H", colWiesen:"I", mhdTageStandard:28,
+  /* Eier je GVE – aus den Formeln in AL Mo (M8/AB8): 6er=120, 10er=140 */
+  eierProGVE:{ sechser:120, zehner:140 },
+  packstellen: ["Aichkirchen", "Brückl", "Enns", "Gersdorf", "Griffen", "Kallham", "Köstendorf", "Lamprechtshausen", "Michaelnb.", "Moosbach", "Mörschwang", "Natternbach", "Neuhofen", "Weistrach"], farms: {"Emathinger": {"row": 8, "nummer": "158", "packstelle": "Aichkirchen", "day": "Mo", "staelle": [{"nr": 38, "hens": 1280}]}, "Petscharnig": {"row": 10, "nummer": "67", "packstelle": "Brückl", "day": "Do", "staelle": [{"nr": 30, "hens": 1300}]}, "Gölzner": {"row": 13, "nummer": "25008", "packstelle": "Enns", "day": "", "staelle": [{"nr": 5, "hens": 1298}, {"nr": 6, "hens": 1298}]}, "Rechling": {"row": 18, "nummer": "95", "packstelle": "Gersdorf", "day": "", "staelle": [{"nr": 35, "hens": 1298}, {"nr": 37, "hens": 1298}, {"nr": 43, "hens": 599}, {"nr": 44, "hens": 599}]}, "Rapatz": {"row": 21, "nummer": "66", "packstelle": "Griffen", "day": "Do", "staelle": [{"nr": 34, "hens": 1300}, {"nr": 39, "hens": 1300}]}, "Traunwieser": {"row": 25, "nummer": "", "packstelle": "Kallham", "day": "", "staelle": [{"nr": 47, "hens": null}, {"nr": 48, "hens": null}]}, "Hofmanninger": {"row": 26, "nummer": "", "packstelle": "Kallham", "day": "", "staelle": [{"nr": 52, "hens": null}]}, "Brandner": {"row": 25, "nummer": "25012", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 21, "hens": 1298}]}, "Schwab": {"row": 26, "nummer": "33", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 23, "hens": 1280}]}, "Brandhuber": {"row": 27, "nummer": "54", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 26, "hens": 1292}]}, "Gschwendtner": {"row": 28, "nummer": "94", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 33, "hens": 1300}], "unklar": true}, "Spitzer": {"row": 29, "nummer": "104", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 36, "hens": 1295}]}, "Schinwald": {"row": 30, "nummer": "201", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 41, "hens": 1300}]}, "Lugstein": {"row": 31, "nummer": "258", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 45, "hens": 1288}]}, "Braumann": {"row": 36, "nummer": "", "packstelle": "Köstendorf", "day": "", "staelle": [{"nr": 51, "hens": null}]}, "Pommer": {"row": 50, "nummer": "150", "packstelle": "Lamprechtshausen", "day": "", "staelle": [{"nr": 14, "hens": 1300}]}, "Riefler": {"row": 51, "nummer": "53", "packstelle": "Lamprechtshausen", "day": "", "staelle": [{"nr": 27, "hens": 1263}], "unklar": true}, "Hofer": {"row": 35, "nummer": "25010", "packstelle": "Michaelnb.", "day": "", "staelle": [{"nr": 18, "hens": 1300}]}, "Hutterer": {"row": 36, "nummer": "58", "packstelle": "Michaelnb.", "day": "", "staelle": [{"nr": 28, "hens": 1285}]}, "Denk": {"row": 40, "nummer": "25001", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 3, "hens": 1281}, {"nr": 7, "hens": 1300}]}, "Hofmann": {"row": 41, "nummer": "25002", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 11, "hens": 1304}, {"nr": 13, "hens": 1300}]}, "Berer": {"row": 42, "nummer": "25003", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 12, "hens": 1300}]}, "Spitaler": {"row": 43, "nummer": "57", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 29, "hens": 1300}]}, "Habetswall.": {"row": 44, "nummer": "71", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 31, "hens": 1300}]}, "Rögl": {"row": 45, "nummer": "272", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 46, "hens": 1298}]}, "Denk Monika": {"row": 52, "nummer": "252", "packstelle": "Moosbach", "day": "", "staelle": [{"nr": 42, "hens": 896}]}, "Wagner": {"row": 56, "nummer": "155", "packstelle": "Mörschwang", "day": "", "staelle": [{"nr": 9, "hens": 1287}, {"nr": 10, "hens": 1287}]}, "Strobl": {"row": 57, "nummer": "25011", "packstelle": "Mörschwang", "day": "", "staelle": [{"nr": 19, "hens": 1298}, {"nr": 20, "hens": 1299}]}, "Leithner": {"row": 58, "nummer": "36", "packstelle": "Mörschwang", "day": "", "staelle": [{"nr": 24, "hens": 1298}]}, "Zauner D": {"row": 62, "nummer": "25006", "packstelle": "Natternbach", "day": "", "staelle": [{"nr": 8, "hens": 1299}, {"nr": 15, "hens": 1300}]}, "Zauner G": {"row": 63, "nummer": "25005", "packstelle": "Natternbach", "day": "", "staelle": [{"nr": 4, "hens": null}, {"nr": 25, "hens": 1299}]}, "Peham": {"row": 64, "nummer": "76", "packstelle": "Natternbach", "day": "", "staelle": [{"nr": 40, "hens": 1300}]}, "Sonnleitner": {"row": 69, "nummer": "251", "packstelle": "Neuhofen", "day": "", "staelle": [{"nr": 16, "hens": 1298}, {"nr": 17, "hens": 1299}]}, "Sator": {"row": 77, "nummer": "", "packstelle": "Weistrach", "day": "", "staelle": [{"nr": 49, "hens": null}, {"nr": 50, "hens": null}]}} };
+/* Verpackungs-Fähigkeiten je Landwirt – Reiter "Verpackungen" der Kommissionierungs-Excel */
+const VP = {"Emathinger": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1400}, "Petscharnig": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1020}, "Gölzner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 2000}, "Rapatz": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1316}, "Rechling": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 2550}, "Brandner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 850}, "Schwab": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 740}, "Brandhuber": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 700}, "Gschwendtner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 370}, "Spitzer": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 124}, "Schinwald": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 400}, "Lugstein": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": false, "band": 530}, "Hofer": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1550}, "Hutterer": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 350}, "Denk": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 500}, "Hofmann": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": null}, "Berer": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 260}, "Spitaler": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 452}, "Habetswall.": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 550}, "Rögl": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 233}, "Pommer": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 473}, "Riefler": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 500}, "Denk Monika": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 230}, "Wagner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 2775}, "Strobl": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 335}, "Leithner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1284}, "Zauner D": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 1450}, "Zauner G": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 250}, "Peham": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": true, "band": 51}, "Sonnleitner": {"p6": true, "w6": true, "p10": true, "w10": true, "spar": false, "band": 2700}};
+const DAYS=["Mo","Di","Mi","Do","Fr"];
+const DAYNAME={Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"};
+const MONTHS=["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const $=s=>document.querySelector(s); const fmt=n=>n.toLocaleString("de-DE");
+function ls(k,v){k="TEST_"+k;try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const dn=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-dn+3);const f=new Date(Date.UTC(t.getUTCFullYear(),0,4));return 1+Math.round(((t-f)/86400000-3+((f.getUTCDay()+6)%7))/7);}
+/* ISO-Wochenjahr: KW 53/2026 reicht bis 03.01.2027 – das Jahr der Wochendatei ist das Jahr des Donnerstags */
+function isoYear(d){ const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()+3-((d.getDay()+6)%7)); return t.getFullYear(); }
+function todayDayCode(){const j=new Date().getDay();return [null,"Mo","Di","Mi","Do","Fr",null][j]||"Mo";}
+let state={farm:null,day:null,mode:"prognose",week:{},vpManual:null};
+/* Speicher: je Betrieb + Kalenderwoche, ueberlebt Neuladen und Home-Bildschirm */
+/* wh3_: Testrun-Reset 22.10.2026 – alte Testmeldungen am Handy werden nicht mehr angezeigt */
+function weekKey(f){ return "wh3_"+f+"_"+isoWeek(new Date()); }
+function loadWeek(f){ try{ return JSON.parse(ls(weekKey(f))||"{}")||{}; }catch(e){ return {}; } }
+function saveWeek(){ try{ ls(weekKey(state.farm), JSON.stringify(state.week)); }catch(e){} }
+const farmOf=()=>CONFIG.farms[state.farm]||{staelle:[]};
+
+/* Wochen-Routing — nachgewiesen an den echten Meldungen vom 15.-18.06.2026:
+   Eine am DONNERSTAG gesendete "AL Mo"-Meldung meint den Montag der FOLGEWOCHE
+   und gehoert damit in die naechste Wochendatei. Aus einer Chat-Woche werden zwei
+   Zieldateien. Frueher musste das jemand im Kopf mitfuehren - jetzt rechnet es die App. */
+/* Meldung an den Sheet-Writer — per JSONP, damit wir die ANTWORT LESEN können.
+   Vorher lief das über fetch(mode:"no-cors"): die Antwort ist dabei undurchsichtig,
+   Erfolg und Fehlschlag sind ununterscheidbar. Die App hat "übertragen" gemeldet,
+   auch wenn nichts angekommen war. Ein Landwirt darf nie ein grünes Häkchen sehen,
+   wenn die Zahl nicht im Sheet steht. */
+/* ===== TESTVERSION: simulierter Server – es wird NICHTS übertragen ===== */
+function testDb(v){ if(v===undefined){ try{ return JSON.parse(ls("testdb")||"{}"); }catch(e){ return {}; } } ls("testdb", JSON.stringify(v)); }
+function sende(basis, params, timeoutMs){ const p=Object.fromEntries(params), db=testDb(); db.vp=db.vp||[];
+  const heute=new Date(), zeit=("0"+heute.getDate()).slice(-2)+"."+("0"+(heute.getMonth()+1)).slice(-2)+". "+("0"+heute.getHours()).slice(-2)+":"+("0"+heute.getMinutes()).slice(-2);
+  let r;
+  if(!p.action) r={ok:true, zeile:null, betrieb:p.lw, packstelle:p.packstelle, geschrieben:{H:Number(p.premium||0),I:Number(p.wiesen||0)}, verpackt:[], sonstige:[], freigegeben:false,
+                  zuteilung:{ok:false,status:String(p.abholung||"").length&&abholung(state.day).vergangen?"vergangen":"geplant"}};
+  else if(p.action==="status") r={ok:true, anfragen:[], material:[], jetzt:"", sperre:"08:30"};
+  else if(p.action==="vp_bestellen"){ const id="T"+Date.now().toString(36);
+    String(p.positionen||"").split(";").forEach(t=>{ const x=t.split("="); const a=VBART.flatMap(g=>g[1]).find(z=>z[0]===x[0]); if(a) db.vp.push({id,nr:x[0],artikel:a[1],einheit:a[3],menge:Number(x[1]),status:"offen",eingang:zeit,lw:p.lw}); });
+    testDb(db); r={ok:true,id,positionen:String(p.positionen||"").split(";").length}; }
+  else if(p.action==="vp_meine") r={ok:true, offen:db.vp.filter(x=>x.lw===p.lw&&x.status!=="erhalten")};
+  else if(p.action==="vp_erhalten"){ const x=db.vp.find(z=>z.id===p.id&&z.nr===p.nr&&z.lw===p.lw); if(x) x.status="erhalten"; testDb(db); r={ok:true}; }
+  else r={ok:false, error:"In der Testversion nicht verfügbar."};
+  return new Promise(res=>setTimeout(()=>res(r), 500)); }
+function sendeEcht_deaktiviert(basis, params, timeoutMs){
+  return new Promise(res=>{
+    const cb = "whCb" + Date.now() + Math.floor(Math.random()*1000);
+    const s  = document.createElement("script");
+    let fertig = false;
+    const auf = () => { try{ delete window[cb]; }catch(e){ window[cb]=undefined; }
+                        if(s.parentNode) s.parentNode.removeChild(s); };
+    const to = setTimeout(()=>{ if(fertig) return; fertig=true; auf();
+      res({ok:false, error:"Keine Antwort — Internet prüfen und nochmal senden."}); },
+      timeoutMs || 15000);
+    window[cb] = (antwort)=>{ if(fertig) return; fertig=true; clearTimeout(to); auf();
+      res(antwort && typeof antwort==="object" ? antwort
+                                              : {ok:false, error:"Unerwartete Antwort vom Server."}); };
+    s.onerror = ()=>{ if(fertig) return; fertig=true; clearTimeout(to); auf();
+      res({ok:false, error:"Server nicht erreichbar."}); };
+    params.set("callback", cb);
+    s.src = basis + "?" + params.toString();
+    document.head.appendChild(s);
+  });
+}
+
+const DAYNUM={Mo:1,Di:2,Mi:3,Do:4,Fr:5};
+/* "Mo+" = Montag der Woche danach (Landwirt plant eine Woche weiter voraus, Michael 11.11.2026) */
+const tagBasis=d=>{ d=String(d||""); if(d[0]==="@"){ const t=new Date(d.slice(1)+"T12:00:00"); return [null,"Mo","Di","Mi","Do","Fr",null][t.getDay()]||"Mo"; } return d.replace("+",""); };   /* "@2026-12-04" = konkreter (vergangener) Liefertag */
+function abholung(tag){
+  if(String(tag||"")[0]==="@"){ const x=String(tag).slice(1).split("-").map(Number), d=new Date(x[0],x[1]-1,x[2]);
+    return {datum:("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear(), kw:isoWeek(d), date:d, vergangen:true}; }
+  const heute=new Date(); heute.setHours(0,0,0,0);
+  const hd=heute.getDay()===0?7:heute.getDay();     // So=7
+  let delta=DAYNUM[tagBasis(tag)]-hd;
+  if(delta<=0) delta+=7;                            // gemeldeter Tag ist immer der naechste kuenftige
+  if(String(tag).indexOf("+")>0) delta+=7;          // Woche danach
+  const d=new Date(heute.getFullYear(),heute.getMonth(),heute.getDate()+delta); // kalendarisch, sommer-/winterzeitfest
+  return {datum:("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear(),
+          kw:isoWeek(d), date:d};
+}
+const staelle=()=>farmOf().staelle||[];
+/* Herdenalter je Stall: Einstalldatum (s) + Alter bei Einstallung in Lebenswochen (a), aus den Ein-/Ausstallungen im Management-Dashboard (Stand 30.09.2026).
+   Ställe ohne laufende Herde in den Daten zeigen kein Alter. */
+const HERDE={"3":{"s":"2025-11-07","a":18.1},"5":{"s":"2026-01-23","a":18.3},"6":{"s":"2025-12-10","a":17.1},"7":{"s":"2025-11-07","a":18.1},"8":{"s":"2025-09-16","a":17.9},"9":{"s":"2025-08-21","a":18.0},"10":{"s":"2025-08-21","a":18.0},"11":{"s":"2025-09-03","a":17.9},"14":{"s":"2025-08-16","a":17.4},"15":{"s":"2025-12-02","a":18.0},"16":{"s":"2025-10-30","a":18.4},"17":{"s":"2025-10-30","a":18.4},"18":{"s":"2026-02-06","a":17.6},"21":{"s":"2026-03-20","a":17.4},"23":{"s":"2025-09-09","a":18.0},"24":{"s":"2025-09-16","a":17.9},"25":{"s":"2025-11-11","a":18.0},"26":{"s":"2025-09-17","a":18.0},"28":{"s":"2025-09-08","a":17.9},"29":{"s":"2025-10-20","a":17.9},"31":{"s":"2026-01-26","a":18.7},"34":{"s":"2026-03-20","a":17.4},"35":{"s":"2025-09-18","a":18.1},"37":{"s":"2025-09-18","a":18.1},"38":{"s":"2025-11-13","a":18.0},"41":{"s":"2026-01-26","a":18.7},"42":{"s":"2025-12-10","a":17.1},"43":{"s":"2025-11-11","a":18.0},"44":{"s":"2025-11-11","a":18.0},"46":{"s":"2025-12-10","a":17.1}};
+function herdenAlter(nr){ const h=HERDE[String(nr)]; if(!h) return "";
+  const geb=new Date(h.s+"T12:00:00"); geb.setDate(geb.getDate()-Math.round(h.a*7));
+  const heute=new Date(); heute.setHours(12,0,0,0); if(heute<geb) return "";
+  let m=(heute.getFullYear()-geb.getFullYear())*12+(heute.getMonth()-geb.getMonth());
+  const t=new Date(geb); t.setMonth(t.getMonth()+m); if(t>heute){ m--; t.setTime(geb.getTime()); t.setMonth(t.getMonth()+m); }
+  const tage=Math.round((heute-t)/86400000);
+  return m+" Monate "+tage+" "+(tage===1?"Tag":"Tage"); }
+function stallCap(s){ const a=herdenAlter(s.nr), hn=s.hens?fmt(s.hens)+" Hennen":"";
+  return (hn||a) ? '<span style="display:inline-block;text-align:right;line-height:1.3">'+hn+(a?'<br><b style="color:var(--ink2)">🐔 '+a+'</b>':'')+'</span>' : ""; }
+
+/* Packstelle */
+function buildPS(){ const s=$("#ps"); s.innerHTML="";
+  CONFIG.packstellen.forEach(p=>{const o=document.createElement("option");o.value=p;o.textContent=p;s.appendChild(o);});
+  s.onchange=updatePSHint;
+}
+function updatePSHint(){
+  const std=farmOf().packstelle, cur=$("#ps").value;
+  $("#psHint").innerHTML = (cur===std)
+    ? 'Standard für <b>'+(state.farm||"")+'</b>. Nur ändern, wenn du ausnahmsweise woanders hin lieferst.'
+    : '<span class="warnps">Abweichend!</span> Standard wäre <b>'+std+'</b>.';
+}
+function setMode(m){ if(typeof pkReiter==="function" && document.body.classList.contains("pkmode")) pkReiter(false); const _chg=state.mode!==m; state.mode=m; document.body.classList.toggle("final",m==="final");
+  { const ms=$("#matSec"); if(ms) ms.style.display = "none";   /* Michael 09.12.2026: ersetzt durch „Verpackung bestellen“ */
+    const vs=$("#vbSec"); if(vs) vs.style.display = m==="final"?"none":"block"; }
+  if(_chg && state.farm){ renderMengen(); if(state.day) selectDay(state.day); }
+  if(m!=="final" && String(state.day||"")[0]==="@"){ state.day=null; document.querySelectorAll(".day").forEach(e=>e.classList.remove("on")); }
+  if(m!=="final" && state.buero){ state.buero=false; document.body.classList.remove("buero"); }
+  renderDays(); if(state.day) document.querySelectorAll(".day").forEach(e=>e.classList.toggle("on",e.dataset.day===state.day));
+  $("#btnP").classList.toggle("on",m==="prognose"); $("#btnF").classList.toggle("on",m==="final");
+  $("#send").textContent = m==="final"?"Liefermenge senden":"Prognose senden";
+  mhdRender();
+  $("#segHint").textContent = m==="final"?"Finale Liefermenge — verbindlich. Du teilst selbst ein: was du final verpackt lieferst + sonstige Eier. Wird grün geführt, MHD wird mitgegeben."
+                                         :"";
+  renderWeek(); updateSperre(); }
+/* ===== Mehrere MHD je Liefertag (Jasmin/Michael 11.11.2026): je MHD ein eigener Block mit allen Ställen –
+   Block 1 = die Felder oben (#mengen) mit MHD #mhd, weitere Blöcke darunter. Summe aller Blöcke geht in die Kommissionierung. ===== */
+let MHDZ=[];   // weitere Blöcke: {d:"yyyy-mm-dd", st:{stallNr:{p,w}}, vk:{stallNr:{art:n}}}
+const mhdDe=v=>v?v.split("-").reverse().join("."):"";
+const stKey=s=>s&&s.nr!=null?String(s.nr):"-";
+function tmEier(z, nr){ let p=0,w=0; Object.keys(z.vk||{}).forEach(n=>{ if(nr!=null && String(n)!==String(nr)) return;
+    Object.keys(z.vk[n]).forEach(k=>{ const v=z.vk[n][k]||0, e=VKEI[k]; if(!e||!v) return; if(e[0]==="P") p+=v*e[1]; else w+=v*e[1]; }); }); return {p,w}; }
+function tmMenge(z, nr){ if(state.mode==="final") return tmEier(z, nr);
+  let p=null,w=null; Object.keys(z.st||{}).forEach(n=>{ if(nr!=null && String(n)!==String(nr)) return; const x=z.st[n]; if(x.p!=null) p=(p||0)+x.p; if(x.w!=null) w=(w||0)+x.w; }); return {p,w}; }
+function tmVkListe(z){ const ks=Object.keys(z.vk||{}).filter(n=>Object.keys(z.vk[n]).length), out=[];
+  ks.forEach(n=>Object.keys(z.vk[n]).forEach(k=>{ if(z.vk[n][k]>0) out.push((ks.length>1?"St. "+n+" ":"")+z.vk[n][k]+"× "+(VKLBL[k]||k)); })); return out; }
+function mhdRender(){ const box=$("#mhdRows"); if(!box) return; const mehr=MHDZ.length>0, g=state.mode==="final", st=staelle(), cap=vpOf();
+  const wort = g ? "Liefermenge" : "Prognose";
+  $("#mhdTitel").textContent = wort+" 1 · MHD";   // Jasmin 16.11.2026: immer „Prognose 1 · MHD“ / „Liefermenge 1 · MHD“
+  const artsAll=VKGRP.map(gr=>({gr, arts:gr.arts.filter(x=>!x[2]||cap[x[2]]!==false)})).filter(x=>x.arts.length);
+  const liste = st.length ? st : [{nr:null}];
+  box.innerHTML = MHDZ.map((z,i)=>{ z.st=z.st||{}; z.vk=z.vk||{};
+    return '<div class="blk2"><div class="blkh"><span class="bt">'+wort+' '+(i+2)+' · MHD</span><input type="date" data-i="'+i+'" data-f="d" value="'+(z.d||"")+'" readonly><button type="button" class="x" data-x="'+i+'">Entfernen</button></div>'+
+      '<div class="lpz"><span class="lpt">Legeperiode *</span><label>1. Tag<input type="date" data-i="'+i+'" data-f="la" value="'+(z.la||"")+'"></label><label>letzter Tag<input type="date" data-i="'+i+'" data-f="lb" value="'+(z.lb||"")+'"></label></div>'+
+      liste.map(sx=>{ const k=stKey(sx), m=z.st[k]||{}, vk=z.vk[k]||{}, n=Object.keys(vk).filter(a=>vk[a]>0).length;
+        return '<div class="stall">'+(sx.nr!=null?'<div class="stallHead"><div class="ic">'+sx.nr+'</div><div class="nm">Stall '+sx.nr+'</div><div class="cap">'+stallCap(sx)+'</div></div>':'')+
+          (g ? '' : '<div class="duo"><div class="fld"><div class="fl">🥚 Premium <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><input type="number" inputmode="numeric" min="0" step="60" placeholder="—" data-i="'+i+'" data-s="'+k+'" data-f="p" value="'+(m.p==null?"":m.p)+'"></div>'+
+            '<div class="fld"><div class="fl">🌿 Wiesen <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><input type="number" inputmode="numeric" min="0" step="60" placeholder="—" data-i="'+i+'" data-s="'+k+'" data-f="w" value="'+(m.w==null?"":m.w)+'"></div></div>')+
+          '<div class="vkin vkbox"><button type="button" class="vkt2'+((g||n)?' open':'')+'" data-t="'+i+'_'+k+'">📦 '+(g?'Final verpackt':'Bereits verpackt')+(sx.nr!=null&&liste.length>1?' (Stall '+sx.nr+')':'')+' <span class="vkcnt">'+(n?'· '+n+' eingetragen':'')+'</span><span class="chev">▾</span></button>'+
+          '<div class="vkpanel" data-p="'+i+'_'+k+'" style="display:'+((g||n)?'block':'none')+'"><div class="vkhint">IFCO und Karton in GVE (Boxen), lose Ware in Stück.</div>'+
+          artsAll.map(x=>'<div class="vkgt" style="color:'+x.gr.c+';background:'+x.gr.bg+'">'+x.gr.t+'</div><div class="vkg">'+
+            x.arts.map(a=>'<label>'+vkLbl(a)+'<input type="number" inputmode="numeric" min="0" placeholder="0" data-i="'+i+'" data-s="'+k+'" data-a="'+a[0]+'" value="'+(vk[a[0]]||"")+'"></label>').join("")+'</div>').join("")+
+          '</div></div></div>'; }).join("")+'</div>'; }).join("");
+  box.querySelectorAll('input[data-f="d"]').forEach(e=>e.addEventListener("input",()=>{ MHDZ[+e.dataset.i].d=e.value; }));
+  box.querySelectorAll('input[data-f="la"],input[data-f="lb"]').forEach(e=>e.addEventListener("input",()=>{ const z=MHDZ[+e.dataset.i]; z[e.dataset.f]=e.value;
+    if(e.dataset.f==="la"){ z.d=lpMhd(e.value); const dd=box.querySelector('input[data-f="d"][data-i="'+e.dataset.i+'"]'); if(dd) dd.value=z.d; mhdSumme(); } }));
+  $("#mhd").readOnly = true; if($("#lpA").value) $("#mhd").value=lpMhd($("#lpA").value);
+  box.querySelectorAll('input[data-f="p"],input[data-f="w"]').forEach(e=>e.addEventListener("input",()=>{ const z=MHDZ[+e.dataset.i], k=e.dataset.s;
+    z.st[k]=z.st[k]||{}; z.st[k][e.dataset.f] = e.value.trim()===""?null:Math.max(0,parseInt(e.value,10)); renderSum(); }));
+  box.querySelectorAll("input[data-a]").forEach(e=>e.addEventListener("input",()=>{ const z=MHDZ[+e.dataset.i], k=e.dataset.s;
+    z.vk[k]=z.vk[k]||{}; const v=e.value.trim()===""?0:Math.max(0,parseInt(e.value,10)||0); if(v) z.vk[k][e.dataset.a]=v; else delete z.vk[k][e.dataset.a]; renderSum(); }));
+  box.querySelectorAll("button[data-t]").forEach(b=>b.onclick=()=>{ const pn=box.querySelector('[data-p="'+b.dataset.t+'"]'); const auf=pn.style.display==="none"; pn.style.display=auf?"block":"none"; b.classList.toggle("open",auf); });
+  box.querySelectorAll("button[data-x]").forEach(b=>b.onclick=()=>{ MHDZ.splice(+b.dataset.x,1); mhdRender(); renderSum(); });
+  $("#mhdAdd").textContent = "＋ Weitere "+wort+" mit anderem MHD";
+  mhdSumme(); }
+function lpPlus1(a){ if(!a) return ""; const d=new Date(a+"T12:00:00"); d.setDate(d.getDate()+1); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+function lpMhd(a){ if(!a) return ""; const d=new Date(a+"T12:00:00"); d.setDate(d.getDate()+28); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
+$("#lpA").addEventListener("input",()=>{ $("#mhd").value=lpMhd($("#lpA").value); mhdSumme(); });
+/* Legeperioden aller Blöcke pruefen (nur finale Liefermenge) – liefert Fehlertext oder "" */
+function lpPruefen(){ const bis=abholung(state.day).date, heute=new Date(); heute.setHours(23,59,0,0);
+  const bl=[{a:$("#lpA").value,b:$("#lpB").value}].concat(MHDZ.map(z=>({a:z.la||"",b:z.lb||""})));
+  for(let i=0;i<bl.length;i++){ const x=bl[i], n=bl.length>1?" ("+(state.mode==="final"?"Liefermenge ":"Prognose ")+(i+1)+")":"";
+    if(!x.a||!x.b) return "Bitte den 1. und den letzten Tag der Legeperiode eintragen"+n+".";
+    if(x.b<x.a) return "Der letzte Tag der Legeperiode liegt vor dem ersten"+n+".";
+    if(new Date(x.b+"T12:00:00")>heute && new Date(x.b+"T12:00:00")>bis) return "Der letzte Tag der Legeperiode liegt in der Zukunft"+n+"."; }
+  return ""; }
+function lpText(){ return [{a:$("#lpA").value,b:$("#lpB").value}].concat(MHDZ.map(z=>({a:z.la||"",b:z.lb||""}))).map(x=>mhdDe(x.a)+"–"+mhdDe(x.b)).join(" | "); }
+/* Blöcke für Senden/Speichern */
+function mhdTeile(){ if(!MHDZ.length) return null;
+  const b1=readStaelle1(); let p=0,w=0; b1.forEach(x=>{ p+=x.p||0; w+=x.w||0; });
+  const vk1={}; readVK().forEach(x=>{ vk1[x.nr]=Object.assign({},x.v); });
+  return [{d:$("#mhd").value, la:$("#lpA").value, lb:$("#lpB").value, p, w, vk:vk1}].concat(MHDZ.map(z=>{ const e=tmMenge(z); return {d:z.d||"", la:z.la||"", lb:z.lb||"", p:e.p||0, w:e.w||0, st:JSON.parse(JSON.stringify(z.st||{})), vk:JSON.parse(JSON.stringify(z.vk||{}))}; })); }
+/* Gesamte verpackte Ware je Stall (alle Blöcke) – geht so an den Server ("verpackt") */
+function vkGesamt(){ const m={}; readVK().forEach(x=>{ m[x.nr]=Object.assign({},x.v); });
+  MHDZ.forEach(z=>Object.keys(z.vk||{}).forEach(nr=>Object.keys(z.vk[nr]).forEach(k=>{ const v=z.vk[nr][k]||0; if(!v) return; m[nr]=m[nr]||{}; m[nr][k]=(m[nr][k]||0)+v; })));
+  return Object.keys(m).filter(nr=>Object.keys(m[nr]).length).map(nr=>({nr, v:m[nr]})); }
+function mhdSumme(){ const el=$("#mhdSum"); if(!el) return; const T=mhdTeile(); if(!T){ el.innerHTML=""; return; }
+  const wort=state.mode==="final"?"Liefermenge":"Prognose";
+  el.innerHTML='<span style="color:#1f6b45">'+T.map((z,i)=>wort+' '+(i+1)+' ('+(mhdDe(z.d)||"MHD fehlt")+'): 🥚 '+fmt(z.p)+' · 🌿 '+fmt(z.w)).join('<br>')+'</span>'; }
+function mhdText(){ const T=mhdTeile(); if(!T) return $("#mhd").value?mhdDe($("#mhd").value):"";
+  return T.map(z=>{ const l=tmVkListe(z); return mhdDe(z.d)+": P "+fmt(z.p)+" · W "+fmt(z.w)+(l.length?" · verpackt "+l.join(", "):""); }).join(" | "); }
+function mhdFill(rec){ MHDZ=[]; $("#lpA").value=(rec&&rec.lp&&rec.lp.a)||""; $("#lpB").value=(rec&&rec.lp&&rec.lp.b)||"";
+  /* Jasmin 09.12.2026: 1. Tag = Folgetag des zuletzt gemeldeten letzten Legetags */
+  if(!$("#lpA").value && state.farm){ const l=ls("wh_lp_last_"+state.farm); if(l) $("#lpA").value=lpPlus1(l); }
+  if(rec && rec.mhdz && rec.mhdz.length>1){ $("#mhd").value=rec.mhdz[0].d||$("#mhd").value; MHDZ=rec.mhdz.slice(1).map(z=>({d:z.d,la:z.la||"",lb:z.lb||"",st:z.st||{},vk:z.vk||{}})); }
+  else if(rec && rec.mhd) $("#mhd").value=rec.mhd;
+  mhdRender(); renderSum(); }
+$("#mhdAdd").onclick=()=>{ const d=new Date(($("#mhd").value||new Date().toISOString().slice(0,10))+"T12:00:00"); d.setDate(d.getDate()+2);
+  MHDZ.push({d:d.toISOString().slice(0,10), st:{}, vk:{}}); mhdRender(); renderSum();
+  const bl=document.querySelectorAll("#mhdRows .blk2"); if(bl.length) bl[bl.length-1].scrollIntoView({block:"start",behavior:"smooth"}); };
+$("#btnP").onclick=()=>setMode("prognose"); $("#btnF").onclick=()=>setMode("final");
+/* Die Kacheln zeigen das ECHTE Abholdatum, nicht den Tag der laufenden Woche.
+   Sonst steht am Freitag "Mo 13.7." (Vergangenheit), waehrend gemeint ist: Mo 20.7. */
+$("#bueroTog").onclick=()=>{ state.buero=!state.buero; document.body.classList.toggle("buero",state.buero);
+  $("#bueroTog").textContent=state.buero?"🔑 Büro-Korrektur aktiv – Tippen zum Beenden":"🔑 Büro-Korrektur (nur Wanderhuhn)"; renderDays();
+  if(state.day) document.querySelectorAll(".day").forEach(e=>e.classList.toggle("on",e.dataset.day===state.day)); };
+$("#bueroD").onchange=()=>{ const v=$("#bueroD").value; if(!v) return; const t=new Date(v+"T12:00:00"), h=new Date(); h.setHours(23,0,0,0);
+  if(t>h){ alert("Bitte einen vergangenen Liefertag wählen."); return; } if(t.getDay()===0||t.getDay()===6){ alert("Am Wochenende gibt es keinen Liefertag."); return; } selectDay("@"+v); };
+function renderDays(){ [["#days",""],["#days2","+"]].forEach(([id,suf])=>{ const wrap=$(id); wrap.innerHTML="";
+  DAYS.forEach(d0=>{ const d=d0+suf, ab=abholung(d);
+    const el=document.createElement("div"); el.className="day"; el.dataset.day=d;
+    el.innerHTML='<span>'+d0+'</span><span class="dn">'+ab.date.getDate()+'.'+(ab.date.getMonth()+1)+'.</span>';
+    el.onclick=()=>selectDay(d); wrap.appendChild(el); }); });
+  { const w0=$("#days0"); w0.innerHTML=""; const h=new Date(); h.setHours(12,0,0,0); const max=state.buero?14:7;
+    for(let i=max;i>=0;i--){ const d=new Date(h); d.setDate(h.getDate()-i); if(d.getDay()===0||d.getDay()===6) continue;
+      const code="@"+d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+      const el=document.createElement("div"); el.className="day"; el.dataset.day=code;
+      el.innerHTML='<span>'+tagBasis(code)+'</span><span class="dn">'+d.getDate()+'.'+(d.getMonth()+1)+'.</span>';
+      el.onclick=()=>selectDay(code); w0.appendChild(el); }
+    $("#wk0").textContent="Korrektur: vergangene Liefertage"+(state.buero?" (Büro: 2 Wochen, ältere über das Datumsfeld)":" (bis 7 Tage zurück)"); }
+  { const bt=$("#bueroTog"); if(bt) bt.style.display=(mPin()&&state.mode==="final")?"block":"none"; }
+  const kwl=suf=>[...new Set(DAYS.map(d=>abholung(d+suf).kw))].sort((a,b)=>a-b).join(" / ");
+  $("#wk1").textContent="Nächste Liefertage · KW "+kwl(""); $("#wk2").textContent="Woche danach · KW "+kwl("+"); }
+function selectDay(d){ state.day=d;
+  document.querySelectorAll(".day").forEach(e=>e.classList.toggle("on",e.dataset.day===d));
+  const rec=state.week[d]; fillInputs(rec&&rec.mode===state.mode?(rec.staelle1||rec.staelle):null);
+  state.vpManual = (rec && rec.vp && rec.vp.manual) ? {p6:rec.vp.p.sechser,p10:rec.vp.p.zehner,w6:rec.vp.w.sechser,w10:rec.vp.w.zehner} : null;
+  if(typeof renderVpCalc==="function") renderVpCalc(); fillVK(rec&&rec.mode===state.mode?rec.vk:null); if(state.mode==="final") fillSO(rec&&rec.mode===state.mode?rec.so:null); mhdFill(rec&&rec.mode===state.mode?rec:null); if(state.mode==="final") fillOvum(rec&&rec.mode===state.mode?rec.ovum:null); updateSperre(); }
+function renderMengen(){ const st=staelle(), box=$("#mengen"); box.innerHTML="";
+  if(state.mode==="final" && st.length){ $("#stallInfo").textContent = st.length>1 ? st.length+" Ställe: "+st.map(s=>"Nr. "+s.nr).join(", ") : "Stall Nr. "+st[0].nr;
+    st.forEach((s,i)=>{ const d=document.createElement("div"); d.className="stall";
+      d.innerHTML='<div class="stallHead"><div class="ic">'+s.nr+'</div><div class="nm">Stall '+s.nr+'</div><div class="cap">'+stallCap(s)+'</div></div>'+
+        '<div style="margin-top:6px"><div style="font-size:15px;font-weight:800;margin:0 0 2px 2px">🧾 Ovum-Lieferschein-Nr. · Stall '+s.nr+' <span style="color:#9a3324">*</span></div><div style="font-size:11.5px;color:var(--muted);margin:0 0 6px 2px">oben links am Schein, ohne Leerzeichen, z. B. D1242572</div><input id="ov'+i+'" type="text" autocomplete="off" autocapitalize="characters" placeholder="D1242572" style="width:100%;max-width:220px;height:42px;border:1.5px solid var(--line);background:#faf7f1;border-radius:11px;padding:0 12px;font-size:16px;font-weight:700;font-family:inherit;text-transform:uppercase;letter-spacing:.04em"></div>'; box.appendChild(d);
+      const ov=d.querySelector("#ov"+i); ov.addEventListener("input",()=>{ const v=ov.value.replace(/\s+/g,"").toUpperCase(); if(v!==ov.value) ov.value=v; }); });
+    renderVK(); renderSO(); renderSum(); return; }
+  $("#stallInfo").textContent = st.length>1 ? st.length+" Ställe: "+st.map(s=>"Nr. "+s.nr).join(", ") : (st.length===1?"Stall Nr. "+st[0].nr:"");
+  if(st.length<=1){ const hens = st.length&&st[0].hens?" · "+fmt(st[0].hens)+" Hennen"+(herdenAlter(st[0].nr)?" · "+herdenAlter(st[0].nr):""):"";
+    box.innerHTML='<div class="amt p"><div class="top"><div class="em">🥚</div><div><div class="nm">Premium-Eier <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><div class="hint">leer lassen = nicht melden'+hens+'</div></div></div><div class="stepper"><button type="button" data-t="s0p" data-d="-1">−</button><input id="s0p" type="number" inputmode="numeric" min="0" step="60" placeholder="—"><button type="button" data-t="s0p" data-d="1">+</button></div></div><div class="amt w"><div class="top"><div class="em">🌿</div><div><div class="nm">Wieseneier <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><div class="hint">leer lassen = nicht melden</div></div></div><div class="stepper"><button type="button" data-t="s0w" data-d="-1">−</button><input id="s0w" type="number" inputmode="numeric" min="0" step="60" placeholder="—"><button type="button" data-t="s0w" data-d="1">+</button></div></div>';
+  } else { st.forEach((s,i)=>{ const d=document.createElement("div"); d.className="stall";
+      d.innerHTML='<div class="stallHead"><div class="ic">'+s.nr+'</div><div class="nm">Stall '+s.nr+'</div><div class="cap">'+stallCap(s)+'</div></div><div class="duo"><div class="fld"><div class="fl">🥚 Premium <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><input id="s'+i+'p" type="number" inputmode="numeric" min="0" step="60" placeholder="—"></div><div class="fld"><div class="fl">🌿 Wiesen <small style="font-weight:600;color:var(--muted)">(in Stück)</small></div><input id="s'+i+'w" type="number" inputmode="numeric" min="0" step="60" placeholder="—"></div></div>';
+      box.appendChild(d); }); }
+  box.querySelectorAll(".stepper button").forEach(b=>{ b.onclick=()=>{const inp=document.getElementById(b.dataset.t);let v=parseInt(inp.value||"0",10);if(isNaN(v))v=0;inp.value=Math.max(0,v+60*parseInt(b.dataset.d,10));renderSum();}; });
+  box.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{renderSum();renderVpCalc();vkPruef();})); renderSum(); renderVK(); }
+/* Ovum-Lieferscheinnummer je Stall (finale Meldung) */
+function readOvum(){ return staelle().map((s,i)=>{ const e=document.getElementById("ov"+i); return {nr:s.nr, v:e?e.value.replace(/\s+/g,"").toUpperCase():""}; }).filter(x=>x.v); }
+/* Ställe mit Liefermenge (verpackt oder sonstige Eier) – nur dort ist die Ovum-Nummer Pflicht (ausgestallte Ställe ohne Menge nicht) */
+function ovumPflicht(){ const t=readStaelle(), so=readSO(); return staelle().filter((s,i)=>{ const x=t[i]||{}, y=so.find(z=>String(z.nr)===String(s.nr));
+  return (x.p||0)+(x.w||0)>0 || (y && Object.keys(y.v).some(k=>y.v[k]>0)); }); }
+function fillOvum(ov){ staelle().forEach((s,i)=>{ const e=document.getElementById("ov"+i); if(e){ const x=(ov||[]).find(y=>String(y.nr)===String(s.nr)); e.value=x?x.v:""; } }); }
+function readStaelle1(){ const st=staelle(), n=Math.max(st.length,1), out=[];
+  if(state.mode==="final" && st.length) return st.map((s,i)=>{ const e=vkEier(i); return {nr:s.nr, p:e.p, w:e.w}; });
+  for(let i=0;i<n;i++){ const p=document.getElementById("s"+i+"p"), w=document.getElementById("s"+i+"w");
+    out.push({nr:st[i]?st[i].nr:null, p:(p&&p.value.trim()!=="")?Math.max(0,parseInt(p.value,10)):null, w:(w&&w.value.trim()!=="")?Math.max(0,parseInt(w.value,10)):null}); }
+  return out; }
+/* Summe aller MHD-Blöcke je Stall – das geht in die Kommissionierung */
+function readStaelle(){ const b=readStaelle1(), st=staelle(); if(typeof MHDZ==="undefined"||!MHDZ.length) return b;
+  return b.map((x,i)=>{ let p=x.p, w=x.w; const k=stKey(st[i]);
+    MHDZ.forEach(z=>{ const e=tmMenge(z, k); if(e.p) p=(p||0)+e.p; if(e.w) w=(w||0)+e.w; });
+    return {nr:x.nr, p, w}; }); }
+function fillInputs(prev){ const n=Math.max(staelle().length,1);
+  for(let i=0;i<n;i++){ const p=document.getElementById("s"+i+"p"), w=document.getElementById("s"+i+"w");
+    if(p)p.value=prev&&prev[i]&&prev[i].p!=null?prev[i].p:""; if(w)w.value=prev&&prev[i]&&prev[i].w!=null?prev[i].w:""; } renderSum(); }
+function totals(){ const st=readStaelle(); let p=null,w=null; st.forEach(s=>{if(s.p!=null)p=(p||0)+s.p; if(s.w!=null)w=(w||0)+s.w;}); return {p,w,st}; }
+function renderSum(){ if(typeof mhdSumme==="function") setTimeout(mhdSumme,0); const box=$("#sumBox"); const _f=state.mode==="final"&&staelle().length; if(staelle().length<=1&&!_f){box.innerHTML="";return;} const t=totals();
+  if(_f){ box.innerHTML='<div class="sum"><div><div class="lb">Liefermenge aus „Final verpackt“</div><div class="note">ergibt sich aus deiner Einteilung</div></div><div class="vals">🥚 '+(t.p==null?"—":fmt(t.p))+' &nbsp;·&nbsp; 🌿 '+(t.w==null?"—":fmt(t.w))+'</div></div>'; return; }
+  box.innerHTML='<div class="sum"><div><div class="lb">Summe Betrieb</div><div class="note">geht so in die Kommissionierung</div></div><div class="vals">🥚 '+(t.p==null?"—":fmt(t.p))+' &nbsp;·&nbsp; 🌿 '+(t.w==null?"—":fmt(t.w))+'</div></div>'; }
+function vpOf(){ return VP[state.farm]||{p6:true,w6:true,p10:true,w10:true}; }
+/* Vorschlag: möglichst wenig lose Eier. IFCO: 6er = 120, 10er = 140 Eier. */
+function packVorschlag(q, canSix, canTen){
+  const K=CONFIG.eierProGVE;
+  if(!q || q<=0) return {sechser:0, zehner:0};
+  let best={sechser:0, zehner:0, packed:-1};
+  const maxB = canTen ? Math.floor(q/K.zehner) : 0;
+  for(let bb=maxB; bb>=0; bb--){
+    const aa = canSix ? Math.floor((q - bb*K.zehner)/K.sechser) : 0;
+    if(aa<0) continue;
+    const packed = aa*K.sechser + bb*K.zehner;
+    if(packed>best.packed || (packed===best.packed && bb>best.zehner)) best={sechser:aa, zehner:bb, packed:packed};
+  }
+  return {sechser:best.sechser, zehner:best.zehner};
+}
+function vpAuto(){ const t=totals(), v=vpOf();
+  return { p:packVorschlag(t.p||0, v.p6!==false, v.p10!==false),
+           w:packVorschlag(t.w||0, v.w6!==false, v.w10!==false) }; }
+/* aktuell gueltige Aufteilung: Vorschlag oder manuell angepasst */
+function vpCurrent(){ const t=totals();
+  if(state.vpManual) return {t:t, p:{sechser:state.vpManual.p6, zehner:state.vpManual.p10},
+                                   w:{sechser:state.vpManual.w6, zehner:state.vpManual.w10}, manual:true};
+  const a=vpAuto(); return {t:t, p:a.p, w:a.w, manual:false}; }
+function eierVon(r){ const K=CONFIG.eierProGVE; return r.sechser*K.sechser + r.zehner*K.zehner; }
+function vpSave(){ const c=vpCurrent(); return {manual:c.manual, p:c.p, w:c.w}; }
+function vpStartManual(){ const c=vpCurrent();
+  state.vpManual={p6:c.p.sechser, p10:c.p.zehner, w6:c.w.sechser, w10:c.w.zehner}; renderVpCalc(); }
+function vpReset(){ state.vpManual=null; renderVpCalc(); }
+document.querySelector("#vpToggle").onclick=()=>{ state.vpManual ? vpReset() : vpStartManual(); };
+function vpBump(key,delta){ if(!state.vpManual) vpStartManual();
+  state.vpManual[key]=Math.max(0,(state.vpManual[key]||0)+delta); renderVpCalc(); }
+function renderVerpackung(){ const v=vpOf();
+  document.querySelector("#vpInfo").textContent = v.spar===false ? "kein Spar mobil" : (v.band ? "Band 10er: "+fmt(v.band) : "");
+  renderVpCalc(); }
+function renderVpCalc(){ if(!document.querySelector("#vpRows")) return;
+  const c=vpCurrent(), v=vpOf(), box=document.querySelector("#vpRows");
+  document.querySelector("#vpMode").textContent = c.manual ? "Selbst angepasst" : "Vorschlag der App";
+  document.querySelector("#vpToggle").textContent = c.manual ? "Vorschlag zurück" : "Anpassen";
+  const ges=(c.t.p||0)+(c.t.w||0);
+  if(c.manual){
+    const row=(nm,key,val,show)=> show? '<div class="vpe"><div class="nm">'+nm+'</div>'+
+      '<button type="button" data-k="'+key+'" data-d="-1">−</button><div class="cnt">'+val+'</div>'+
+      '<button type="button" data-k="'+key+'" data-d="1">+</button></div>' : '';
+    box.innerHTML='<div class="vpedit">'+
+      row("🥚 Premium 6er","p6",c.p.sechser, v.p6!==false)+
+      row("🥚 Premium 10er","p10",c.p.zehner, v.p10!==false)+
+      row("🌿 Wiese 6er","w6",c.w.sechser, v.w6!==false)+
+      row("🌿 Wiese 10er","w10",c.w.zehner, v.w10!==false)+'</div>';
+    box.querySelectorAll("button[data-k]").forEach(bt=>{ bt.onclick=()=>vpBump(bt.dataset.k, parseInt(bt.dataset.d,10)); });
+  } else {
+    const line=(icon,name,q,r)=>{
+      if(!q) return '<div class="vprow2"><div class="pl">'+icon+' '+name+'</div><div class="vpv">—</div></div>';
+      const parts=[]; const rest=q-eierVon(r);
+      if(r.sechser) parts.push('<b>'+r.sechser+'</b> × 6er-IFCO');
+      if(r.zehner)  parts.push('<b>'+r.zehner+'</b> × 10er-IFCO');
+      return '<div class="vprow2"><div class="pl">'+icon+' '+name+'<small>'+fmt(q)+' Eier gemeldet</small></div>'+
+        '<div class="vpv">'+(parts.join(' + ')||'zu wenig für eine Box')+
+        (rest ? '<span class="rst">'+fmt(rest)+' lose</span>' : '<span class="ok">kein Rest</span>')+'</div></div>';
+    };
+    box.innerHTML = line("🥚","Premium", c.t.p||0, c.p) + line("🌿","Wiese", c.t.w||0, c.w);
+  }
+  const boxes=c.p.sechser+c.p.zehner+c.w.sechser+c.w.zehner;
+  const packed=eierVon(c.p)+eierVon(c.w), rest=ges-packed;
+  /* Verpackung erst zeigen, wenn eine Menge da ist - vorher hat der Vorschlag keinen Inhalt.
+     (War im Entwurf dauerhaft ausgeblendet: der Landwirt konnte den Vorschlag nicht anpassen.) */
+  const vs=document.querySelector("#vpSec"); if(vs) vs.style.display = (CONFIG.vpAn && ges>0) ? "block" : "none";
+  document.querySelector("#vpCalc").innerHTML = ges
+    ? '<b>'+boxes+'</b> IFCO-Boxen gesamt &nbsp;·&nbsp; verpackt <b>'+fmt(packed)+'</b> von '+fmt(ges)+' Eiern &nbsp;·&nbsp; '+
+      (rest<0 ? '<b class="neg">'+fmt(-rest)+' Eier zu viel verpackt ⚠️</b>' : 'lose <b>'+fmt(rest)+'</b>')
+    : 'Sobald du Mengen einträgst, schlage ich die Verpackung vor.';
+}
+function renderWeek(){ const sec=$("#weekSec"), list=$("#weekList"); const days=DAYS.concat(DAYS.map(d=>d+"+")).filter(d=>state.week[d]);
+  if(!days.length){sec.style.display="none";return;} sec.style.display="block"; list.innerHTML="";
+  days.forEach(d=>{ const r=state.week[d], g=r.mode==="final", parts=[];
+    if(r.p!=null)parts.push("P "+fmt(r.p)); if(r.w!=null)parts.push("W "+fmt(r.w));
+    const row=document.createElement("div"); row.className="wkrow";
+    row.innerHTML='<div class="d '+(g?'g':'o')+'" style="font-size:12px;line-height:1.1;text-align:center">'+tagBasis(d)+'<br><small>'+abholung(d).date.getDate()+'.'+(abholung(d).date.getMonth()+1)+'.</small></div><div class="vv">'+(parts.join(" · ")||"—")+(r.wartet?'<br><small style="color:#8a5a12;font-weight:650">⏳ angefragt: '+(r.wartet.p!=null?'P '+fmt(r.wartet.p):'')+(r.wartet.w!=null?' · W '+fmt(r.wartet.w):'')+'</small>':'')+'</div><span class="st '+(g?'g':'o')+'">'+(g?'Final':'Prognose')+'</span><button class="ed">Ändern</button>';
+    row.querySelector(".ed").onclick=()=>{setMode(r.mode);selectDay(d);window.scrollTo({top:0,behavior:'smooth'});};
+    list.appendChild(row); }); }
+$("#send").onclick=async ()=>{ if(!state.farm){$("#pick").classList.add("show");return;}
+  if(!state.day){alert("Bitte einen Liefertag wählen.");return;}
+  if(state.mode==="prognose" && state.week[state.day] && state.week[state.day].mode==="final"){ alert("Für "+DAYNAME[tagBasis(state.day)]+" "+abholung(state.day).datum+" hast du schon die finale Liefermenge gemeldet.\nÄnderungen bitte als Liefermenge (grün) senden."); return; }
+  const _prevRec=state.week[state.day];
+  const t=totals(), _fin=!!(state.mode==="final" && staelle().length), so=_fin?readSO():[];
+  if(_fin){ const soAny=so.some(x=>Object.keys(x.v).some(k=>x.v[k]>0));
+    if(t.p==null&&t.w==null&&!soAny){alert("Bitte trage ein, was du final verpackt lieferst – und/oder deine sonstigen Eier.");return;}
+    const ohneAH=so.filter(x=>!(x.v.AH>0)).map(x=>x.nr);
+    if(ohneAH.length && !confirm((ohneAH.length===so.length?"Du hast keine Ab-Hof-Eier angegeben":"Keine Ab-Hof-Eier bei Stall "+ohneAH.join(", "))+".\n\nHast du sicher KEINE Ab-Hof-Eier?\n\nOK = stimmt, keine Ab-Hof-Eier\nAbbrechen = ich trage sie noch ein")){
+      const i=staelle().findIndex(s=>s.nr===ohneAH[0]), el=document.getElementById("so"+i+"AH"); if(el){ el.scrollIntoView({block:"center",behavior:"smooth"}); el.focus(); } return; }
+    so.forEach(x=>{ if(!(x.v.AH>0)) x.v.AH=0; });   // bestätigt: keine Ab-Hof-Eier
+    /* TWG eingetragen → nachfragen: wirklich keine Zertifizierung? (Jasmin 18.11.2026) */
+    { const twg=so.filter(x=>["AHT","AHST","ILT","ILST","SXLT"].some(k=>x.v[k]>0)).map(x=>x.nr);
+      if(twg.length && !confirm("⚠️ KEINE ZERTIFIZIERUNG\n\nDu hast TWG-Eier eingetragen"+(staelle().length>1?" (Stall "+twg.join(", ")+")":"")+".\n\nHast du im Moment tatsächlich keine Zertifizierung?\n\nOK = stimmt, keine Zertifizierung\nAbbrechen = ich korrigiere das noch")){
+        const i=staelle().findIndex(s=>s.nr===twg[0]), el=document.querySelectorAll('.twgbox')[Math.max(0,i)]; if(el){ el.scrollIntoView({block:"center",behavior:"smooth"}); } return; } }
+    { const ov=readOvum(), fehlt=ovumPflicht().filter(s=>!ov.some(x=>String(x.nr)===String(s.nr)));   // Pflichtfeld (Jasmin 12.11.2026)
+      if(fehlt.length){ alert("Bitte die Ovum-Lieferschein-Nummer eintragen"+(staelle().length>1?" – fehlt bei Stall "+fehlt.map(s=>s.nr).join(", "):"")+".\n\nOhne Ovum-Nummer kann die Liefermenge nicht gesendet werden.");
+        const i=staelle().findIndex(s=>s.nr===fehlt[0].nr), el=document.getElementById("ov"+i); if(el){ el.scrollIntoView({block:"center",behavior:"smooth"}); el.focus(); } return; } }
+    if(t.p==null) t.p=0; if(t.w==null) t.w=0; }
+  else if(t.p==null&&t.w==null){alert("Bitte mindestens eine Menge eintragen.");return;}
+  { const lf=lpPruefen(); if(lf){ alert(lf); const el=$("#lpA"); if(el){ el.scrollIntoView({block:"center",behavior:"smooth"}); } return; }
+    $("#mhd").value=lpMhd($("#lpA").value); MHDZ.forEach(z=>{ z.d=lpMhd(z.la); }); }
+  const _mt=mhdTeile();
+  if(_mt){ if(_mt.some(z=>!z.d)){ alert("Bitte bei jedem Block ein MHD-Datum eintragen."); return; }
+    const leer=_mt.map((z,i)=>(!z.p&&!z.w)?i+1:0).filter(x=>x); if(leer.length){ alert("Block "+leer.join(", ")+" hat keine Menge.\n\nBitte Menge eintragen oder den Block entfernen."); return; } }
+  state.week[state.day]={p:t.p,w:t.w,mode:state.mode,staelle:t.st,staelle1:readStaelle1(),mhd:$("#mhd").value,lp:{a:$("#lpA").value,b:$("#lpB").value},mhdz:_mt,ps:$("#ps").value,vp:vpSave(), vk:readVK(), so:so, ovum:_fin?readOvum():[], ts:Date.now()};
+  saveWeek(); renderWeek();
+  let zentral=false; window._wartet=null;
+  if(!CONFIG.demo){
+    const ab=abholung(state.day);   // <- Wochen-Routing: Do-Meldung fuer "Mo" meint die Folgewoche
+    const q=new URLSearchParams({
+      token:CONFIG.token, tag:tagBasis(state.day), lw:state.farm, packstelle:$("#ps").value, nr:farmOf().nummer||"",
+      status:state.mode, zielwoche:ab.kw, zieljahr:isoYear(ab.date), abholung:ab.datum
+    });
+    if(t.p!=null) q.set("premium",t.p);
+    if(t.w!=null) q.set("wiesen",t.w);
+    if(_mt || (state.mode==="final" && $("#mhd").value)) q.set("mhd", mhdText());
+    if(state.buero){ q.set("buero","1"); q.set("pin", mPin()||""); }   // Büro-Korrektur: ohne Freigabe/Sperre, ohne Zeitlimit
+    { q.set("lp", lpText()); const lbs=[$("#lpB").value].concat(MHDZ.map(z=>z.lb||"")).filter(x=>x).sort(); if(lbs.length) ls("wh_lp_last_"+state.farm, lbs[lbs.length-1]); }   // Legeperiode je Block: "05.11.2026–08.11.2026 | …"   // mehrere MHD: "28.11.2026: P 840 · W 240 | 30.11.2026: P 840 · W 0"
+    const st=(t.st||[]).filter(s=>(s.p!=null||s.w!=null)&&s.nr!=null).map(s=>"Stall "+s.nr+": P"+(s.p||0)+" W"+(s.w||0));
+    if(st.length) q.set("staelle",st.join(" | "));
+    { const vks=vkString(vkGesamt()); if(vks) q.set("verpackt",vks); }
+    if(_fin){ const ov=readOvum(); if(ov.length) q.set("ovum", ov.map(x=>x.nr+":"+x.v).join("|")); }
+    if(_fin){ const sos=so.map(x=>x.nr+":"+Object.keys(x.v).map(k=>k+"="+x.v[k]).join(",")).join(";"); if(sos) q.set("sonst",sos); }
+    const cv=vpCurrent(); const vp=[];
+    if(cv.p.sechser) vp.push("P6er x"+cv.p.sechser); if(cv.p.zehner) vp.push("P10er x"+cv.p.zehner);
+    if(cv.w.sechser) vp.push("W6er x"+cv.w.sechser); if(cv.w.zehner) vp.push("W10er x"+cv.w.zehner);
+    if(CONFIG.vpAn && vp.length) q.set("verpackung",vp.join(" | ")+(cv.manual?" (vom Landwirt angepasst)":""));
+    $("#send").disabled=true; $("#send").textContent="Sende\u2026";
+    if(VP[state.farm]) q.set("vp", JSON.stringify(VP[state.farm]));
+    $("#send").textContent="Sende & kommissioniere\u2026";
+    const antwort = await sende(CONFIG.webhook, q, 90000);
+    $("#send").disabled=false; setMode(state.mode);
+    if(!antwort.ok){
+      // NICHT als Erfolg ausgeben. Lokal ist gespeichert, zentral nicht.
+      window._fehler = antwort.error || "Unbekannter Fehler";
+      if(_prevRec) state.week[state.day]=_prevRec; else delete state.week[state.day]; saveWeek(); renderWeek();
+      alert("Nicht \u00fcbertragen!\n\n" + window._fehler +
+            "\n\nDeine Eingabe ist am Handy gespeichert. Bitte nochmal auf Senden tippen." +
+            "\nWenn es wieder nicht geht: im B\u00fcro anrufen.");
+      return;
+    }
+    window._wartet = antwort.wartet ? antwort : null;
+    if(antwort.wartet){ const r=state.week[state.day], al=antwort.alt||{}; r.wartet={p:t.p,w:t.w,id:antwort.id};
+      r.p=(al.premium===""||al.premium==null)?null:Number(al.premium); r.w=(al.wiesen===""||al.wiesen==null)?null:Number(al.wiesen); saveWeek(); renderWeek(); }
+    window._zut = antwort.zuteilung || null; window._betriebSheet = antwort.betrieb || state.farm;
+    window._zeile = antwort.zeile; zentral=true;
+  }
+  window._zentral=zentral;
+  const g=state.mode==="final", std=farmOf().packstelle, ps=$("#ps").value;
+  const _ab=abholung(state.day);
+  const rows=['<div class="r"><span class="k">Abholung 🚚</span><b>'+DAYNAME[tagBasis(state.day)]+', '+_ab.datum+'</b></div>',
+              '<div class="r"><span class="k">Wochendatei</span><b>KW '+_ab.kw+'</b></div>',
+              '<div class="r"><span class="k">Packstelle 📦</span><b>'+ps+(ps!==std?' ⚠️':'')+'</b></div>'];
+  if(staelle().length>1) t.st.forEach(s=>{ if(s.p!=null||s.w!=null)
+    rows.push('<div class="r"><span class="k">Stall '+s.nr+'</span><b>'+(s.p!=null?"P "+fmt(s.p):"")+(s.w!=null?(s.p!=null?" · ":"")+"W "+fmt(s.w):"")+'</b></div>'); });
+  if(t.p!=null) rows.push('<div class="r"><span class="k">Premium gesamt 🥚</span><b>'+fmt(t.p)+'</b></div>');
+  if(t.w!=null) rows.push('<div class="r"><span class="k">Wiesen gesamt 🌿</span><b>'+fmt(t.w)+'</b></div>');
+  const cc=vpCurrent(), bx=cc.p.sechser+cc.p.zehner+cc.w.sechser+cc.w.zehner;
+  const rst=((cc.t.p||0)+(cc.t.w||0))-(eierVon(cc.p)+eierVon(cc.w));
+  if(CONFIG.vpAn && bx){ const pp=[];
+    if(cc.p.sechser) pp.push("P 6er×"+cc.p.sechser); if(cc.p.zehner) pp.push("P 10er×"+cc.p.zehner);
+    if(cc.w.sechser) pp.push("W 6er×"+cc.w.sechser); if(cc.w.zehner) pp.push("W 10er×"+cc.w.zehner);
+    rows.push('<div class="r"><span class="k">Verpackung 📦'+(cc.manual?" (angepasst)":"")+'</span><b>'+pp.join(" · ")+'</b></div>');
+    rows.push('<div class="r"><span class="k">IFCO gesamt</span><b>'+bx+' Boxen'+(rst>0?' · '+fmt(rst)+' lose':(rst<0?' · '+fmt(-rst)+' zu viel ⚠️':''))+'</b></div>'); }
+  if(_mt) _mt.forEach((z,i)=>{ const l=tmVkListe(z); rows.push('<div class="r"><span class="k">MHD '+mhdDe(z.d)+' 📅</span><b>P '+fmt(z.p)+' · W '+fmt(z.w)+(l.length?'<br><small>verpackt: '+l.join(", ")+'</small>':'')+'</b></div>'); });
+  else if(g&&$("#mhd").value) rows.push('<div class="r"><span class="k">MHD 📅</span><b>'+$("#mhd").value.split("-").reverse().join(".")+'</b></div>');
+  /* je Stall ein Block: „Stall 34 · Ovum D12354“, darunter je Artikel eine Zeile (Jasmin 19.11.2026) */
+  { const ov=g?readOvum():[], vk=vkGesamt(), nrs=[...new Set(ov.map(x=>String(x.nr)).concat(vk.map(x=>String(x.nr))))];
+    if(nrs.length) rows.push('<div class="r stbx"><span class="k">'+(g?'Final verpackt 📦':'Bereits verpackt 📦')+'</span></div>'+nrs.map(nr=>{
+      const o=ov.find(x=>String(x.nr)===nr), v=vk.find(x=>String(x.nr)===nr), arts=v?Object.keys(v.v).filter(k=>v.v[k]>0):[];
+      return '<div class="stb"><div class="sth">Stall '+esc(nr)+(o?' <span class="sto">· Ovum '+esc(o.v)+'</span>':'')+'</div>'+
+        (arts.length?arts.map(k=>'<div class="sta"><b>'+v.v[k]+'×</b> '+esc(VKLBL[k]||k)+'</div>').join(""):'<div class="sta" style="color:var(--muted)">nichts verpackt</div>')+'</div>'; }).join("")); }
+  if(g) ((state.week[state.day]||{}).so||[]).forEach(x=>{ const t2=SOART.filter(a=>x.v[a[0]]>0).map(a=>fmt(x.v[a[0]])+" "+a[1]).join(" · ");
+    rows.push('<div class="r"><span class="k">Sonstige Eier'+(staelle().length>1?' St. '+x.nr:'')+' 🥚</span><b>'+(t2||"keine · Ab Hof: 0 bestätigt")+'</b></div>'); });
+  if(window._zut){ const z=window._zut;
+    if(z.ok && z.proBetrieb){ const mine=z.proBetrieb[window._betriebSheet]||{}; const t=Object.keys(mine).map(a=>"<b>"+mine[a]+"</b> "+(ZKURZ[a]||a)).join(" · ");
+      rows.push('<div class="r"><span class="k">Deine Einteilung 📦</span><b>'+(t||"noch nichts zugeteilt")+'</b></div>'); }
+    else if(z.status==="keine Bestellmengen") rows.push('<div class="r"><span class="k">Einteilung</span><b>folgt – Bestellungen fehlen noch</b></div>');
+    else if(z.status==="geplant") rows.push('<div class="r"><span class="k">Kommissionierung</span><b>wird berechnet – Wanderhuhn segnet ab</b></div>'); }
+  $("#doneSum").innerHTML=rows.join(""); $("#doneTitle").textContent="Danke, "+state.farm+"!";
+  $("#doneBadge").textContent=g?"Finale Liefermenge":"Prognose";
+  $("#doneMsg").innerHTML = window._zentral
+    ? "🧪 TEST – nichts übertragen. Im Echtbetrieb stünde das jetzt in der Kommissionierung KW " + _ab.kw +
+      (window._zeile ? " (Zeile " + window._zeile + ")" : "") + " — " +
+      (g ? "grün (finale Menge)." : "orange (Prognose).")
+    : "<b>Lokal gespeichert.</b> Zentrale Übertragung ist aus (demo:true).";
+  if(window._wartet){ const a=window._wartet.alt||{}, hatA=(a.premium!==""&&a.premium!=null)||(a.wiesen!==""&&a.wiesen!=null);
+    $("#doneTitle").textContent="Änderung angefragt"; $("#doneBadge").textContent="Wartet auf Freigabe";
+    $("#doneMsg").innerHTML=(abholung(state.day).vergangen?"⏳ Korrekturen vergangener Liefertage – <b>Wanderhuhn muss die Änderung freigeben.</b>":"⏳ Es ist nach 08:30 – <b>Wanderhuhn muss die Änderung freigeben.</b>")+" Bis dahin gilt in der Kommissionierung dein bisheriger Wert"+(hatA?" ("+((a.premium!==""&&a.premium!=null)?"P "+fmt(Number(a.premium)):"")+((a.wiesen!==""&&a.wiesen!=null)?" · W "+fmt(Number(a.wiesen)):"")+")":"")+". Sobald sie entschieden hat, siehst du es oben in der App."; }
+  if(window._zut && window._zut.ok && window._zut.proBetrieb) $("#doneMsg").innerHTML += "<br><br>📦 <b>Kommissionierung automatisch berechnet</b> – vorläufig, Wanderhuhn segnet sie noch ab.";
+  $("#done").classList.add("show"); ladeStatus(); };
+$("#newOne").onclick=()=>$("#done").classList.remove("show");
+$("#editAgain").onclick=()=>$("#done").classList.remove("show");
+/* Begrüßung mit Familienname (Wunsch Jasmin 22.10.2026) – Kürzel aus der Kommissionierung ausgeschrieben */
+/* Zwei Zauner-Betriebe: immer mit Vornamen anzeigen, sonst meldet einer beim falschen Betrieb (Hinweis Jasmin 22.10.2026) */
+const FAMNAME={"Zauner D":"Zauner (Daniel)","Zauner G":"Zauner (Gerhard)","Habetswall.":"Habetswallner","Denk Monika":"Denk (Monika)"};
+const ANZEIGE={"Zauner D":"Zauner Daniel","Zauner G":"Zauner Gerhard","Habetswall.":"Habetswallner"};
+function famName(n){ return FAMNAME[n]||n; }
+function anzeige(n){ return ANZEIGE[n]||n; }
+function setFarm(n){ state.farm=n; ls("wh_farm",n); state.week=loadWeek(n);
+  const f=CONFIG.farms[n]; $("#greet").textContent="Servus, Fam. "+famName(n)+" 👋";
+  $("#ps").value=f.packstelle; updatePSHint();
+  renderMengen(); renderWeek(); selectDay(f.day||naechsterTag()); ladeStatus();
+  $("#pick").classList.remove("show"); buildPicker(); }
+function buildPicker(){ const g=$("#pickGrid"); g.innerHTML="";
+  CONFIG.packstellen.forEach(p=>{
+    const names=Object.keys(CONFIG.farms).filter(n=>CONFIG.farms[n].packstelle===p);
+    if(!names.length) return;
+    const h=document.createElement("div"); h.className="grp"; h.textContent="📦 "+p; g.appendChild(h);
+    const grid=document.createElement("div"); grid.className="grid";
+    names.forEach(n=>{ const st=CONFIG.farms[n].staelle||[];
+      const b=document.createElement("button");
+      b.innerHTML=anzeige(n)+'<small>'+(st.length>1?st.length+" Ställe ("+st.map(s=>s.nr).join(", ")+")":(st.length?"Stall "+st[0].nr:"kein Stall"))+'</small>';
+      if(n===state.farm) b.classList.add("on");
+      b.onclick=()=>setFarm(n); grid.appendChild(b); });
+    g.appendChild(grid); }); }
+$("#changeFarm").onclick=e=>{e.preventDefault();$("#pick").classList.add("show");};
+
+/* ===== Neu 21.10.2026: Standard-Liefertag, 08:30-Sperre, verpackte Ware, Status, Master-Zugang ===== */
+/* Standard = naechster Liefertag (morgen; Fr/Sa/So -> Mo). Vorher: heutiger Wochentag = fast immer falsch. */
+function naechsterTag(){ return {0:"Mo",1:"Di",2:"Mi",3:"Do",4:"Fr",5:"Mo",6:"Mo"}[new Date().getDay()]; }
+function nachSperre(){ const n=new Date(); return n.getHours()*100+n.getMinutes() >= 830; }
+function updateSperre(){ const h=$("#sperreHint"); if(!h) return; const rec=state.day?state.week[state.day]:null;
+  const aend = !!(rec && rec.mode==="prognose" && state.mode==="prognose" && nachSperre());
+  h.style.display = aend ? "block" : "none";
+  if(aend) h.innerHTML = "⏰ <b>Nach 08:30:</b> Für "+DAYNAME[tagBasis(state.day)]+" "+abholung(state.day).datum+" hast du schon gemeldet. Eine Änderung kommt erst nach <b>Freigabe durch Wanderhuhn</b> in die Kommissionierung.";
+  if(!$("#send").disabled) $("#send").textContent = state.mode==="final" ? "Liefermenge senden" : (aend ? "Änderung anfragen" : "Prognose senden"); }
+
+/* Bereits verpackte Ware: IFCO-Boxen je Stall und Artikel -> Spalte "Bereits verpackt" im jeweiligen Artikelblock */
+/* Gruppen exakt wie in der Mengeneinteilung: GVE IFCO / GVE Karton / lose in Stk (30er) */
+const VKGRP=[
+  {t:"GVE IFCO",           c:"#a3261b", bg:"#fbe7e4", arts:[["M10","M 10er"],["P6","P 6er","p6"],["P10","P 10er","p10"],["W6","W 6er","w6"],["W10","W 10er","w10"],["EH","Ei Hero 6er"]]},
+  {t:"GVE Karton",         c:"#3d7a2a", bg:"#e9f4e2", arts:[["KW6","W 6er"],["KW10","W 10er"]]},
+  {t:"lose in Stück (30er)",c:"#3f5f80", bg:"#e6eef6", arts:[["LML","M+L"],["LM","M"],["LL","L"],["LMLR","M+L Regional"]]}];
+/* Artikelnummern laut Artikeltabelle (Jasmin 17.11.2026) – V7W Wiese 10er Karton steht nicht in der Tabelle */
+const ARTNR={M10:386,P6:371,P10:384,W6:385,W10:372,EH:383,KW6:60,LML:1,LM:72,LL:73,LMLR:297};
+const vkLbl=a=>'<span>'+a[1]+(ARTNR[a[0]]!=null?' <span class="anr">('+ARTNR[a[0]]+')</span>':'')+'</span>';
+const VKART=[].concat(...VKGRP.map(g=>g.arts));
+/* Eier je Einheit: IFCO 6er 20x6=120, IFCO 10er 14x10=140, Karton W 6er 60, Karton W 10er 70, lose = Stück (wie ZT_ART am Server) */
+const VKEI={P6:["P",120],P10:["P",140],M10:["P",140],EH:["P",120],LML:["P",1],LM:["P",1],LL:["P",1],LMLR:["P",1],W6:["W",120],W10:["W",140],KW6:["W",60],KW10:["W",70]};
+function vkEier(i){ let p=0,w=0,any=false; Object.keys(VKEI).forEach(k=>{ const el=document.getElementById("vk"+i+k); const v=el?parseInt(el.value,10):0;
+    if(v>0){ any=true; if(VKEI[k][0]==="P") p+=v*VKEI[k][1]; else w+=v*VKEI[k][1]; } }); return any?{p,w}:{p:null,w:null}; }
+/* Sonstige Eier (Tagesübersicht Prod. sonst. Eier) – füllt der Landwirt bei der finalen Liefermenge selbst aus, in Stück */
+/* [Code, Name, TWG?, Artikelnummer, Zeile] – Artikelnummern laut Artikeltabelle, Zeile 1 = Ab Hof/Spende, Zeile 2 = Inlose/Inlose S/S-XL (Jasmin 17.11.2026) */
+const SOART=[["AH","Ab Hof M-XL",0,76,1],["AHS","Eier ab Hof S",0,414,1],["SP","Ei lose M+L Spende",0,397,1],["IL","Inlose M-XL",0,75,2],["ILS","Inlose S",0,71,2],["SXL","S-XL gemischt",0,336,2],
+  ["NV","Nicht verwertbare Eier",0,412,3],   /* Jasmin 07.12.2026 */
+  /* TWG = ohne Auslobungen/Zertifizierungen (z. B. neue LW) – eigene Artikel laut Artikeltabelle (Jasmin 16.11.2026) */
+  ["AHT","Eier ab Hof M-XL TWG",1,288,1],["AHST","Eier ab Hof S TWG",1,415,1],["ILT","Inlose M-XL TWG",1,165,2],["ILST","Inlose S TWG",1,309,2],["SXLT","Ei lose S-XL TWG",1,363,2]];
+function soGrid(i, twg, zeile){ return '<div class="vkg" style="align-items:end'+(zeile>=2?';margin-top:6px':'')+'">'+SOART.filter(a=>!!a[2]===twg&&a[4]===zeile).map(a=>
+  '<label'+(a[0]==="NV"?' class="nv"':'')+'><span>'+a[1]+' <span class="anr">('+a[3]+')</span></span><input type="number" inputmode="numeric" min="0" id="so'+i+a[0]+'" placeholder="0"></label>').join("")+'</div>'; }
+const SXL_INFO='<div class="vkhint" style="margin-top:6px">ℹ️ <b>S-XL</b>: nur bis zum <b>ersten Verpacken nach der Einstallung</b> erfassen – danach gelten die Eier als <b>Inlose S</b>.</div>';
+function renderSO(){ const st=staelle(), cards=[...document.querySelectorAll("#mengen .stall")];
+  st.forEach((s,i)=>{ const host=cards[i]; if(!host) return; const w=document.createElement("div"); w.className="vkin";
+    w.innerHTML='<div class="vkt2 open" style="cursor:default">🥚 Sonstige Eier'+(st.length>1?' (Stall '+s.nr+')':'')+' <span class="vkcnt">in Stück</span></div><div class="vkpanel">'+
+      soGrid(i,false,1)+soGrid(i,false,2)+SXL_INFO+'<div class="nvbox">'+soGrid(i,false,3)+'</div>'+
+      '<div class="twgbox"><div class="twgh"><span class="twgb">TWG</span>ohne Auslobungen/Zertifizierungen<small>nur eintragen, wenn du im Moment <b>keine Zertifizierung</b> hast (z. B. neue Landwirte)</small></div>'+
+      soGrid(i,true,1)+soGrid(i,true,2)+'</div></div>';
+    host.appendChild(w); }); }
+function readSO(){ return staelle().map((s,i)=>{ const v={}; SOART.forEach(a=>{ const el=document.getElementById("so"+i+a[0]);
+    if(el&&el.value.trim()!=="") v[a[0]]=Math.max(0,parseInt(el.value,10)||0); }); return {nr:s.nr,v}; }); }
+function fillSO(so){ const st=staelle(); st.forEach((s,i)=>SOART.forEach(a=>{ const el=document.getElementById("so"+i+a[0]); if(el) el.value=""; }));
+  (so||[]).forEach(x=>{ const i=st.findIndex(s=>s.nr===x.nr); if(i<0) return; Object.keys(x.v).forEach(k=>{ const el=document.getElementById("so"+i+k); if(el) el.value=x.v[k]; }); }); }
+/* mit Artikelnummer, z. B. „M 10er IFCO (386)“ – Packstellen-Liste, Zusammenfassung, Master (Jasmin 18.11.2026) */
+const VKLBL={}; VKGRP.forEach(g=>g.arts.forEach(a=>{ VKLBL[a[0]]=a[1]+(g.t==="GVE IFCO"?" IFCO":g.t==="GVE Karton"?" Karton":" lose")+(ARTNR[a[0]]!=null?" ("+ARTNR[a[0]]+")":""); }));
+/* "Bereits verpackt" sitzt direkt im jeweiligen Stall – zum Auf-/Zuklappen (Wunsch 21.10.2026) */
+function renderVK(){ const st=staelle(), cap=vpOf(), sec=$("#vkSec"); if(sec) sec.style.display="none"; if(!st.length) return;
+  const cards=[...document.querySelectorAll("#mengen .stall")];
+  st.forEach((s,i)=>{ let host=cards[i];
+    if(!host){ host=document.createElement("div"); host.className="stall vkhost"; $("#mengen").appendChild(host); }
+    const w=document.createElement("div"); w.className="vkin vkbox";
+    w.innerHTML='<button type="button" class="vkt2" id="vkb'+i+'">'+(state.mode==="final"?'📦 Final verpackt':'📦 Bereits verpackt')+(st.length>1?' (Stall '+s.nr+')':'')+' <span class="vkcnt" id="vkc'+i+'"></span><span class="chev">▾</span></button>'+
+      '<div class="vkpanel" id="vkp'+i+'" style="display:none"><div class="vkhint">'+(state.mode==="final"?'Deine finale Liefermenge bitte in <b>Verpackungseinheiten</b> melden – also wie viele <b>IFCO- oder Kartonboxen</b> du verpackt hast. Lose Ware in Stück.':'IFCO und Karton in GVE (Boxen), lose Ware in Stück.')+'</div>'+
+      VKGRP.map(g=>{ const arts=g.arts.filter(a=>!a[2]||cap[a[2]]!==false); if(!arts.length) return "";
+        return '<div class="vkgt" style="color:'+g.c+';background:'+g.bg+'">'+g.t+'</div><div class="vkg">'+
+          arts.map(a=>'<label>'+vkLbl(a)+'<input type="number" inputmode="numeric" min="0" id="vk'+i+a[0]+'" placeholder="0"></label>').join("")+'</div>'; }).join("")+
+      '<div class="vkw" id="vkw'+i+'"></div></div>';
+    host.appendChild(w);
+    w.querySelector(".vkt2").onclick=()=>vkAuf(i, $("#vkp"+i).style.display==="none");
+    w.querySelectorAll("input").forEach(x=>x.addEventListener("input",()=>{ vkZaehl(i); vkPruef(); renderSum(); })); });
+  if(state.mode==="final") st.forEach((s,i)=>vkAuf(i,true)); }
+function vkAuf(i,auf){ const p=$("#vkp"+i), b=$("#vkb"+i); if(!p) return; p.style.display=auf?"block":"none"; b.classList.toggle("open",auf); }
+function vkZaehl(i){ let n=0; VKART.forEach(a=>{ const el=document.getElementById("vk"+i+a[0]); const v=el?parseInt(el.value,10):0; if(v>0) n+=v; });
+  const c=$("#vkc"+i); if(c) c.textContent = n ? "· "+n+" eingetragen" : ""; return n; }
+function readVK(){ const out=[]; staelle().forEach((s,i)=>{ const v={};
+    VKART.forEach(a=>{ const el=document.getElementById("vk"+i+a[0]); if(el&&el.value.trim()!==""){ const n=Math.max(0,parseInt(el.value,10)||0); if(n>0) v[a[0]]=n; } });
+    if(Object.keys(v).length) out.push({nr:s.nr,v}); }); return out; }
+function vkString(vk){ return vk.map(x=>x.nr+":"+Object.keys(x.v).map(k=>k+"="+x.v[k]).join(",")).join(";"); }
+function fillVK(vk){ const st=staelle();
+  st.forEach((s,i)=>VKART.forEach(a=>{ const el=document.getElementById("vk"+i+a[0]); if(el) el.value=""; }));
+  (vk||[]).forEach(x=>{ const i=st.findIndex(s=>s.nr===x.nr); if(i<0) return; Object.keys(x.v).forEach(k=>{ const el=document.getElementById("vk"+i+k); if(el) el.value=x.v[k]; }); });
+  st.forEach((s,i)=>vkAuf(i, state.mode==="final" || vkZaehl(i)>0)); vkPruef(); renderSum(); }
+function vkPruef(){ const t=totals(), st=staelle(); st.forEach((s,i)=>{ const w=$("#vkw"+i); if(w) w.innerHTML=""; });
+  if(state.mode==="final") return;   // im Final ist die Verpackung selbst die Liefermenge
+  readVK().forEach(x=>{ const i=st.findIndex(y=>y.nr===x.nr), s=t.st[i]||{}, w=$("#vkw"+i); if(!w) return; const warn=[];
+    const pe=(x.v.P6||0)*CONFIG.eierProGVE.sechser+(x.v.P10||0)*CONFIG.eierProGVE.zehner, we=(x.v.W6||0)*CONFIG.eierProGVE.sechser+(x.v.W10||0)*CONFIG.eierProGVE.zehner;
+    if(pe && (s.p==null||pe>s.p)) warn.push(fmt(pe)+" Premium-Eier verpackt, aber nur "+fmt(s.p||0)+" gemeldet");
+    if(we && (s.w==null||we>s.w)) warn.push(fmt(we)+" Wiesen-Eier verpackt, aber nur "+fmt(s.w||0)+" gemeldet");
+    w.innerHTML = warn.length ? "⚠️ "+warn.join("<br>⚠️ ") : ""; }); }
+$("#vkTog").onclick=()=>{ $("#vkBox").style.display="block"; $("#vkTog").style.display="none"; };
+$("#vkClose").onclick=()=>fillVK(null);
+
+/* Status der Aenderungsanfragen fuer den Landwirt */
+let statusTimer=null;
+function datumVon(s){ const m=String(s||"").replace(/^'/,"").match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m?new Date(+m[3],+m[2]-1,+m[1]):null; }
+async function ladeStatus(){ try{ vbMeine(); }catch(e){} const box=$("#statBox"); if(!box||!state.farm||CONFIG.demo) return;
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"status",lw:state.farm}),12000);
+  if(!a||!a.ok){ return; }
+  const heute=new Date(); heute.setHours(0,0,0,0);
+  const items=(a.anfragen||[]).filter(x=>x.status!=="ersetzt" && (!datumVon(x.abholung) || datumVon(x.abholung)>=heute)).slice(-4);
+  const zahl=(p,w)=>(p!==""&&p!=null?"P "+fmt(Number(p)):"")+(w!==""&&w!=null?(p!==""&&p!=null?" · ":"")+"W "+fmt(Number(w)):"");
+  box.innerHTML=items.map(x=>{ const was=(DAYNAME[x.tag]||x.tag)+" "+String(x.abholung).replace(/^'/,"")+" → "+zahl(x.neuP,x.neuW);
+    if(x.status==="offen")       return '<div class="si o">⏳ Änderung <b>'+was+'</b> wartet auf Freigabe durch Wanderhuhn.</div>';
+    if(x.status==="freigegeben") return '<div class="si g">✓ Änderung <b>'+was+'</b> wurde freigegeben.</div>';
+    if(x.status==="abgelehnt")   return '<div class="si r">✗ Änderung <b>'+was+'</b> wurde abgelehnt – es gilt weiter '+zahl(x.altP,x.altW)+'.</div>';
+    return ""; }).join("");
+  { const m=a.material||[], off=m.filter(x=>x.status==="offen"), erl=m.filter(x=>/erledigt/.test(x.status)).slice(-2);
+    box.innerHTML += off.map(x=>'<div class="si o">📦 Gemeldet: <b>'+esc(x.artikel)+'</b> – '+esc(x.stand)+' ('+x.eingang+') · Wanderhuhn ist informiert.</div>').join("")
+                  + erl.map(x=>'<div class="si g">✓ Verpackung <b>'+esc(x.artikel)+'</b>: vom Büro erledigt ('+x.erledigt+').</div>').join(""); }
+  let geaendert=false;
+  items.forEach(x=>{ const r=state.week[x.tag]; if(!r||!r.wartet||r.wartet.id!==x.id) return;
+    if(x.status==="freigegeben"){ r.p=r.wartet.p; r.w=r.wartet.w; delete r.wartet; geaendert=true; }
+    if(x.status==="abgelehnt"){ delete r.wartet; geaendert=true; } });
+  if(geaendert){ saveWeek(); renderWeek(); updateSperre(); }
+  clearTimeout(statusTimer); if(items.some(x=>x.status==="offen")) statusTimer=setTimeout(ladeStatus,60000); }
+
+/* ===== Master-Zugang fuer Jasmin: ?master ===== */
+let mTimer=null, mLetzte=-1;
+function mPin(v){ return ls("wh_master_pin",v); }
+async function mLoad(){ clearTimeout(mTimer); const pin=mPin(); if(!pin){ mShowPin(); return; }
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"offen",pin}),45000);
+  if(!a.ok){ if(a.pin===false){ try{localStorage.removeItem("wh_master_pin");}catch(e){} mShowPin("PIN falsch."); return; }
+    $("#mSub").textContent="Keine Verbindung – neuer Versuch in 20 s ("+(a.error||"")+")"; mTimer=setTimeout(mLoad,20000); return; }
+  $("#mPin").style.display="none";
+  const of=a.offen||[], er=a.erledigt||[], mat=a.material||[], zut=a.zuteilungen||[], ges=of.length+mat.length+zut.length; window._matOffen=mat;
+  document.title=(ges?"("+ges+") ":"")+"Freigaben · Wanderhuhn";
+  if(mLetzte>=0 && ges>mLetzte){ try{ navigator.vibrate&&navigator.vibrate([150,80,150]); }catch(e){} }
+  mLetzte=ges;
+  $("#mSub").textContent=(zut.length? zut.length+"× Zuteilung bestätigen · ":"")+(mat.length? mat.length+"× Verpackung fehlt · ":"")+(of.length? of.length+" offene Änderung"+(of.length>1?"en":"") : "Keine offenen Änderungen")+" · Stand "+a.jetzt+" Uhr · aktualisiert sich alle 20 Sekunden";
+  $("#mList").innerHTML = (zut.length ? '<div class="lbl" style="margin:16px 0 0;color:#1f6b45">📦 Neuer Kommissionierungsvorschlag – bitte absegnen</div>'+zut.map(mZutCard).join("") : "")
+    + (mat.length ? '<div class="lbl" style="margin:16px 0 0;color:#9a3324">⚠️ Verpackung fehlt</div>'+mat.map(mMatCard).join("") : "")
+    + (mat.length ? '<div class="lbl" style="margin:20px 0 0">Änderungen nach 08:30</div>' : "")
+    + (of.length ? of.map(mCard).join("") : '<div class="mempty">✓ Keine Änderung wartet auf Freigabe.</div>');
+  $("#mList").querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>mDecide(b.dataset.id,b.dataset.act,b));
+  $("#mList").querySelectorAll("[data-zeige]").forEach(b=>b.onclick=()=>{ zTabs("Z"); zLaden(b.dataset.zeige); });
+  const farbe={freigegeben:"#1f6b45",abgelehnt:"#9a3324"};
+  $("#mLog").innerHTML = er.length ? '<div class="lbl" style="margin:0 0 6px">Zuletzt entschieden</div>'+er.map(x=>'<div class="row"><span>'+x.betrieb+' · '+x.tag+' '+x.abholung+' · P '+fmt(Number(x.neuP||0))+(x.neuW!==""?' · W '+fmt(Number(x.neuW)):'')+'</span><b style="color:'+(farbe[x.status]||"#988d7c")+'">'+x.status+' '+(x.entschieden||"")+'</b></div>').join("") : "";
+  mTimer=setTimeout(mLoad,20000); }
+function mVal(alt,neu){ const a=(alt===""||alt==null)?null:Number(alt), n=(neu===""||neu==null)?null:Number(neu);
+  if(n==null) return a==null?"—":fmt(a)+' <small style="color:#988d7c">(unverändert)</small>';
+  return (a!=null&&a!==n?'<span class="old">'+fmt(a)+'</span>':'')+'<span class="new">'+fmt(n)+'</span>'; }
+function mVerpackt(s){ return String(s||"").split(";").filter(Boolean).map(t=>{ const [st,w]=t.split(":"); return "<b>Stall "+st+"</b><br>"+(w||"").split(",").filter(Boolean).map(x=>{const [k,n]=x.split("=");return n+"× "+(VKLBL[k]||k);}).join("<br>"); }).join("<br><br>"); }
+function mCard(x){ return '<div class="mcard"><div class="top"><div class="who">'+x.betrieb+' <span style="font-weight:600;color:#988d7c;font-size:13px">· '+x.packstelle+'</span></div><div class="when">eingegangen '+x.eingang+'</div></div>'+
+  '<div class="chg"><span class="k">Liefertag</span><b>'+(DAYNAME[x.tag]||x.tag)+', '+x.abholung+' · KW '+x.kw+'</b>'+
+  '<span class="k">Premium</span><span>'+mVal(x.altP,x.neuP)+'</span><span class="k">Wiese</span><span>'+mVal(x.altW,x.neuW)+'</span>'+
+  (x.staelle?'<span class="k">Ställe</span><span>'+x.staelle+'</span>':'')+(x.verpackt?'<span class="k">Verpackt</span><span>'+mVerpackt(x.verpackt)+'</span>':'')+'</div>'+
+  '<div class="acts"><button class="mbtn ok" type="button" data-act="freigeben" data-id="'+x.id+'">✓ Freigeben</button><button class="mbtn no" type="button" data-act="ablehnen" data-id="'+x.id+'">Ablehnen</button></div></div>'; }
+async function mDecide(id,act,btn){ if(act==="ablehnen" && !confirm("Änderung wirklich ablehnen? Es bleibt der bisherige Wert.")) return;
+  const card=btn.closest(".mcard"); card.querySelectorAll("button").forEach(b=>b.disabled=true); btn.textContent="…";
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:act,id,pin:mPin()}),60000);
+  if(!a.ok) alert("Nicht durchgeführt:\n"+(a.error||"Fehler"));
+  mLoad(); }
+function mShowPin(err){ $("#mPin").style.display="block"; $("#mPinErr").textContent=err||""; $("#mList").innerHTML=""; $("#mLog").innerHTML="";
+  const los=async()=>{ const v=$("#mPinIn").value.trim(); if(!v) return; $("#mPinBtn").disabled=true;
+    const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"login",pin:v}),15000); $("#mPinBtn").disabled=false;
+    if(a.ok){ mPin(v); mLoad(); } else { $("#mPinErr").textContent=a.pin===false?"PIN falsch.":(a.error||"Keine Verbindung"); } };
+  $("#mPinBtn").onclick=los; $("#mPinIn").onkeydown=e=>{ if(e.key==="Enter") los(); }; }
+
+/* ===== Verpackung geht aus (21.10.2026) ===== */
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* ===== Verpackungsbestellung (Jasmin 02.12.2026, „Verpackung Artikelliste Verpackung.xlsx“) – identisch am Server (VP_ART) ===== */
+const VBART=[["Etiketten",[["50","Etikett Thermal Top 31 x 22 mm","ETI-EVE KL","Rolle"],["52","Etikett Thermal Top 101 x 76 mm","ETI-GVE","Rolle"],["53","Etikett SSCC","ETI-SSCC","Rolle"]]],
+  ["Verpackung",[["34","Eve Nestpack 2 x 6er Toskana Braun","Premium 2x6er","Palette"],["81","Eve Nestpack 10er Toskana Braun","Premium 10er","Palette"],
+    ["33","Eve Effect+ 2 x 6er Wiesen-Kräuterei, bedruckt","Wiese 2x6er","Palette"],["248","Eve Effect+ 10er weiß, bedruckt DANKE","Wiese 10er","Palette"],
+    ["178","Eve Effect+ 10er weiß, unbedruckt","Weiß 10er","Palette"],["276","Eve Nestpack grau SPAR Mobile","","Palette"],["387","Eve Eihero 2 x 6er","","Palette"],
+    ["29","Eierhöcker 30er Multi-K grau","","Palette"],["159","1-kg-Eierverpackung 174/100/117","","Bund"],["236","Banderole 10er","","Karton"],["38","Banderole 6er","","Karton"],
+    ["48","Booklet-Neckhanger Premium-SPAR (ohne Faden)","","Stück"],["32","Eiersteige GVE","","Stück"],["254","Umkarton Würfel 180er","","Bund"],["31","Umkarton 17 (360er)","","Bund"]]],
+  ["Versand",[["77","Europalette","","Stück"],["49","Wickelfolie / Stretchfolie 15 µ","","Karton"]]]];
+function vbRender(){ $("#vbList").innerHTML=VBART.map(([t,arts])=>'<div class="vbgt">'+t+'</div>'+arts.map(a=>{ const pal=a[3]==="Palette";
+    return '<div class="vbr"><div class="an">'+esc(a[1])+' <span class="anr">('+a[0]+')</span><small>'+(a[2]?esc(a[2])+' · ':'')+a[3]+(pal?' · ab 0,5':' · ab 1')+'</small></div>'+
+      '<input type="number" inputmode="decimal" min="0" step="'+(pal?"0.5":"1")+'" placeholder="0" data-vb="'+a[0]+'"></div>'; }).join("")).join("");
+  $("#vbList").querySelectorAll("input").forEach(e=>e.addEventListener("input",()=>e.closest(".vbr").classList.toggle("on",parseFloat(e.value.replace(",","."))>0))); }
+function vbLesen(){ const pos=[], fehler=[];
+  VBART.forEach(([t,arts])=>arts.forEach(a=>{ const e=document.querySelector('#vbList input[data-vb="'+a[0]+'"]'); if(!e||e.value.trim()==="") return;
+    const m=parseFloat(e.value.replace(",",".")); if(!(m>0)) return; const pal=a[3]==="Palette";
+    if(pal ? (m<0.5||Math.round(m*2)!==m*2) : (m<1||Math.round(m)!==m)) fehler.push(a[1]+": "+(pal?"ab 0,5 Paletten, in 0,5er-Schritten":"ganze Zahl ab 1"));
+    else pos.push({nr:a[0],name:a[1],einheit:a[3],m}); }));
+  return {pos,fehler}; }
+/* Offene Bestellungen des Landwirts – je Artikel „Erhalten“ bestätigen (Jasmin 09.12.2026) */
+async function vbMeine(){ const sec=$("#vbOffSec"); if(!sec) return; if(!state.farm||CONFIG.demo){ sec.style.display="none"; return; }
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"vp_meine",lw:state.farm}),15000);
+  if(!a||!a.ok||!a.offen||!a.offen.length){ sec.style.display="none"; return; }
+  sec.style.display="block";
+  $("#vbOffList").innerHTML=a.offen.map(x=>'<div class="vbo"><div class="an">'+vbZahl(x.menge)+' '+esc(x.einheit)+' · '+esc(x.artikel)+' <span class="anr">('+esc(x.nr)+')</span>'+
+      '<small>angefordert '+esc(x.eingang)+' <span class="vbst '+esc(x.status)+'">'+(x.status==="versandt"?"bestellt"+(x.versandt?" "+esc(x.versandt):""):"offen")+'</span></small></div>'+
+      '<button type="button" data-id="'+esc(x.id)+'" data-nr="'+esc(x.nr)+'">✓ Erhalten</button></div>').join("");
+  $("#vbOffList").querySelectorAll("button").forEach(b=>b.onclick=async()=>{ const t=b.closest(".vbo").querySelector(".an").childNodes[0].textContent.trim();
+    if(!confirm("Erhalt bestätigen?\n\n"+t)) return; b.disabled=true; b.textContent="…";
+    const r=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"vp_erhalten",lw:state.farm,id:b.dataset.id,nr:b.dataset.nr}),15000);
+    if(!r.ok){ alert(r.error||"Nicht gespeichert – bitte nochmal versuchen."); b.disabled=false; b.textContent="✓ Erhalten"; return; }
+    vbMeine(); }); }
+$("#vbTog").onclick=()=>{ $("#vbBox").style.display="block"; $("#vbTog").style.display="none"; $("#vbMsg").innerHTML=""; if(!$("#vbList").innerHTML) vbRender(); };
+$("#vbClose").onclick=()=>{ $("#vbBox").style.display="none"; $("#vbTog").style.display="block"; };
+$("#vbSend").onclick=async()=>{ if(!state.farm){ $("#pick").classList.add("show"); return; }
+  const {pos,fehler}=vbLesen();
+  if(fehler.length){ $("#vbMsg").innerHTML='<span style="color:#9a3324">'+fehler.map(esc).join("<br>")+'</span>'; return; }
+  if(!pos.length){ $("#vbMsg").innerHTML='<span style="color:#9a3324">Bitte bei mindestens einem Artikel eine Menge eintragen.</span>'; return; }
+  const gross=pos.filter(p=>p.einheit==="Palette"?p.m>5:p.m>50);
+  if(gross.length && !confirm("Achtung, große Menge:\n"+gross.map(p=>String(p.m).replace(".",",")+" "+p.einheit+" – "+p.name).join("\n")+"\n\nIst das wirklich richtig?")) return;
+  if(!confirm("Diese Verpackung bestellen?\n\n"+pos.map(p=>"• "+String(p.m).replace(".",",")+" "+p.einheit+" – "+p.name).join("\n"))) return;
+  if(CONFIG.demo){ $("#vbMsg").innerHTML='<span style="color:#1f6b45;font-weight:700">Testmodus – nichts übertragen.</span>'; return; }
+  const b=$("#vbSend"); b.disabled=true; b.textContent="Sende…";
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"vp_bestellen",lw:state.farm,packstelle:$("#ps").value,
+    positionen:pos.map(p=>p.nr+"="+p.m).join(";"),bemerkung:$("#vbNote").value.trim()}),20000);
+  b.disabled=false; b.textContent="Bestellung an Wanderhuhn senden";
+  if(!a.ok){ $("#vbMsg").innerHTML='<span style="color:#9a3324">Nicht übertragen: '+esc(a.error||"Fehler")+' – bitte nochmal senden oder im Büro anrufen.</span>'; return; }
+  $("#vbMsg").innerHTML='<span style="color:#1f6b45;font-weight:700">✓ Bestellt ('+a.positionen+' Artikel) – Wanderhuhn ist informiert.</span>';
+  $("#vbNote").value=""; vbRender(); vbMeine(); };
+const MATART=[["P6","P 6er"],["P10","P 10er"],["W6","W 6er"],["W10","W 10er"],["M10","M 10er"],["EH","Ei Hero 6er"],["KGVE","Karton GVE"],["ST30","30er-Steigen"]];   // Karton nur als GVE (Jasmin 18.11.2026)
+let matSel=new Set(), matStand="aus";
+function renderMat(){ $("#matChips").innerHTML=MATART.map(a=>'<span class="chip'+(matSel.has(a[0])?' on':'')+'" data-k="'+a[0]+'">'+a[1]+'</span>').join("");
+  $("#matChips").querySelectorAll(".chip").forEach(c=>c.onclick=()=>{ const k=c.dataset.k; if(matSel.has(k)) matSel.delete(k); else matSel.add(k); renderMat(); });
+  document.querySelectorAll("#matStand button").forEach(b=>{ b.classList.toggle("on",b.dataset.s===matStand); b.onclick=()=>{ matStand=b.dataset.s; renderMat(); }; });
+  $("#matSend").textContent = matStand==="wieder" ? "Als wieder vorhanden melden" : "An Wanderhuhn melden"; }
+$("#matTog").onclick=()=>{ $("#matBox").style.display="block"; $("#matTog").style.display="none"; $("#matMsg").innerHTML=""; renderMat(); };
+$("#matClose").onclick=()=>{ $("#matBox").style.display="none"; $("#matTog").style.display="block"; };
+$("#matSend").onclick=async()=>{ if(!state.farm){ $("#pick").classList.add("show"); return; }
+  if(!matSel.size){ $("#matMsg").innerHTML='<span style="color:#9a3324">Bitte mindestens eine Verpackung antippen.</span>'; return; }
+  const b=$("#matSend"); b.disabled=true; b.textContent="Sende…";
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"material",lw:state.farm,packstelle:$("#ps").value,
+    artikel:[...matSel].join(","),stand:matStand,bemerkung:$("#matNote").value.trim()}),15000);
+  b.disabled=false; renderMat();
+  if(!a.ok){ $("#matMsg").innerHTML='<span style="color:#9a3324">Nicht übertragen: '+esc(a.error||"Fehler")+' – bitte nochmal senden oder im Büro anrufen.</span>'; return; }
+  $("#matMsg").innerHTML='<span style="color:#1f6b45;font-weight:700">✓ '+(matStand==="wieder"?"Als wieder vorhanden gemeldet.":"Gemeldet – Wanderhuhn ist informiert.")+'</span>';
+  matSel.clear(); $("#matNote").value=""; renderMat(); ladeStatus(); };
+function mMatCard(x){ return '<div class="mcard" style="border-left:5px solid #c0392b"><div class="top"><div class="who">'+esc(x.betrieb)+' <span style="font-weight:600;color:#988d7c;font-size:13px">· '+esc(x.packstelle)+'</span></div><div class="when">gemeldet '+x.eingang+'</div></div>'+
+  '<div class="chg"><span class="k">Verpackung</span><b style="color:#9a3324">'+esc(x.artikel)+' – '+esc(x.stand)+'</b>'+(x.bemerkung?'<span class="k">Bemerkung</span><span>'+esc(x.bemerkung)+'</span>':'')+'</div>'+
+  '<div class="acts"><button class="mbtn ok" type="button" data-act="material_erledigt" data-id="'+esc(x.id)+'">✓ Erledigt – Nachschub organisiert</button></div></div>'; }
+/* ===== Zuteilungsvorschlag v2 (21.10.2026) – alle Artikel, beide Bereiche =====
+   Regeln (Jasmins Regelwerk; bei Knappheit pro rata – OHNE Frachtkosten und OHNE Paletten-Ausnahme ZN01/ZN06):
+   - Artikel in Prioritätsfolge: Prio 1 Ei Hero, M+L lose, Karton V2/V7W · Prio 2 P 6er, IFCO W 6er · Prio 3 P 10er, IFCO W 10er.
+   - Premium-Eier speisen P-Artikel, Wiesen-Eier W-Artikel. Eier je GVE laut Block (6er 120, 10er 140, Karton 60/70, lose 1 Stück).
+   - Ein Stall liefert je Artikel an genau EINE Filiale (kann aber mehrere Artikel bedienen) · nie überliefern.
+   - Bereits verpackte Ware wird zuerst eingeplant · ganze Packstelle bevorzugt · Verpackungsfähigkeit/„Verpackung fehlt“ wird beachtet.
+   - Von Hand geplante Ställe (ohne finale App-Meldung) bleiben unangetastet und zählen beim Bedarf mit. */
+const ZORDER=["EH","LML","KW6","KW10","P6","W6","P10","W10"];
+/* Kundenregeln (Jasmin 22.10.2026): diese Kunden bekommen nur Ware von bestimmten Landwirten – der naechste in der Liste nur,
+   wenn der vorige nichts hat (ausgestallt). Bei Käfer darf innerhalb der Packstelle aufgefuellt werden. Identisch am Server. */
+const KREGELN=[
+  {k:/k[äa]fer/i,      auff:true,  txt:"Packstelle Lamprechtshausen, bevorzugt Riefler", liste:[{ps:/lamprecht|l-?hausen/i, lw:/riefler/i},{ps:/lamprecht|l-?hausen/i}]},
+  {k:/gurkerl/i,       auff:false, txt:"Riefler, sonst Denk Daniel", liste:[{lw:/riefler/i},{lw:/denk\s*daniel|^denk$/i}]},
+  {k:/oberndorf/i,     auff:false, txt:"Riefler", liste:[{lw:/riefler/i}]},
+  {k:/€|e-?park|lehen/i,auff:false, txt:"Schwab, sonst Denk Daniel", liste:[{lw:/schwab/i},{lw:/denk\s*daniel|^denk$/i}]},
+  {k:/zaltech/i,       auff:false, txt:"Denk Daniel", liste:[{lw:/denk\s*daniel|^denk$/i}]}];
+const kRegel=n=>KREGELN.find(r=>r.k.test(n))||null;
+const istZN=n=>/^\s*ZN\s*\d/i.test(n), istBilla=n=>/billa/i.test(n), BILLA_VOLL=300;
+const passtR=(s,r)=>(!r.lw||r.lw.test(s.betrieb)||r.lw.test(s.app||""))&&(!r.ps||r.ps.test(s.packstelle||""));
+const ZNAME={EH:"Ei Hero 6er",LML:"M+L lose",KW6:"V2 Wiese 6er Karton",KW10:"V7W Wiese 10er Karton",P6:"Premium 6er",W6:"IFCO Wiese 6er",P10:"Premium 10er",W10:"IFCO Wiese 10er"};
+const ZCAP={P6:"p6",P10:"p10",W6:"w6",W10:"w10"};
+/* ===== Zuteilung: identischer Code wie am Server (Apps Script) – Stand 28.10.2026 ===== */
+var ZT_ART = [
+  ['EH',  /HERO/i,                                    'P', 120, 1],
+  ['LML', /^\s*M\s*\+\s*L(\s+in\s+st\S*)?\s*$/i,                       'P', 1,   1],
+  ['KW6', /\bV2\b|KARTON.*\b6ER/i,                     'W', 60,  1],
+  ['KW10',/\bV7W?\b|KARTON.*\b10ER/i,                  'W', 70,  1],
+  ['P6',  /PREM\w*\s*0?6ER/i,                          'P', 120, 2],
+  ['W6',  /IFCO.*WIESE.*\b6ER|WIESE\s*20\s*X\s*6ER/i,   'W', 120, 2],
+  ['P10', /PREM\w*\s*10ER/i,                           'P', 140, 3],
+  ['W10', /IFCO.*WIESE.*\b10ER|WIESE\s*14\s*X\s*10ER/i, 'W', 140, 3]
+];
+var ZS_ORDER = ['EH','LML','KW6','KW10','P6','W6','P10','W10'];
+// Kundenregeln (Jasmin 22.10.2026) – identisch in der App (KREGELN): diese Kunden nur von bestimmten Landwirten,
+// der naechste in der Liste nur, wenn der vorige nichts hat (ausgestallt). Käfer: innerhalb der Packstelle auffuellen.
+var KUNDEN_REGELN = [
+  {k:/k[äa]fer/i,        auff:true,  txt:'Packstelle Lamprechtshausen, bevorzugt Riefler', liste:[{ps:/lamprecht|l-?hausen/i, lw:/riefler/i}, {ps:/lamprecht|l-?hausen/i}]},
+  {k:/gurkerl/i,         auff:false, txt:'Riefler, sonst Denk Daniel', liste:[{lw:/riefler/i}, {lw:/denk\s*daniel|^denk$/i}]},
+  {k:/oberndorf/i,       auff:false, txt:'Riefler', liste:[{lw:/riefler/i}]},
+  {k:/€|e-?park|lehen/i, auff:false, txt:'Schwab, sonst Denk Daniel', liste:[{lw:/schwab/i}, {lw:/denk\s*daniel|^denk$/i}]},
+  {k:/zaltech/i,         auff:false, txt:'Denk Daniel', liste:[{lw:/denk\s*daniel|^denk$/i}]}];
+function istZN_(n){ return /^\s*ZN\s*\d/i.test(n); }
+function istBilla_(n){ return /billa/i.test(n); }
+function kRegel_(n){ for (var i = 0; i < KUNDEN_REGELN.length; i++) if (KUNDEN_REGELN[i].k.test(n)) return KUNDEN_REGELN[i]; return null; }
+function passtR_(s, r){ return (!r.lw || r.lw.test(s.betrieb) || r.lw.test(s.app || '')) && (!r.ps || r.ps.test(s.packstelle || '')); }
+var ZS_CAP = {P6:'p6', P10:'p10', W6:'w6', W10:'w10'};
+var ZS_NAME = {EH:'Ei Hero', LML:'M+L lose', KW6:'Karton W6', KW10:'Karton W10', P6:'P 6er', W6:'W 6er', P10:'P 10er', W10:'W 10er'};
+
+/* ===== KO – frachtoptimierte Zuteilung SPAR-ZN (identisch in Server und App) – Stand 28.10.2026 =====
+   Regeln (Jasmin 28.10.2026): kosteneffizient nach Tarifblatt 2026 · Mindestmenge 16 IFCO-Kisten je Stellplatz (Packstelle → ZN)
+   · Packstellen getrennt rechnen · rote Felder = Stall kann Artikel nicht verpacken · Premium-Eier dürfen für Wiese verwendet werden, wenn nötig
+   · Kunden mit Vorrang (alle außer SPAR-ZN, Billa bis 300) werden vorher zu 100 % bedient · bei Mangel je ZN annähernd gleiche Quote (±10 %, Dornbirn/Maria Saal flexibler) */
+var KO_TARIF = {
+  G1:{ZL:{SO:[44.83,41.75,36.98,32.20,29.12,24.34],WN:[52.36,49.27,39.73,36.62,31.86,28.55],S:[60.37,52.39,46.09,43.00,41.56,38.48],V:[70.08,60.36,54.87,51.76,48.68,46.84]},
+      SE:{SO:[58.28,54.27,48.07,41.86,37.85,31.64],WN:[68.07,64.05,51.65,47.61,41.41,37.11],S:[78.49,68.11,59.92,55.91,54.03,50.02],V:[91.10,78.47,71.33,67.28,63.29,60.90]}},
+  G2:{ZL:{SO:[56.71,53.62,48.86,44.08,40.99,36.21],WN:[64.24,61.14,51.61,48.50,43.73,40.42],S:[72.25,64.27,57.97,54.88,53.44,50.35],V:[81.96,72.24,66.74,63.63,60.56,58.72]},
+      SE:{SO:[73.72,69.71,63.51,57.30,53.29,47.08],WN:[83.51,79.49,67.09,63.05,56.85,52.55],S:[93.93,83.55,75.35,71.34,69.47,65.46],V:[106.54,93.91,86.77,82.72,78.73,76.34]}},
+  G3:{ZL:{SO:[102.89,96.96,89.04,79.15,73.21,67.28],WN:[83.11,77.17,69.26,61.34,57.38,53.43],T:[134.55,128.62,116.74,108.83,98.94,93.00],KS:[83.11,77.17,69.26,61.34,57.38,53.43],V:[176.11,162.26,152.36,144.45,138.51,132.57]},
+      SE:{SO:[128.62,120.70,110.81,98.94,91.02,84.10],WN:[103.88,96.96,87.06,77.17,71.23,67.28],T:[168.19,160.28,146.43,136.53,123.67,116.74],KS:[103.88,96.96,87.06,77.17,71.23,67.28],V:[219.64,202.82,189.96,180.06,173.14,166.21]}},
+  G4:{ZL:{SO:[64.31,60.60,55.65,49.47,45.76,42.05],WN:[51.94,48.23,43.28,38.34,35.86,33.39],TK:[84.10,80.39,72.97,68.02,61.84,58.12],ST:[51.94,48.23,43.28,38.34,35.86,33.39],V:[110.07,101.41,95.23,90.28,86.57,82.86]},
+      SE:{SO:[80.39,75.44,69.26,61.84,56.89,52.56],WN:[64.93,60.60,54.41,48.23,44.52,42.05],TK:[105.12,100.17,91.52,85.33,77.29,72.97],ST:[64.93,60.60,54.41,48.23,44.52,42.05],V:[137.27,126.76,118.72,112.54,108.21,103.88]}}};
+var KO_GRUPPE = [[/moosdorf|moosbach|köstendorf|aichkirchen|mörschwang|l-?hausen|lamprecht/i,'G1','5.1.1'],[/natternbach|enns|michaeln|kallham|kalham|weistrach|neuhofen|taufkirchen|andorf/i,'G2','5.1.2'],
+  [/brückl|griffen/i,'G3','5.1.6/5.1.10'],[/gersdorf|großsteinbach|grosssteinbach/i,'G4','5.1.8']];
+var KO_ZIEL = [[/zn\s*0?1\b|dornbirn/i,'V','ZL'],[/zn\s*0?2\b|wörgl/i,'T','ZL'],[/zn\s*0?3\b|marchtr/i,'SO','ZL'],[/zn\s*0?4\s*w|eberg/i,'WN','ZL'],[/zn\s*0?4\b|pölten/i,'WN','ZL'],
+  [/zn\s*0?5\b|graz/i,'ST','ZL'],[/zn\s*0?6\b|maria/i,'K','ZL'],[/billa|rewe|tkl/i,'WN','ZL']];
+var KO_IFCO = {EH:1, P6:1, W6:1, P10:1, W10:1, M10:1}, KO_KART = {KW6:1, KW10:1};
+var KO_MIN = 16, KO_TOL = 8, KO_MAXLOES = 2500;
+// Quote bei Mangel (Jasmin 03.11.2026): alle ZN ca. gleich ±10 % der Bestellung · Dornbirn und Maria Saal (kleine Mengen) duerfen fuer volle Paletten staerker abweichen
+var KO_FLEX = /zn\s*0?1\b|dornbirn|zn\s*0?6\b|maria/i;
+function koTol_(k, best){ return KO_FLEX.test(k) ? Math.ceil(best * 0.35) : Math.max(2, Math.ceil(best * 0.10)); }
+function koGewicht_(k){ return KO_FLEX.test(k) ? 5 : 20; }   // feste Rechenmenge statt Zeit: Server und App kommen zum selben Ergebnis
+function koFind_(liste, s){ for (var i = 0; i < liste.length; i++) if (liste[i][0].test(s || '')) return liste[i]; return null; }
+function koSpalte_(g, reg){ if (g === 'G1' || g === 'G2') return {SO:'SO', WN:'WN', V:'V'}[reg] || 'S'; if (g === 'G3') return {T:'T', K:'KS', ST:'KS'}[reg] || reg; return {T:'TK', K:'TK', ST:'ST'}[reg] || reg; }
+function koStaffel_(n){ return n <= 2 ? 0 : n <= 5 ? 1 : n <= 10 ? 2 : n <= 15 ? 3 : n <= 20 ? 4 : 5; }
+function koPreis_(ps, kunde, n){ var g = koFind_(KO_GRUPPE, ps), z = koFind_(KO_ZIEL, kunde); if (!g || !z) return null;
+  var t = KO_TARIF[g[1]][z[2]], sp = koSpalte_(g[1], z[1]); return t[sp] ? t[sp][koStaffel_(n || 1)] : null; }
+// IFCO: sortenrein 44 Kisten (bis 4 Kisten einer anderen Sorte), 1 Zwischenpalette 36, 2 Zwischenpaletten 32 · Karton 68 GVE, nie gemischt
+function koPalIfco_(mengen){ var n = 0, rest = [];
+  for (var a in mengen) { var q = mengen[a] || 0; n += Math.floor(q / 44); if (q % 44) rest.push(q % 44); }
+  rest.sort(function(x, y){ return y - x; });
+  while (rest.length) { var tot = rest.shift(), cap = 44, sorten = 1, bei = 0; n++;
+    for (var i = 0; i < rest.length; i++) { var r = rest[i];
+      if (r <= 4 && bei + r <= 4 && tot + r <= cap) { tot += r; bei += r; rest[i] = 0; continue; }
+      if (sorten < 3) { var nc = sorten === 1 ? 36 : 32, platz = nc - tot; if (platz > 4) { var t = Math.min(r, platz); tot += t; rest[i] -= t; sorten++; cap = nc; } } }
+    rest = rest.filter(function(x){ return x > 0; }).sort(function(x, y){ return y - x; }); }
+  return n; }
+function koPal_(m){ var ifco = {}, kart = 0; for (var a in m) { if (KO_KART[String(a).split('#')[0]]) kart += m[a]; else ifco[a] = m[a]; } return koPalIfco_(ifco) + Math.ceil(kart / 68); }
+function koKosten_(ps, kunde, m){ var n = koPal_(m); if (!n) return 0; var p = koPreis_(ps, kunde, n); return p == null ? 0 : p * n; }
+
+/* Min-Cost-Flow (Successive Shortest Path, SPFA) – Kanten mit negativen Kosten erlaubt (Start ohne negative Zyklen) */
+function koGraph_(){ return {n:0, adj:[], e:[]}; }
+function koKnoten_(G){ G.adj.push([]); return G.n++; }
+function koKante_(G, u, v, cap, cost){ if (cap <= 0) return -1; var i = G.e.length;
+  G.e.push({u:u, v:v, cap:cap, cost:cost, f:0}); G.e.push({u:v, v:u, cap:0, cost:-cost, f:0}); G.adj[u].push(i); G.adj[v].push(i + 1); return i; }
+function koFluss_(G, s, t){
+  for (var it = 0; it < 5000; it++) {
+    var dist = [], prev = [], inQ = [], Q = [s], i; for (i = 0; i < G.n; i++) { dist.push(Infinity); prev.push(-1); inQ.push(false); }
+    dist[s] = 0; inQ[s] = true; var qh = 0;
+    while (qh < Q.length) { var u = Q[qh++]; inQ[u] = false; var A = G.adj[u];
+      for (var j = 0; j < A.length; j++) { var k = A[j], E = G.e[k]; if (E.cap - E.f <= 1e-9) continue; var nd = dist[u] + E.cost;
+        if (nd < dist[E.v] - 1e-9) { dist[E.v] = nd; prev[E.v] = k; if (!inQ[E.v]) { inQ[E.v] = true; Q.push(E.v); } } }
+      if (qh > 200000) break; }
+    if (dist[t] === Infinity || dist[t] >= -1e-9) break;
+    var b = Infinity, x = t; while (x !== s) { var k2 = prev[x]; b = Math.min(b, G.e[k2].cap - G.e[k2].f); x = G.e[k2].u; }
+    x = t; while (x !== s) { var k3 = prev[x]; G.e[k3].f += b; G.e[k3 ^ 1].f -= b; x = G.e[k3].u; }
+  } }
+
+/* Kern: verteilt die ZN-Bestellungen frachtoptimiert.
+   S: Ställe {id, packstelle, eier:{P,W}, rows:{art:{vp}}, fix}  · arts: Artikel (Prio-Reihenfolge) · bl: {art:{ei,gve}}
+   kunden: {art:[{name, offen}]} nur Kunden mit Frachttarif (SPAR-ZN) · darf(s,a)
+   Ergebnis zu[art][kunde] = [{s,g}], die Eier in s.eier werden verbraucht */
+function koVerteilen_(S, arts, bl, kunden, darf){
+  var ZA = arts.filter(function(a){ return bl[a] && (kunden[a] || []).some(function(k){ return k.offen > 0; }); });
+  var best = {}; ZA.forEach(function(a){ (kunden[a] || []).forEach(function(k){ if (k.offen > 0) { best[k.name] = best[k.name] || {}; best[k.name][a] = k.offen; } }); });
+  var ZN = Object.keys(best), PSN = []; S.forEach(function(s){ var p = s.packstelle || '?'; if (PSN.indexOf(p) < 0) PSN.push(p); });
+  function vp(s, a){ return (s.rows[a] && Number(s.rows[a].vp)) || 0; }
+  function kapBox(a){ return KO_KART[String(a).split('#')[0]] ? 68 : 44; }
+  // 1) Zielquote je Artikel: Premium-Eier zuerst fuer Premium (Prio-Reihenfolge), Wiese aus Wiese-Eiern, Rest-Premium fuer Wiese
+  var eP = {}, eW = {}; S.forEach(function(s){ eP[s.id] = Math.max(0, s.eier.P || 0); eW[s.id] = Math.max(0, s.eier.W || 0); });
+  var ziel = {};
+  ZA.filter(function(a){ return bl[a].ei === 'P'; }).concat(ZA.filter(function(a){ return bl[a].ei === 'W'; })).forEach(function(a){
+    var sum = 0; ZN.forEach(function(k){ sum += (best[k] && best[k][a]) || 0; });
+    var g = bl[a].gve, W = bl[a].ei === 'W', verf = 0;
+    S.forEach(function(s){ if (darf(s, a)) verf += W ? eW[s.id] + eP[s.id] : eP[s.id]; });
+    var nutz = Math.min(sum, Math.floor(verf / g)), quote = sum ? nutz / sum : 0, bedarfE = nutz * g;
+    S.forEach(function(s){ if (!darf(s, a) || !verf) return; var anteil = (W ? eW[s.id] + eP[s.id] : eP[s.id]) / verf * bedarfE;
+      if (!W) eP[s.id] -= anteil; else { var w = Math.min(eW[s.id], anteil); eW[s.id] -= w; eP[s.id] -= anteil - w; } });
+    ziel[a] = {}; ZN.forEach(function(k){ var b = (best[k] && best[k][a]) || 0; ziel[a][k] = Math.min(b, Math.floor(b * quote + 0.5)); }); });
+  // 2) Netz: Quelle -> Stall(P/W) -> Packstelle×Artikel -> ZN×Artikel -> Senke. Einheit = Ei.
+  //    Belohnung: verpackte Ware 300, Zielquote 100, darueber hinaus bis Bestellung 40 · Premium fuer Wiese kostet 15 · Fracht = €/Stellplatz / 44 Kisten / Eier je Kiste
+  function loesen(verboten, lk){
+    var G = koGraph_(), Q = koKnoten_(G), T = koKnoten_(G), nS = {}, nPA = {}, nZA = {}, K = {sp:[], lane:[]};
+    S.forEach(function(s){ nS[s.id] = {P:koKnoten_(G), W:koKnoten_(G)}; koKante_(G, Q, nS[s.id].P, Math.max(0, s.eier.P || 0), 0); koKante_(G, Q, nS[s.id].W, Math.max(0, s.eier.W || 0), 0); });
+    PSN.forEach(function(p){ nPA[p] = {}; ZA.forEach(function(a){ nPA[p][a] = koKnoten_(G); }); });
+    ZN.forEach(function(k){ nZA[k] = {}; ZA.forEach(function(a){ if (!best[k][a]) return; var n = koKnoten_(G), g = bl[a].gve; nZA[k][a] = n;
+      koKante_(G, n, T, ziel[a][k] * g, -100); koKante_(G, n, T, (best[k][a] - ziel[a][k]) * g, -40); }); });
+    S.forEach(function(s){ var p = s.packstelle || '?'; ZA.forEach(function(a){ if (!darf(s, a)) return; var g = bl[a].gve, ei = bl[a].ei, n = nPA[p][a];
+      var v = vp(s, a) * g; if (v) K.sp.push({s:s, a:a, i:koKante_(G, nS[s.id][ei], n, v, -300)});
+      if (!s.fix) { K.sp.push({s:s, a:a, i:koKante_(G, nS[s.id][ei], n, 1e12, 0)});
+        if (ei === 'W') K.sp.push({s:s, a:a, i:koKante_(G, nS[s.id].P, n, 1e12, 15)}); } }); });
+    PSN.forEach(function(p){ ZN.forEach(function(k){ if (verboten[p + '|' + k]) return; var pr = koPreis_(p, k, 1); if (pr == null) pr = 500;
+      var proBox = (lk && lk[p + '|' + k] != null) ? lk[p + '|' + k] : pr / 44;
+      ZA.forEach(function(a){ if (!nZA[k][a]) return; K.lane.push({p:p, k:k, a:a, i:koKante_(G, nPA[p][a], nZA[k][a], 1e12, proBox * 44 / kapBox(a) / bl[a].gve)}); }); }); });
+    koFluss_(G, Q, T);
+    // 3) In Kisten umrechnen: je Packstelle×Artikel die Stall-Eier auf die ZN verteilen (verpackte Ställe zuerst, ein Stall moeglichst nur an eine ZN)
+    var zu = {}; ZA.forEach(function(a){ zu[a] = {}; ZN.forEach(function(k){ zu[a][k] = []; }); });
+    var restE = {}; S.forEach(function(s){ restE[s.id] = {P:s.eier.P || 0, W:s.eier.W || 0}; });
+    PSN.forEach(function(p){ ZA.forEach(function(a){ var g = bl[a].gve, ei = bl[a].ei;
+      var raus = K.lane.filter(function(x){ return x.p === p && x.a === a && G.e[x.i].f > 1e-6; }).map(function(x){ return {k:x.k, e:G.e[x.i].f}; });
+      if (!raus.length) return;
+      var rein = {}; K.sp.forEach(function(x){ if (x.i >= 0 && x.a === a && (x.s.packstelle || '?') === p && G.e[x.i].f > 1e-6) rein[x.s.id] = (rein[x.s.id] || 0) + G.e[x.i].f; });
+      var st = S.filter(function(s){ return rein[s.id]; });
+      // Kisten je Stall (abgerundet, Rest nach groesstem Bruchteil, solange Eier da sind), Summe = Kisten je ZN
+      st.forEach(function(s){ s._b = Math.floor(rein[s.id] / g + 1e-6); s._r = rein[s.id] / g - s._b; });
+      var N = 0; st.forEach(function(s){ N += s._b; });
+      var ziel2 = Math.floor(raus.reduce(function(t, r){ return t + r.e; }, 0) / g + 1e-6);
+      st.forEach(function(s){ var ok = Math.floor(Math.max(0, restE[s.id][ei] + (ei === 'W' ? restE[s.id].P : 0)) / g + 1e-9); if (s._b > ok) { N -= s._b - ok; s._b = ok; } });
+      st.slice().sort(function(x, y){ return y._r - x._r; }).forEach(function(s){ if (N >= ziel2) return; var frei = restE[s.id][ei] - s._b * g; if (frei >= g) { s._b++; N++; } });
+      raus.forEach(function(r){ r.box = Math.floor(r.e / g + 1e-6); r.rr = r.e / g - r.box; }); var M = raus.reduce(function(t, r){ return t + r.box; }, 0);
+      raus.slice().sort(function(x, y){ return y.rr - x.rr; }).forEach(function(r){ if (M < N) { r.box++; M++; } });
+      while (M > N) { var gr = raus.filter(function(r){ return r.box > 0; }).sort(function(x, y){ return x.box - y.box; })[0]; if (!gr) break; gr.box--; M--; }
+      st.sort(function(x, y){ return vp(y, a) - vp(x, a) || y._b - x._b; }); raus.sort(function(x, y){ return y.box - x.box; });
+      raus.forEach(function(r){ st.forEach(function(s){ if (r.box <= 0 || s._b <= 0) return; var q = Math.min(r.box, s._b);
+        zu[a][r.k].push({s:s, g:q}); s._b -= q; r.box -= q; var e = q * g;
+        if (ei === 'W' && restE[s.id].W < e) { restE[s.id].P -= e - Math.max(0, restE[s.id].W); restE[s.id].W = 0; } else restE[s.id][ei] -= e; }); }); }); });
+    glaetten(zu, restE);
+    return {zu:zu, restE:restE};
+  }
+  // Paletten glaetten: angebrochene Zusatzpalette vermeiden – bis zu 8 Kisten je Spur zuruecknehmen, wenn dadurch ein Stellplatz wegfaellt
+  function glaetten(zu, restE){
+    var sp = {}; ZA.forEach(function(a){ ZN.forEach(function(k){ zu[a][k].forEach(function(x){ var key = (x.s.packstelle || '?') + '|' + k; (sp[key] = sp[key] || {k:k, L:[]}).L.push({a:a, x:x}); }); }); });
+    Object.keys(sp).forEach(function(key){ var o = sp[key], m = {}; o.L.forEach(function(e){ m[e.a] = (m[e.a] || 0) + e.x.g; }); var n = koPal_(m); if (n < 2) return;
+      var t = {}, weg = [], ok = false; for (var a in m) t[a] = m[a];
+      for (var i = 0; i < 8; i++) { var cand = Object.keys(t).filter(function(b){ return t[b] > 0 && o.L.some(function(e){ return e.a === b && e.x.g > 0 && !vp(e.x.s, b); }); });
+        if (!cand.length) break;
+        cand.sort(function(x, y){ var dx = t[x] - (ziel[x][o.k] || 0), dy = t[y] - (ziel[y][o.k] || 0); return dy - dx || t[y] - t[x]; });
+        t[cand[0]]--; weg.push(cand[0]); if (koPal_(t) < n) { ok = true; break; } }
+      if (!ok) return;
+      weg.forEach(function(b){ var e = o.L.filter(function(e){ return e.a === b && e.x.g > 0 && !vp(e.x.s, b); }).sort(function(p, q){ return p.x.g - q.x.g; })[0]; if (!e) return;
+        e.x.g--; restE[e.x.s.id][bl[b].ei] += bl[b].gve; });
+      ZA.forEach(function(a){ zu[a][o.k] = zu[a][o.k].filter(function(x){ return x.g > 0; }); }); }); }
+  function spuren(zu){ var sp = {}; ZA.forEach(function(a){ ZN.forEach(function(k){ zu[a][k].forEach(function(x){ var key = (x.s.packstelle || '?') + '|' + k; var o = sp[key] || (sp[key] = {p:x.s.packstelle || '?', k:k, m:{}, t:0}); o.m[a] = (o.m[a] || 0) + x.g; o.t += x.g; }); }); }); return sp; }
+  function bewerten(L){ var sp = spuren(L.zu), fr = 0, pal = 0, box = 0, klein = 0; for (var key in sp) { var o = sp[key]; pal += koPal_(o.m); fr += koKosten_(o.p, o.k, o.m); box += o.t; if (o.t < KO_MIN) klein++; }
+    var zf = 0, unfair = 0; ZA.forEach(function(a){ ZN.forEach(function(k){ var g = 0; L.zu[a][k].forEach(function(x){ g += x.g; }); zf += Math.min(g, ziel[a][k]); unfair += koGewicht_(k) * Math.max(0, ziel[a][k] - koTol_(k, best[k][a] || 0) - g); }); });
+    return {sp:sp, fracht:fr, pal:pal, box:box, klein:klein, zf:zf, unfair:unfair}; }
+  // 4) Verbesserung (Jasmin: kosteneffizient, Mindestmenge 16 Kisten je Stellplatz). Bewertung: Kiste bis Zielquote 10 €, darueber 6 €, je Kiste unter Zielquote−8 minus 20 €, minus Fracht
+  //    a) Fixkosten-Naeherung: Frachtsatz je Kiste aus der letzten Loesung (kleine Spuren werden teuer) · b) Spuren < 16 Kisten sperren · c) Spuren probeweise sperren
+  function score(B){ return 6 * B.box + 4 * B.zf - B.unfair - B.fracht - (B.vpFehlt || 0) * 1000; }
+  function vpFehlt(L){ var f = 0; S.forEach(function(s){ ZA.forEach(function(a){ var v = vp(s, a); if (!v) return; var g = 0; ZN.forEach(function(k){ L.zu[a][k].forEach(function(x){ if (x.s === s) g += x.g; }); }); if (g < v) f += v - g; }); }); return f; }
+  var zaehler = 0; function lauf(verb, lk){ zaehler++; var L = loesen(verb, lk), B = bewerten(L); B.vpFehlt = vpFehlt(L); return {L:L, B:B}; }
+  function min16(verb, lk, R){ for (var i = 0; i < 25; i++) { var kl = Object.keys(R.B.sp).filter(function(x){ return R.B.sp[x].t < KO_MIN; }).sort(function(x, y){ return R.B.sp[x].t - R.B.sp[y].t; });
+      if (!kl.length) break; verb[kl[0]] = 1; R = lauf(verb, lk); } return R; }
+  var verboten = {}, lk = {}, R = lauf(verboten, lk), top = null;
+  if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['start', R.B.box, R.B.zf, R.B.pal, Math.round(R.B.fracht)]);
+  for (var it = 0; it < 10; it++) {
+    var R16 = min16(JSON.parse(JSON.stringify(verboten)), lk, R);
+    if (!top || score(R16.B) > score(top.B)) top = {L:R16.L, B:R16.B, lk:JSON.parse(JSON.stringify(lk))};
+    var neu = {}; for (var key in R.B.sp) { var o = R.B.sp[key]; neu[key] = o.t ? koKosten_(o.p, o.k, o.m) / o.t : null; }
+    var gleich = true; for (key in neu) if (neu[key] != null && Math.abs((lk[key] || 0) - neu[key]) > 0.01) gleich = false; if (gleich && it) break;
+    for (key in neu) if (neu[key] != null) lk[key] = neu[key];
+    R = lauf(verboten, lk);
+    if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['it' + it, R.B.box, R.B.zf, R.B.pal, Math.round(R.B.fracht), Math.round(score(R16.B))]); }
+  lk = top.lk; verboten = {}; for (key in top.B.sp) {} R = {L:top.L, B:top.B};
+  // c) Lokale Suche ueber erlaubte Spuren (wie Jasmin: je Packstelle moeglichst nur eine ZN): Start = groesste Spur je Packstelle und je ZN,
+  //    dann Spuren hinzufuegen / entfernen / auf andere ZN tauschen, solange die Bewertung steigt
+  // sinnvolle Spuren: hoechstens 60 % teurer als die guenstigste Packstelle fuer diese ZN (mind. 3 Ziele je Packstelle)
+  var U = [], minK = {}; ZN.forEach(function(k){ PSN.forEach(function(p){ var pr = koPreis_(p, k, 1); if (pr != null && (minK[k] == null || pr < minK[k])) minK[k] = pr; }); });
+  PSN.forEach(function(p){ var l = ZN.filter(function(k){ return koPreis_(p, k, 1) != null; }).sort(function(x, y){ return koPreis_(p, x, 1) / minK[x] - koPreis_(p, y, 1) / minK[y]; });
+    l.forEach(function(k, i){ if (i < 3 || koPreis_(p, k, 1) <= 1.6 * minK[k]) U.push(p + '|' + k); }); });
+  for (var key1 in top.B.sp) if (U.indexOf(key1) < 0 && top.B.sp[key1].t >= KO_MIN) U.push(key1);
+  var cache = {};
+  function mitErlaubt(A){ var key = Object.keys(A).sort().join(';'); if (cache[key]) return cache[key];
+    var v = {}; U.forEach(function(x){ if (!A[x]) v[x] = 1; }); return (cache[key] = min16(v, lk, lauf(v, lk))); }
+  var A = {}, sp0 = top.B.sp;
+  PSN.forEach(function(p){ var b = null; for (var key in sp0) if (sp0[key].p === p && (!b || sp0[key].t > sp0[b].t)) b = key; if (b) A[b] = 1; });
+  ZN.forEach(function(k){ var b = null; for (var key in sp0) if (sp0[key].k === k && (!b || sp0[key].t > sp0[b].t)) b = key; if (b) A[b] = 1; });
+  var RA = mitErlaubt(A); if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['startA', RA.B.box, RA.B.zf, RA.B.pal, Math.round(RA.B.fracht), Math.round(score(RA.B))]);
+  if (score(RA.B) > score(R.B)) R = RA; else { A = {}; for (var key0 in R.B.sp) A[key0] = 1; }
+  var bestS = score(R.B), zeitEnde = Date.now() + 90000;   // Notbremse
+  // erste Verbesserung sofort uebernehmen (zufaellige, aber feste Reihenfolge), bis keine mehr hilft; danach gezielt stoeren (2 Packstellen neu zuordnen) und weiter –
+  // feste Zufallsfolge, damit Server und App dasselbe Ergebnis liefern
+  var seed = 12345; function zufall(n){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; }
+  var bestA = A, bestR = R, bestScore = bestS;
+  function suche(){
+    for (var rn = 0; rn < 400 && zaehler < KO_MAXLOES && Date.now() < zeitEnde; rn++) { var kand = null;
+      var tests = [];
+      PSN.forEach(function(p){ ZN.forEach(function(k){ var y = p + '|' + k; if (U.indexOf(y) >= 0) tests.push({pAlle:p, add:y}); }); });
+      Object.keys(A).forEach(function(x){ tests.push({del:x}); });
+      Object.keys(A).forEach(function(x){ var p = x.split('|')[0]; ZN.forEach(function(k){ var y = p + '|' + k; if (!A[y] && U.indexOf(y) >= 0) tests.push({del:x, add:y}); }); });
+      U.forEach(function(x){ if (!A[x]) tests.push({add:x}); });
+      for (var sh = tests.length - 1; sh > 0; sh--) { var j = zufall(sh + 1), tmp = tests[sh]; tests[sh] = tests[j]; tests[j] = tmp; }   // feste Zufallsreihenfolge
+      for (var ti = 0; ti < tests.length && !kand && zaehler < KO_MAXLOES && Date.now() < zeitEnde; ti++) { var t = tests[ti], A2 = {}; for (var x in A) A2[x] = 1;
+        if (t.pAlle) Object.keys(A2).forEach(function(y){ if (y.split('|')[0] === t.pAlle) delete A2[y]; }); if (t.del) delete A2[t.del]; if (t.add) A2[t.add] = 1;
+        var R2 = mitErlaubt(A2), sc = score(R2.B); if (sc > bestS + 0.5 && (!kand || sc > kand.sc)) kand = {A:A2, R:R2, sc:sc}; }
+      if (!kand) break; A = kand.A; R = kand.R; bestS = kand.sc;
+      if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['ls' + rn, R.B.box, R.B.zf, R.B.pal, Math.round(R.B.fracht), Math.round(bestS)]); } }
+  while (zaehler < KO_MAXLOES && Date.now() < zeitEnde) {
+    suche();
+    if (bestS > bestScore) { bestScore = bestS; bestA = A; bestR = R; }
+    if (zaehler >= KO_MAXLOES) break;
+    A = {}; for (var xa in bestA) A[xa] = 1;
+    for (var st = 0; st < 2; st++) { var p = PSN[zufall(PSN.length)], ks = U.filter(function(y){ return y.split('|')[0] === p; }); if (!ks.length) continue;
+      Object.keys(A).forEach(function(y){ if (y.split('|')[0] === p) delete A[y]; }); A[ks[zufall(ks.length)]] = 1; }
+    R = mitErlaubt(A); bestS = score(R.B);
+    if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['stoer', R.B.box, R.B.zf, R.B.pal, Math.round(R.B.fracht), Math.round(bestS)]); }
+  A = bestA; R = bestR; bestS = bestScore;
+  if (typeof KO_DEBUG !== 'undefined') KO_DEBUG.push(['ende', R.B.box, R.B.zf, R.B.pal, Math.round(R.B.fracht), Math.round(score(R.B))]);
+  var L = R.L, B = R.B;
+  S.forEach(function(s){ s.eier.P = L.restE[s.id].P; s.eier.W = L.restE[s.id].W; });
+  return {zu:L.zu, ziel:ziel, spuren:B.sp, fracht:B.fracht, pal:B.pal, box:B.box};
+}
+/* ===== Ende KO ===== */
+
+function zsBasis_(a){ return String(a).split('#')[0]; }
+// ---- Zuteilungs-Algorithmus (Server und App identisch, ES5) – Stand 28.10.2026 ----
+// 1) Je Artikel (Prio: Ei Hero, M+L, Karton · P6, W6 · P10, W10): Regel-Kunden (Käfer, Gurkerl, Oberndorf, €-Park, Lehen, Zaltech) und
+//    Vorrang-Kunden (alle außer SPAR-ZN, Billa bis 300 GVE) zu 100 % – für Wiese dürfen Premium-Eier genommen werden, wenn Wiese fehlt.
+// 2) SPAR-ZN über alle Artikel gemeinsam frachtoptimiert (koVerteilen_): Tarifblatt 2026, Mindestmenge 16 Kisten je Stellplatz,
+//    Packstellen getrennt, annähernd gleiche Quote je ZN (±10 %, Dornbirn und Maria Saal flexibler), bereits verpackte Ware zuerst.
+// Rote Felder in AL (≥ 2 Kundenfelder eines Stalls rot) = Stall kann den Artikel nicht verpacken.
+function zVorschlagS_(data, opt){
+  opt = opt || {}; var bl = data.bloecke || {}, cap = opt.vp || {}, fehlt = opt.fehlt || {}, warn = [];
+  var arts = Object.keys(bl).filter(function(a){ return ZS_ORDER.indexOf(zsBasis_(a)) >= 0; }).sort(function(x, y){ return bl[x].prio - bl[y].prio || ZS_ORDER.indexOf(zsBasis_(x)) - ZS_ORDER.indexOf(zsBasis_(y)) || (x < y ? -1 : 1); });
+  var S = [];
+  (data.finals || []).forEach(function(f){
+    if (!f.stall) { warn.push(f.betrieb + ': finale Menge ohne Stall'); return; }
+    var s = {id:S.length, nr:String(f.stall), betrieb:f.betrieb, app:f.app || f.betrieb, packstelle:f.packstelle || '', eier:{P:Number(f.p) || 0, W:Number(f.w) || 0}, rows:{}, zu:{}};
+    s.start = {P:s.eier.P, W:s.eier.W};
+    arts.forEach(function(a){ var r = bl[a].staelle.filter(function(x){ return String(x.nr) === s.nr; })[0]; if (r) { s.rows[a] = r; if (r.packstelle) s.packstelle = r.packstelle; } });
+    if (!Object.keys(s.rows).length) { warn.push('Stall ' + s.nr + ' (' + f.betrieb + ') steht in keinem Zuteilungsblock'); return; }
+    s.fix = f.art !== 'prognose' && Object.keys(s.rows).some(function(a){ return (Number(s.rows[a].vp) || 0) > 0; });   // Landwirt hat final selbst eingeteilt
+    S.push(s); });
+  function darf(s, a){ var c = cap[s.app] || cap[s.betrieb]; var ab = zsBasis_(a); if (ZS_CAP[ab] && c && c[ZS_CAP[ab]] === false) return false;
+    var fl = fehlt[s.app] || fehlt[s.betrieb] || []; if (fl.indexOf(ab) >= 0) return false;
+    if (s.rows[a] && s.rows[a].rot) return false;   // rot markiert = kann der Stall nicht verpacken (Jasmin 28.10.2026)
+    return !!s.rows[a]; }
+  var bedarf = {};
+  arts.forEach(function(a){ var fr = {}; S.forEach(function(s){ if (s.rows[a]) fr[s.rows[a].row] = 1; });
+    bedarf[a] = bl[a].kunden.map(function(k, i){ var best = Number(bl[a].bestell[i]) || 0, fremd = 0;
+      bl[a].staelle.forEach(function(x){ if (!fr[x.row]) fremd += Number(x.alloc[i]) || 0; });
+      return {name:k, bestellt:best, fremd:fremd, offen:Math.max(0, (istBilla_(k) ? Math.min(best, BILLA_VOLL) : best) - fremd), zu:[]}; }); });   // Billa: hoechstens 300 GVE
+  var schon = {};   // je Stall und Artikel bereits in Schritt 1 zugeteilt (fuer verpackte Ware)
+  // Schritt 1: Regel- und Vorrang-Kunden eines Artikels
+  function fuelle(a, reihe){
+    var B = bl[a], gve = B.gve, ei = B.ei, rest = {}, restP = {}, zu = {};
+    S.forEach(function(s){ rest[s.id] = s.eier[ei]; restP[s.id] = s.eier.P; }); B.kunden.forEach(function(k){ zu[k] = []; });
+    var spaeterArts = arts.slice(arts.indexOf(a) + 1).filter(function(b){ return bl[b].ei === ei; });
+    function reserve(s){ return spaeterArts.reduce(function(t, b){ return t + ((s.rows[b] && Number(s.rows[b].vp)) || 0) * bl[b].gve; }, 0); }
+    function reserveP(s){ return arts.filter(function(b){ return bl[b].ei === 'P' && b !== a; }).reduce(function(t, b){ return t + ((s.rows[b] && Number(s.rows[b].vp)) || 0) * bl[b].gve; }, 0); }
+    // Wiese darf Premium-Eier nehmen, wenn die Wiese-Eier nicht reichen (Jasmin 28.10.2026)
+    function avail(s){ var e = Math.max(0, (rest[s.id] || 0) - reserve(s)); if (ei === 'W') e += Math.max(0, (restP[s.id] || 0) - reserveP(s));
+      var n = Math.floor(e / gve); return s.fix ? Math.min(n, Number(s.rows[a].vp) || 0) : n; }
+    function hat(k){ return zu[k.name].reduce(function(u, x){ return u + x.g; }, 0); }
+    function nimm(s, k, q){ zu[k.name].push({s:s, g:q}); var e = q * gve;
+      if (ei === 'W' && rest[s.id] < e) { restP[s.id] -= e - Math.max(0, rest[s.id]); rest[s.id] = 0; } else rest[s.id] -= e; }
+    var benutzt = {};
+    reihe.filter(function(k){ return k.offen > 0 && kRegel_(k.name); }).forEach(function(k){ var r = kRegel_(k.name);
+      for (var li = 0; li < r.liste.length; li++) { var gab = 0, l = r.liste[li];
+        S.filter(function(s){ return darf(s, a) && passtR_(s, l) && avail(s) > 0; }).sort(function(x, y){ return avail(y) - avail(x); }).forEach(function(s){
+          var gap = k.offen - hat(k); if (gap <= 0) return; var q = Math.min(avail(s), gap); nimm(s, k, q); if (avail(s) <= 0) benutzt[s.id] = 1; gab += q; });
+        if ((gab > 0 && !r.auff) || k.offen - hat(k) <= 0) break; }
+      if (hat(k) < k.offen && !warn.some(function(w){ return w.indexOf(k.name + ':') === 0; }))
+        warn.push(k.name + ': ' + (hat(k) ? 'nur ' + hat(k) + ' von ' + k.offen : 'kein passender Landwirt mit Ware gemeldet') + ' (' + r.txt + ')'); });
+    // Vorrang (Jasmin 22.10.2026): alle Kunden ausser SPAR-ZN zu 100 % – Billa bis 300 GVE
+    reihe.filter(function(k){ return k.offen > 0 && !kRegel_(k.name) && !istZN_(k.name); }).forEach(function(k){
+      var ziel = k.offen;
+      while (ziel - hat(k) > 0) { var gap = ziel - hat(k), c = S.filter(function(s){ return darf(s, a) && !benutzt[s.id] && avail(s) > 0; }); if (!c.length) break;
+        var pa = c.filter(function(s){ return avail(s) >= gap; }).sort(function(x, y){ return avail(x) - avail(y); });
+        var s = pa.length ? pa[0] : c.sort(function(x, y){ return avail(y) - avail(x); })[0];
+        nimm(s, k, Math.min(avail(s), gap)); if (avail(s) <= 0) benutzt[s.id] = 1; }
+      if (hat(k) < ziel) warn.push(k.name + ': nur ' + hat(k) + ' von ' + ziel + ' ' + (ZS_NAME[zsBasis_(a)] || a) + ' möglich'); });
+    return {zu:zu, rest:rest, restP:restP};
+  }
+  function uebernehmen(a, B, zuMap){
+    B.forEach(function(k){ (zuMap[k.name] || []).forEach(function(x){ k.zu.push(x); var z = x.s.zu[a] || (x.s.zu[a] = {g:0, kunde:k.name, teile:{}}); z.g += x.g; z.teile[k.name] = (z.teile[k.name] || 0) + x.g;
+      schon[x.s.id + '|' + a] = (schon[x.s.id + '|' + a] || 0) + x.g; }); }); }
+  arts.forEach(function(a){ if (!bedarf[a].some(function(k){ return k.offen > 0 && !istZN_(k.name); })) return;
+    var v = fuelle(a, bedarf[a].slice().sort(function(x, y){ return y.offen - x.offen; }));
+    S.forEach(function(s){ s.eier[bl[a].ei] = v.rest[s.id]; if (bl[a].ei === 'W') s.eier.P = v.restP[s.id]; });
+    uebernehmen(a, bedarf[a], v.zu); });
+  // Schritt 2: SPAR-ZN frachtoptimiert ueber alle Artikel
+  var kunden = {}, mini = {};
+  arts.forEach(function(a){ mini[a] = {ei:bl[a].ei, gve:bl[a].gve};
+    kunden[a] = bedarf[a].filter(function(k){ return istZN_(k.name) && k.offen > 0; }).map(function(k){ return {name:k.name, offen:k.offen}; }); });
+  var S2 = S.map(function(s){ var rows = {}; Object.keys(s.rows).forEach(function(a){ rows[a] = {vp:Math.max(0, (Number(s.rows[a].vp) || 0) - (schon[s.id + '|' + a] || 0))}; });
+    return {id:s.id, packstelle:s.packstelle, eier:s.eier, rows:rows, fix:s.fix, orig:s}; });
+  var ko = null;
+  if (arts.some(function(a){ return kunden[a].length; })) {
+    ko = koVerteilen_(S2, arts, mini, kunden, function(s2, a){ return darf(s2.orig, a); });
+    arts.forEach(function(a){ if (!ko.zu[a]) return; var m = {}; Object.keys(ko.zu[a]).forEach(function(k){ m[k] = ko.zu[a][k].map(function(x){ return {s:x.s.orig, g:x.g}; }); });
+      uebernehmen(a, bedarf[a], m); });
+    arts.forEach(function(a){ bedarf[a].forEach(function(k){ if (!istZN_(k.name) || !k.offen) return; var g = k.zu.reduce(function(t, x){ return t + x.g; }, 0);
+      if (ko.ziel[a] && ko.ziel[a][k.name] - g > koTol_(k.name, k.offen)) warn.push(k.name + ' ' + (ZS_NAME[zsBasis_(a)] || a) + ': ' + g + ' statt Quote ' + ko.ziel[a][k.name]); }); });
+  }
+  var plan = [];
+  S.forEach(function(s){ arts.forEach(function(a){ var r = s.rows[a]; if (!r) return; var z = s.zu[a];
+    plan.push({art:a, row:r.row, nr:s.nr, vf:z ? z.g : 0, kunde:z ? z.kunde : '', teile:z ? z.teile : null}); }); });
+  return {S:S, arts:arts, bedarf:bedarf, plan:plan, warn:warn, fracht:ko ? Math.round(ko.fracht) : 0, stellplaetze:ko ? ko.pal : 0};
+}
+
+function zVorschlag(data, opt){ const v=zVorschlagS_(data, opt); v.bl=data.bloecke||{}; return v; }
+
+/* ===== Frachtkosten (Tarifblatt Wanderhuhn 2026, Paletten-Regeln Jasmin 28.10.2026) – nur Anzeige, ändert die Zuteilung nicht ===== */
+// Staffeln: 1–2, 3–5, 6–10, 11–15, 16–20, ab 21 Paletten · Preis je Stellplatz · ZL = Zentrallager, SO = sonstige Empfänger
+const FR_TARIF={
+  G1:{ZL:{SO:[44.83,41.75,36.98,32.20,29.12,24.34],WN:[52.36,49.27,39.73,36.62,31.86,28.55],S:[60.37,52.39,46.09,43.00,41.56,38.48],V:[70.08,60.36,54.87,51.76,48.68,46.84]},
+      SE:{SO:[58.28,54.27,48.07,41.86,37.85,31.64],WN:[68.07,64.05,51.65,47.61,41.41,37.11],S:[78.49,68.11,59.92,55.91,54.03,50.02],V:[91.10,78.47,71.33,67.28,63.29,60.90]}},
+  G2:{ZL:{SO:[56.71,53.62,48.86,44.08,40.99,36.21],WN:[64.24,61.14,51.61,48.50,43.73,40.42],S:[72.25,64.27,57.97,54.88,53.44,50.35],V:[81.96,72.24,66.74,63.63,60.56,58.72]},
+      SE:{SO:[73.72,69.71,63.51,57.30,53.29,47.08],WN:[83.51,79.49,67.09,63.05,56.85,52.55],S:[93.93,83.55,75.35,71.34,69.47,65.46],V:[106.54,93.91,86.77,82.72,78.73,76.34]}},
+  G3:{ZL:{SO:[102.89,96.96,89.04,79.15,73.21,67.28],WN:[83.11,77.17,69.26,61.34,57.38,53.43],T:[134.55,128.62,116.74,108.83,98.94,93.00],KS:[83.11,77.17,69.26,61.34,57.38,53.43],V:[176.11,162.26,152.36,144.45,138.51,132.57]},
+      SE:{SO:[128.62,120.70,110.81,98.94,91.02,84.10],WN:[103.88,96.96,87.06,77.17,71.23,67.28],T:[168.19,160.28,146.43,136.53,123.67,116.74],KS:[103.88,96.96,87.06,77.17,71.23,67.28],V:[219.64,202.82,189.96,180.06,173.14,166.21]}},
+  G4:{ZL:{SO:[64.31,60.60,55.65,49.47,45.76,42.05],WN:[51.94,48.23,43.28,38.34,35.86,33.39],TK:[84.10,80.39,72.97,68.02,61.84,58.12],ST:[51.94,48.23,43.28,38.34,35.86,33.39],V:[110.07,101.41,95.23,90.28,86.57,82.86]},
+      SE:{SO:[80.39,75.44,69.26,61.84,56.89,52.56],WN:[64.93,60.60,54.41,48.23,44.52,42.05],TK:[105.12,100.17,91.52,85.33,77.29,72.97],ST:[64.93,60.60,54.41,48.23,44.52,42.05],V:[137.27,126.76,118.72,112.54,108.21,103.88]}}};
+const FR_GRUPPE=[[/moosdorf|moosbach|köstendorf|aichkirchen|mörschwang|l-?hausen|lamprecht/i,"G1","5.1.1"],[/natternbach|enns|michaeln|kallham|kalham|weistrach|neuhofen|taufkirchen|andorf/i,"G2","5.1.2"],
+  [/brückl|griffen/i,"G3","5.1.6/5.1.10"],[/gersdorf|großsteinbach|grosssteinbach/i,"G4","5.1.8"]];
+// Empfänger: Region T=Tirol, K=Kärnten, ST=Steiermark, SO=Sbg/OÖ, WN=Wien/NÖ/Bgld, V=Vorarlberg · ZL oder sonstiger Empfänger
+const FR_ZIEL=[[/zn\s*0?1\b|dornbirn/i,"V","ZL"],[/zn\s*0?2\b|wörgl/i,"T","ZL"],[/zn\s*0?3\b|marchtr/i,"SO","ZL"],[/zn\s*0?4\s*w|eberg/i,"WN","ZL"],[/zn\s*0?4\b|pölten/i,"WN","ZL"],
+  [/zn\s*0?5\b|graz/i,"ST","ZL"],[/zn\s*0?6\b|maria/i,"K","ZL"],[/billa|rewe|tkl/i,"WN","ZL"]];   // Billa Plus = Lieferadresse TKL 2355 Wiener Neudorf
+// Nur SPAR und Rewe/TKL (Billa) werden gerechnet – Käfer und Gurkerl haben einen eigenen Spediteur (Jasmin 28.10.2026)
+const FR_EIGEN=/k[äa]fer|gurkerl/i;
+function frSpalte(g,reg){ if(g==="G1"||g==="G2") return {SO:"SO",WN:"WN",V:"V"}[reg]||"S"; if(g==="G3") return {T:"T",K:"KS",ST:"KS"}[reg]||reg; return {T:"TK",K:"TK",ST:"ST"}[reg]||reg; }
+function frStaffel(n){ return n<=2?0:n<=5?1:n<=10?2:n<=15?3:n<=20?4:5; }
+// IFCO: sortenrein 44 Kisten (bis 4 Kisten einer anderen Sorte dazu), 1 Zwischenpalette 36, 2 Zwischenpaletten 32 · Karton: 68 GVE, nie mit IFCO gemischt
+function frPalettenIfco(mengen){ let n=0; const rest=[];
+  Object.values(mengen).forEach(q=>{ n+=Math.floor(q/44); if(q%44) rest.push(q%44); });
+  rest.sort((a,b)=>b-a);
+  while(rest.length){ let tot=rest.shift(), cap=44, sorten=1, bei=0; n++;
+    for(let i=0;i<rest.length;i++){ const r=rest[i];
+      if(r<=4 && bei+r<=4 && tot+r<=cap){ tot+=r; bei+=r; rest[i]=0; continue; }
+      if(sorten<3){ const nc=sorten===1?36:32, platz=nc-tot; if(platz>4){ const t=Math.min(r,platz); tot+=t; rest[i]-=t; sorten++; cap=nc; } } }
+    for(let i=rest.length-1;i>=0;i--) if(!rest[i]) rest.splice(i,1); rest.sort((a,b)=>b-a); }
+  return n; }
+function zFracht(v){ const IFCO={EH:1,P6:1,W6:1,P10:1,W10:1}, KART={KW6:1,KW10:1}, fluss={}, ohne=new Set();
+  const add=(ps,kunde,a,g)=>{ if(!g) return; a=String(a).split('#')[0]; if(!IFCO[a]&&!KART[a]) return;
+    if(FR_EIGEN.test(kunde)) return;   // eigener Spediteur
+    const z=FR_ZIEL.find(x=>x[0].test(kunde)); if(!z){ ohne.add(kunde); return; }
+    const k=ps+"|"+kunde, f=fluss[k]||(fluss[k]={ps,kunde,reg:z[1],art:z[2],ifco:{},karton:0});
+    if(IFCO[a]) f.ifco[a]=(f.ifco[a]||0)+g; else f.karton+=g; };
+  v.arts.forEach(a=>{ const B=v.bl[a]; if(!B) return;
+    B.staelle.forEach(x=>{ const s=v.S.find(s=>s.rows[a]&&s.rows[a].row===x.row);
+      if(s){ const z=s.zu[a]; if(z&&z.teile) Object.keys(z.teile).forEach(k=>add(s.packstelle||x.packstelle,k,a,z.teile[k])); }
+      else B.kunden.forEach((k,i)=>add(x.packstelle,k,a,Number(x.alloc[i])||0)); }); });
+  const zeilen=[]; let summe=0, pal=0;
+  Object.values(fluss).forEach(f=>{ const gr=FR_GRUPPE.find(x=>x[0].test(f.ps));
+    const nI=frPalettenIfco(f.ifco), nK=Math.ceil(f.karton/68), n=nI+nK;
+    let preis=null, kosten=null;
+    if(gr){ const tab=FR_TARIF[gr[1]][f.art], sp=frSpalte(gr[1],f.reg); preis=tab[sp]?tab[sp][frStaffel(n)]:null; if(preis!=null){ kosten=preis*n; summe+=kosten; } }
+    pal+=n; zeilen.push({...f, kisten:Object.values(f.ifco).reduce((t,q)=>t+q,0), nI, nK, n, preis, kosten, tarif:gr?gr[2]:"?"}); });
+  zeilen.sort((a,b)=>a.kunde.localeCompare(b.kunde)||String(a.ps).localeCompare(String(b.ps)));
+  return {zeilen, summe, pal, ohne:[...ohne]}; }
+const eur=x=>x==null?"–":x.toLocaleString("de-AT",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function zFrachtHtml(v){ const F=zFracht(v); if(!F.zeilen.length) return "";
+  let h='<div class="ztit">Frachtkosten (Schätzung)<span>'+F.pal+' Stellplätze · '+eur(F.summe)+' · Tarifblatt 2026 · Staffel je Packstelle → Empfänger</span></div><div style="overflow-x:auto"><table class="zt"><tr><th>Empfänger</th><th>Packstelle</th><th>IFCO Kisten</th><th>Karton GVE</th><th>Stellplätze</th><th>€ / Stellplatz</th><th>Kosten</th></tr>';
+  F.zeilen.forEach(z=>{ h+='<tr><td><b>'+esc(z.kunde)+'</b>'+(z.art==="SE"?' <small style="color:#988d7c">(sonst. Empf.)</small>':'')+'</td><td>'+esc(z.ps||"–")+' <small style="color:#988d7c">'+z.tarif+'</small></td><td>'+(z.kisten||"–")+'</td><td>'+(z.karton||"–")+'</td><td><b>'+z.n+'</b>'+(z.nI&&z.nK?' <small>('+z.nI+' IFCO + '+z.nK+' Karton)</small>':'')+'</td><td>'+eur(z.preis)+'</td><td><b>'+eur(z.kosten)+'</b></td></tr>'; });
+  h+='<tr><td><b>Summe</b></td><td></td><td></td><td></td><td><b>'+F.pal+'</b></td><td></td><td><b>'+eur(F.summe)+'</b></td></tr></table></div>';
+  h+='<div class="zhint" style="margin-top:6px">Gerechnet nur SPAR-ZN und Billa Plus (TKL Wiener Neudorf) · Käfer und Gurkerl: eigener Spediteur · IFCO: sortenrein 44 Kisten (bis 4 Kisten einer anderen Sorte), mit 1 Zwischenpalette 36, mit 2 Zwischenpaletten 32 · Karton 68 GVE, nie mit IFCO gemischt · lose Ware ohne Palettenberechnung'+(F.ohne.length?' · ohne Tarif (Adresse fehlt): '+esc(F.ohne.join(", ")):'')+'</div>';
+  return h; }
+
+
+/* ===== Master: Reiter Zuteilung ===== */
+let zState=null;
+function zTabs(t){ ["F","Z","B","V"].forEach(k=>{ $("#mt"+k).classList.toggle("on",t===k); $("#m"+k).style.display=t===k?"block":"none"; });
+  if(t==="Z"&&!zState) zLaden(naechsterTag()); if(t==="B") biTage(); if(t==="V") vbMaster(); }
+$("#mtF").onclick=()=>zTabs("F"); $("#mtZ").onclick=()=>zTabs("Z"); $("#mtB").onclick=()=>zTabs("B"); $("#mtV").onclick=()=>zTabs("V");
+/* ===== Master: Verpackungsbestellungen (Jasmin 02.12.2026) ===== */
+function vbZahl(n){ return String(n).replace(".",","); }
+async function vbMaster(){ const out=$("#mVOut"); out.innerHTML='<div class="msub">Lade …</div>';
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"vp_liste",pin:mPin()||""}),30000);
+  if(!a.ok){ out.innerHTML='<div class="si r">'+esc(a.error||"Fehler")+'</div>'; return; }
+  const karte=(x,offen)=>'<div class="mcard" style="border-left:5px solid '+(offen?'#1f6b45':'#cbbfa9')+'"><div class="top"><div class="who">'+esc(x.betrieb)+(x.packstelle?' <span style="font-weight:600;color:#988d7c;font-size:13px">· '+esc(x.packstelle)+'</span>':'')+'</div><div class="when">angefordert '+esc(x.eingang)+''+'</div></div>'+
+    '<div class="chg">'+x.pos.map(p=>'<span class="k"><b>'+vbZahl(p.menge)+'</b> '+esc(p.einheit)+'</span><span>'+esc(p.artikel)+' <small style="color:#988d7c">('+esc(p.nr)+')</small>'+
+      ' <span class="vbst '+esc(p.status==="erhalten"?"erhalten":p.status==="offen"?"offen":"versandt")+'">'+(p.status==="erhalten"?"✓ erhalten "+esc(p.erhalten):p.status==="offen"?"offen":"bestellt"+(p.versandt?" "+esc(p.versandt):""))+'</span></span>').join("")+
+    (x.bemerkung?'<span class="k">Bemerkung</span><span>'+esc(x.bemerkung)+'</span>':'')+'</div>'+
+    (offen&&x.pos.some(p=>p.status==="offen")?'<div class="acts"><button class="mbtn ok" type="button" data-vb="'+esc(x.id)+'">📦 Als bestellt markieren</button></div>':(offen?'<div class="msub" style="margin-top:4px">Bestellt – wartet auf Bestätigung durch den Landwirt.</div>':''))+'</div>';
+  out.innerHTML=(a.offen.length?a.offen.map(x=>karte(x,true)).join(""):'<div class="msub">Keine offenen Verpackungsbestellungen.</div>')+
+    (a.erledigt.length?'<div class="lbl" style="margin:18px 0 0">Zuletzt vom Landwirt bestätigt</div>'+a.erledigt.map(x=>karte(x,false)).join(""):'');
+  out.querySelectorAll("button[data-vb]").forEach(b=>b.onclick=async()=>{ b.disabled=true; b.textContent="Speichere …";
+    const r=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"vp_erledigt",pin:mPin()||"",id:b.dataset.vb}),30000);
+    if(!r.ok){ alert(r.error||"Fehler"); b.disabled=false; b.textContent="📦 Als bestellt markieren"; return; } vbMaster(); }); }
+
+/* ===== Master: Bestellimport „Lieferrückstände“ aus Modern Office (Jasmin 30.11.2026) ===== */
+let biState={rows:null,tag:null,res:null,entfernen:false,letzter:""};
+/* Bestellwoche unabhängig vom Wochentag: diese, nächste, übernächste Woche (Donnerstag als Kommissionierungstag) */
+function biAb(wo){ const h=new Date(); h.setHours(0,0,0,0); const wd=h.getDay()===0?7:h.getDay();
+  const d=new Date(h.getFullYear(),h.getMonth(),h.getDate()+(4-wd)+7*(wo==null?biState.wo:wo));
+  return {datum:("0"+d.getDate()).slice(-2)+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+d.getFullYear(),kw:isoWeek(d),date:d}; }
+function biTage(){ biState.tag="Do"; if(biState.wo==null) biState.wo=1;
+  $("#biTage").innerHTML=[0,1,2].map(w=>{ const ab=biAb(w); return '<button type="button" class="'+(w===biState.wo?'on':'')+'" data-w="'+w+'">KW '+ab.kw+'<small>'+["diese Woche","nächste Woche","übernächste"][w]+'</small></button>'; }).join("");
+  $("#biTage").querySelectorAll("button").forEach(b=>b.onclick=()=>{ biState.wo=+b.dataset.w; biState.res=null; $("#biOut").innerHTML=""; biTage(); }); }
+function biLib(){ return window.XLSX?Promise.resolve():new Promise((ok,err)=>{ const sc=document.createElement("script");
+  sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; sc.onload=ok; sc.onerror=()=>err(new Error("Excel-Leser konnte nicht geladen werden")); document.head.appendChild(sc); }); }
+/* Liste: Artikelüberschrift, dann Zeilen „1683/2026 · Datum · Adr.Nr. · Zuname · Ort · Auftragsmenge · Bestellnr.“ */
+function biParse(buf){ const wb=XLSX.read(buf,{type:"array"}), out=[]; let art="";
+  wb.SheetNames.forEach(n=>{ XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,defval:""}).forEach(r=>{
+    const v=r.map(x=>String(x).replace(/\s+/g," ").trim()).filter(x=>x!=="");
+    if(!v.length) return;
+    if(/^\d+\/\d{4}$/.test(v[0])){ if(art) out.push([v[0],art,v[2]||"",v[3]||"",v[4]||"",v[5]||"0",v[6]||""]); return; }
+    if(/^(auftrag|summe|lieferr|druckdatum|wanderhuhn|modern office|seite)/i.test(v[0])) return;
+    if(v.length>=2 && /[A-Z]{2}/.test(v[0]) && !/^\d/.test(v[0])) art=v[0]; }); });
+  return out; }
+async function biSenden(dry){ const d=biState.tag, ab=biAb(), alle=[], rows=biState.rows; let letzter="";
+  for(let i=0;i<rows.length;i+=20){ const last=i+20>=rows.length, q={token:CONFIG.token,action:"bestell_import",pin:mPin()||"",
+      tag:tagBasis(d),zielwoche:ab.kw,zieljahr:isoYear(ab.date),dry:dry?"1":"0",zeilen:JSON.stringify(rows.slice(i,i+20))};
+    if(last){ q.letzte="1"; q.alle=JSON.stringify(rows.map(r=>[r[0],r[1]])); q.entfernen=biState.entfernen?"1":"0"; }
+    const a=await sende(CONFIG.webhook,new URLSearchParams(q),60000);
+    if(!a.ok) return a; alle.push(...a.zeilen); letzter=a.letzterImport||letzter; }
+  return {ok:true,zeilen:alle,letzter}; }
+$("#biCheck").onclick=async()=>{ const f=$("#biFile").files[0], out=$("#biOut"); biState.entfernen=false;
+  if(!f){ out.innerHTML='<div class="si r" style="margin-top:12px">Bitte zuerst die Excel-Datei wählen.</div>'; return; }
+  if(!biState.tag){ out.innerHTML='<div class="si r" style="margin-top:12px">Bitte die Woche antippen.</div>'; return; }
+  out.innerHTML='<div class="msub" style="margin-top:12px">Lese Datei …</div>';
+  try{ await biLib(); biState.rows=biParse(await f.arrayBuffer()); }catch(e){ out.innerHTML='<div class="si r" style="margin-top:12px">'+esc(e.message||String(e))+'</div>'; return; }
+  if(!biState.rows.length){ out.innerHTML='<div class="si r" style="margin-top:12px">In der Datei wurden keine Auftragszeilen gefunden.</div>'; return; }
+  out.innerHTML='<div class="msub" style="margin-top:12px">Prüfe '+biState.rows.length+' Positionen gegen die Kommissionierung …</div>';
+  const a=await biSenden(true); if(!a.ok){ if(a.pin===false){ mShowPin("Bitte zuerst anmelden."); return; } out.innerHTML='<div class="si r" style="margin-top:12px">'+esc(a.error||"Fehler")+'</div>'; return; }
+  biState.res=a.zeilen; biState.letzter=a.letzter; biZeigen(false); };
+function biZeigen(fertig){ const z=biState.res, ab=biAb(), n={neu:0,"geändert":0,"unverändert":0,fehler:0,"entfällt":0}; z.forEach(o=>n[o.status]++);
+  const farbe={neu:"g","geändert":"o","unverändert":"","fehler":"r","entfällt":"r"};
+  let h='<div class="zhint">'+(fertig?'<b style="color:#1f6b45">✓ Übernommen</b> in ':'Vorschau für ')+DAYNAME[tagBasis(biState.tag)]+', '+ab.datum+' · KW '+ab.kw+': <b>'+n.neu+'</b> neu · <b>'+n["geändert"]+'</b> geändert · '+n["unverändert"]+' unverändert'+(n["entfällt"]?' · <b style="color:#9a3324">'+n["entfällt"]+' weggefallen</b>':'')+(n.fehler?' · <b style="color:#9a3324">'+n.fehler+' nicht zuordenbar</b>':'')+
+    (biState.letzter?'<br>Verglichen mit dem letzten Import vom <b>'+esc(biState.letzter)+'</b>.':'<br>Erster Import für diese Woche.')+'</div>';
+  /* kompakt fürs Handy: je Position eine Zeile */
+  const kurz=t=>/HERO/i.test(t)?"Ei Hero":/MOBIL/i.test(t)?"M 10er":/PREM\w*\s*0?6ER/i.test(t)?"P 6er":/PREM\w*\s*10ER/i.test(t)?"P 10er":/WIESE\s*0?6ER/i.test(t)?"W 6er":/WIESE\s*10ER/i.test(t)?"W 10er":t;
+  const kunde=(o,i)=>{ const r=biState.rows[i]||[]; return /spar/i.test(r[3]||"")?String(r[4]||o.kunde).replace(/\s*-\s*Puntigam/i,""):String(r[3]||o.kunde).replace(/\s*GmbH|\.at/gi,""); };
+  h+='<div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">'+z.map((o,i)=>'<div style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:13.5px">'+
+    '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><span><span class="si '+(farbe[o.status]||'')+'" style="display:inline-block;padding:1px 7px;font-size:11.5px;margin-right:6px">'+esc(o.status)+'</span><b>'+esc(kunde(o,i))+'</b> · '+esc(kurz(o.artikel))+'</span>'+
+    '<b style="white-space:nowrap">'+(o.alt!==undefined?esc(o.alt)+' → ':'')+esc(o.menge)+'</b></div>'+
+    '<div style="color:var(--muted);font-size:11.5px;margin-top:2px">Auftrag '+esc(o.auftrag)+(o.bestellnr?' · Best.-Nr. '+esc(o.bestellnr):'')+(o.tag?' · '+esc(o.tag):'')+(o.zelle?' · Zelle '+esc(o.zelle):'')+(o.hinweis&&o.status==="geändert"?' · <b>'+esc(o.hinweis)+'</b>':'')+'</div>'+
+    (o.text?'<div style="color:#9a3324;font-size:12px;margin-top:2px">'+esc(o.text)+'</div>':'')+'</div>').join("")+'</div>';
+  if(!fertig && n["entfällt"]) h+='<label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:13.5px"><input type="checkbox" id="biWeg"'+(biState.entfernen?' checked':'')+' style="width:20px;height:20px;margin-top:1px"> <span>Weggefallene Positionen ('+n["entfällt"]+') auch aus der Kommissionierung <b>entfernen</b>. Nur anhaken, wenn sie storniert sind – nicht, wenn sie schon geliefert wurden.</span></label>';
+  const anz=n.neu+n["geändert"]+(biState.entfernen?n["entfällt"]:0);
+  if(!fertig && (n.neu+n["geändert"]+n["entfällt"])>0) h+='<button type="button" class="mbtn ok" id="biGo" style="width:100%;margin-top:12px"'+(anz?'':' disabled')+'>Übernehmen ('+n.neu+' neu, '+n["geändert"]+' geändert'+(biState.entfernen&&n["entfällt"]?', '+n["entfällt"]+' entfernen':'')+')</button>';
+  if(n.fehler) h+='<div class="zhint">Nicht zuordenbare Zeilen bitte von Hand eintragen oder mir die Zuordnung sagen.</div>';
+  $("#biOut").innerHTML=h;
+  const weg=$("#biWeg"); if(weg) weg.onchange=async()=>{ biState.entfernen=weg.checked; $("#biOut").insertAdjacentHTML("beforeend",'<div class="msub" style="margin-top:8px">Aktualisiere Vorschau …</div>');
+    const a=await biSenden(true); if(a.ok){ biState.res=a.zeilen; biState.letzter=a.letzter; } biZeigen(false); };
+  const go=$("#biGo"); if(go) go.onclick=async()=>{ if(!confirm("Bestellungen in die Kommissionierung "+DAYNAME[tagBasis(biState.tag)]+", "+ab.datum+" schreiben?")) return;
+    go.disabled=true; go.textContent="Schreibe …"; const a=await biSenden(false);
+    if(!a.ok){ go.disabled=false; go.textContent="Übernehmen"; $("#biOut").insertAdjacentHTML("beforeend",'<div class="si r" style="margin-top:12px">'+esc(a.error||"Fehler")+'</div>'); return; }
+    biState.res=a.zeilen; biState.letzter=a.letzter; biZeigen(true); }; }
+function zTageRender(akt){ $("#zTage").innerHTML=DAYS.map(d=>{ const ab=abholung(d);
+    return '<button type="button" class="'+(d===akt?'on':'')+'" data-d="'+d+'">'+d+'<small>'+ab.date.getDate()+'.'+(ab.date.getMonth()+1)+'. · KW '+ab.kw+'</small></button>'; }).join("");
+  $("#zTage").querySelectorAll("button").forEach(b=>b.onclick=()=>zLaden(b.dataset.d)); }
+async function zLaden(tag){ zTageRender(tag); const ab=abholung(tag);
+  $("#zOut").innerHTML='<div class="msub" style="margin-top:12px">Lade Kommissionierung KW '+ab.kw+' · '+DAYNAME[tag]+' …</div>';
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"zuteilung_daten",pin:mPin()||"",tag,zielwoche:ab.kw,zieljahr:isoYear(ab.date)}),40000);
+  if(!a.ok){ if(a.pin===false){ mShowPin("Bitte zuerst anmelden."); return; } $("#zOut").innerHTML='<div class="si r" style="margin-top:12px">'+esc(a.error||"Fehler")+'</div>'; return; }
+  zState={tag,ab,data:a,v:zVorschlag(a,{vp:VP, fehlt:zFehlt()})}; zRender(); }
+function zFehlt(){ const out={}; (window._matOffen||[]).filter(x=>x.status==="offen" && /keine/.test(x.stand)).forEach(x=>{ const c=x.code==="ST30"?"LML":x.code; (out[x.betrieb]=out[x.betrieb]||[]).push(c); }); return out; }
+const ZKURZ={EH:"Ei Hero",LML:"M+L lose",KW6:"Karton W6",KW10:"Karton W10",P6:"P 6er",W6:"W 6er",P10:"P 10er",W10:"W 10er"};
+function zRender(){ const {tag,data,v}=zState, fin=data.finals||[], arts=v.arts; let h='';
+  const ueb=fin.find(f=>f.zuteilung);
+  h+='<div class="msub" style="margin-top:12px">'+esc(data.datei)+' · Reiter AL '+tag+' · '+fin.length+' Stall-Meldung'+(fin.length===1?'':'en')+' aus der App ('+fin.filter(f=>f.art==='final').length+' final)'+(ueb?' · '+esc(ueb.zuteilung):'')+'</div>';
+  if(fin.length){ const G={}; fin.forEach(f=>{ const g=(G[f.betrieb]=G[f.betrieb]||{ps:f.packstelle,st:[],P:0,W:0,fin:0,zeit:""}); g.st.push(f.stall); g.P+=Number(f.p)||0; g.W+=Number(f.w)||0; if(f.art==='final') g.fin++; });
+    const tP=Object.values(G).reduce((t,g)=>t+g.P,0), tW=Object.values(G).reduce((t,g)=>t+g.W,0);
+    h+='<div class="ztit">Gemeldete Prognosen<span>'+Object.keys(G).length+' Betriebe · Summe Premium '+fmt(tP)+' · Wiese '+fmt(tW)+'</span></div><div style="overflow-x:auto"><table class="zt"><tr><th>Landwirt</th><th>Packstelle</th><th>Ställe</th><th>Premium</th><th>Wiese</th><th>Stand</th></tr>'+
+      Object.keys(G).sort((a,b)=>String(G[a].ps).localeCompare(String(G[b].ps))||a.localeCompare(b)).map(n=>{ const g=G[n];
+        return '<tr><td><b>'+esc(n)+'</b></td><td>'+esc(g.ps)+'</td><td>'+g.st.join(", ")+'</td><td>'+fmt(g.P)+'</td><td>'+fmt(g.W)+'</td><td>'+(g.fin?'<b style="color:#1f6b45">final</b>':'<span style="color:#b26a12">Prognose</span>')+'</td></tr>'; }).join("")+
+      '<tr><td><b>Summe</b></td><td></td><td></td><td><b>'+fmt(tP)+'</b></td><td><b>'+fmt(tW)+'</b></td><td></td></tr></table></div>'; }
+  if(!fin.length){ $("#zOut").innerHTML=h+'<div class="mempty">Für diesen Liefertag gibt es noch keine Meldung aus der App. Sobald Landwirte ihre Prognose abgeben, kommissioniert die KI und der Vorschlag erscheint hier.</div>'; return; }
+  const autoF=fin.filter(f=>/^automatisch/i.test(f.zuteilung)), bestF=fin.filter(f=>/^bestätigt/i.test(f.zuteilung));
+  if(autoF.length) h+='<div class="si o" style="margin-top:10px">📦 <b>Automatisch zugeteilt</b> ('+esc(autoF[0].zuteilung.replace(/^automatisch\s*/i,'').replace(/ – .*/,''))+') – steht gelb markiert in AL '+tag+', <b>noch nicht bestätigt</b>.'+
+     '<button class="mbtn ok" id="zOk" type="button" style="width:100%;margin-top:8px">✓ Kommissionierung absegnen</button></div>';
+  else if(bestF.length) h+='<div class="si g" style="margin-top:10px">✓ Zuteilung <b>bestätigt</b> ('+esc(bestF[0].zuteilung.replace(/^bestätigt\s*/i,''))+').</div>';
+  v.warn.forEach(w=>h+='<div class="si o" style="margin-top:8px">⚠️ '+esc(w)+'</div>');
+  const ohneBestellung=arts.every(a=>!v.bedarf[a].some(k=>k.bestellt>0));
+  if(ohneBestellung) h+='<div class="si r" style="margin-top:8px">In dieser Wochendatei sind noch <b>keine Bestellmengen</b> eingetragen – ohne Bestellung kann nichts zugeteilt werden.</div>';
+  // 1) Mengeneinteilung je Landwirt – das, was der Landwirt verpacken soll (= Spalten Q–AC in AL '+tag)
+  const B={}; v.S.forEach(s=>{ const b=(B[s.betrieb]=B[s.betrieb]||{ps:s.packstelle,st:[],P:0,W:0,rP:0,rW:0,sum:{}});
+    b.st.push(s.nr); b.P+=s.start.P; b.W+=s.start.W; b.rP+=s.eier.P; b.rW+=s.eier.W; arts.forEach(a=>{ if(s.zu[a]) b.sum[a]=(b.sum[a]||0)+s.zu[a].g; }); });
+  h+='<div class="ztit">Mengeneinteilung je Landwirt<span>so steht es in der Kommissionierung · GVE je Artikel · lose in Stück</span></div><div style="overflow-x:auto"><table class="zt"><tr><th>Landwirt</th><th>Eier P / W</th>'+
+     arts.map(a=>'<th>'+ZKURZ[zsBasis_(a)]+(/#2$/.test(a)?' (2)':'')+'</th>').join("")+'<th>Rest P / W</th></tr>';
+  Object.keys(B).forEach(n=>{ const b=B[n];
+    h+='<tr><td><b>'+esc(n)+'</b><br><small style="color:#988d7c">'+esc(b.ps)+' · St. '+b.st.join(", ")+'</small></td><td>'+fmt(b.P)+' / '+fmt(b.W)+'</td>'+
+       arts.map(a=>'<td>'+(b.sum[a]?'<b>'+b.sum[a]+'</b>':'<span style="color:#cbbfae">–</span>')+'</td>').join("")+
+       '<td>'+fmt(b.rP)+' / '+fmt(b.rW)+'</td></tr>'; });
+  h+='</table></div>';
+  h+=zFrachtHtml(v);   // Frachtkosten je Empfänger (nur Anzeige)
+  // 2) Je Artikel: Filialen
+  arts.forEach(a=>{ const K=v.bedarf[a]; const zuS=K.reduce((t,k)=>t+k.zu.reduce((u,x)=>u+x.g,0),0);
+    if(!K.some(k=>k.bestellt>0) && !zuS) return;
+    const sO=K.reduce((t,k)=>t+k.offen,0);
+    h+='<div class="ztit">'+esc(ZNAME[zsBasis_(a)]+(/#2$/.test(a)?' – 2. Bereich':''))+'<span>noch offen '+sO+(a==="LML"?' Stück':' GVE')+' · Vorschlag '+zuS+'</span></div>'+
+       '<table class="zt"><tr><th>Kunde</th><th>bestellt</th><th>schon geplant</th><th>Vorschlag aus App-Ställen</th><th>Quote</th></tr>';
+    K.forEach(k=>{ const z=k.zu.reduce((u,x)=>u+x.g,0), q=k.bestellt?Math.round((k.fremd+z)/k.bestellt*100):100;
+      if(!k.bestellt && !z) return;
+      h+='<tr><td><b>'+esc(k.name)+'</b></td><td>'+k.bestellt+'</td><td>'+k.fremd+'</td><td>'+
+        (k.zu.length?k.zu.map(x=>'<span class="zs">St. '+esc(x.s.nr)+' '+esc(x.s.betrieb)+' · '+x.g+'</span>').join(""):'<span style="color:#988d7c">–</span>')+
+        '</td><td class="'+(q>=100?'qok':'qlow')+'">'+(k.bestellt?q+' %':'–')+'</td></tr>'; });
+    h+='</table>'; });
+  h+='<div class="zhint"><b>Regeln:</b> 1) Regel-Kunden (Käfer, Gurkerl, Oberndorf, €-Park, Lehen, Zaltech) und alle Kunden außer SPAR-ZN zu 100 % (Billa bis 300 GVE) – für Wiese dürfen Premium-Eier genommen werden · '+
+     '2) SPAR-ZN frachtoptimiert über alle Artikel: Tarifblatt 2026, Mindestmenge 16 Kisten je Stellplatz, Packstellen getrennt, bei Knappheit annähernd gleiche Quote je ZN (±8 Kisten) · '+
+     'rot markierte Felder in AL = Stall kann den Artikel nicht verpacken · bereits verpackte Ware zuerst · nie überliefern · von Hand geplante Ställe bleiben unverändert.'+(v.stellplaetze?' <b>Fracht SPAR ca. '+fmt(v.fracht)+' € · '+v.stellplaetze+' Stellplätze.</b>':'')+'</div>'+
+     '<button class="mbtn ok" id="zGo" type="button" style="width:100%;margin-top:12px"'+(ohneBestellung?' disabled':'')+'>↻ Neu berechnen &amp; übernehmen (gilt als bestätigt)</button><div id="zMsg" class="msub" style="margin-top:8px"></div>';
+  $("#zOut").innerHTML=h; $("#zGo").onclick=zUebernehmen; if($("#zOk")) $("#zOk").onclick=zBestaetigen; }
+async function zUebernehmen(){ const {tag,ab,v}=zState;
+  if(!confirm("Vorschlag für "+DAYNAME[tag]+", "+ab.datum+" in die Kommissionierung schreiben?\n\nGeschrieben werden nur die Zeilen der Ställe mit finaler App-Meldung (verfügbar + Filiale).")) return;
+  const b=$("#zGo"); b.disabled=true; b.textContent="Schreibe …";
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"zuteilung_schreiben",pin:mPin()||"",tag,zielwoche:ab.kw,zieljahr:isoYear(ab.date),plan:JSON.stringify(v.plan)}),60000);
+  if(!a.ok){ b.disabled=false; b.textContent="✓ Vorschlag in die Kommissionierung übernehmen"; $("#zMsg").innerHTML='<span style="color:#9a3324">Nicht übernommen: '+esc(a.error||"Fehler")+'</span>'; return; }
+  $("#zMsg").innerHTML='<span style="color:#1f6b45;font-weight:700">✓ Übernommen – '+a.zeilen+' Zeilen in der Kommissionierung, Details im App-Log.</span>';
+  setTimeout(()=>zLaden(tag),1500); }
+
+/* ===== Automatische Zuteilung bestätigen (21.10.2026) ===== */
+function mZutCard(x){ return '<div class="mcard" style="border-left:5px solid #2f9e63"><div class="top"><div class="who">'+(DAYNAME[x.tag]||esc(x.tag))+', '+esc(deD(x.abholung))+' <span style="font-weight:600;color:#988d7c;font-size:13px">· KW '+esc(x.kw)+'</span></div><div class="when">automatisch '+esc(deD(x.zeit,true))+'</div></div>'+
+  '<div class="chg"><span class="k">Ställe</span><span>'+esc(x.staelle)+'</span><span class="k">Einteilung</span><span>'+esc(x.text).replace(/ · /g,'<br>')+'</span></div>'+
+  '<div class="zhint" style="margin:0 0 10px">Steht bereits gelb markiert in AL '+esc(x.tag)+'. Mit „Bestätigen“ wird die Markierung entfernt.</div>'+
+  '<div class="acts"><button class="mbtn ok" type="button" data-act="zuteilung_bestaetigen" data-id="'+esc(x.id)+'">✓ Absegnen</button><button class="mbtn no" type="button" data-zeige="'+esc(x.tag)+'" style="color:#211c17;border-color:var(--line)">Ansehen</button></div></div>'; }
+async function zBestaetigen(){ const {tag,ab}=zState; const b=$("#zOk"); if(b){ b.disabled=true; b.textContent="Bestätige …"; }
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"zuteilung_bestaetigen",pin:mPin()||"",tag,zielwoche:ab.kw,zieljahr:isoYear(ab.date)}),45000);
+  if(!a.ok){ alert("Nicht bestätigt:\n"+(a.error||"Fehler")); if(b){ b.disabled=false; b.textContent="✓ Zuteilung bestätigen"; } return; }
+  zLaden(tag); mLoad(); }
+/* ===== Packstellen-Liste (Jasmin 12.11.2026): was die Zulieferbetriebe gemeldet haben, inkl. Ovum-Nummer – aktualisiert sich jede Minute ===== */
+let PK_TIMER=null;
+/* Datum immer deutsch: 14.12.2026 bzw. 16.11.2026 20:09 – auch wenn der Server ein Date-Objekt als Text liefert („Mon Dec 14 2026 …“) */
+const MON3={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+function deD(v, zeit){ const s=String(v==null?"":v).replace(/^'/,"").trim(); if(!s) return "";
+  const p2=n=>("0"+n).slice(-2);
+  let m=s.match(/^[A-Z][a-z]{2} ([A-Z][a-z]{2}) (\d{1,2}) (\d{4})(?: (\d{2}):(\d{2}))?/);
+  if(m&&MON3[m[1]]) return p2(m[2])+"."+p2(MON3[m[1]])+"."+m[3]+(zeit&&m[4]?" "+m[4]+":"+m[5]:"");
+  m=s.match(/^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?/);
+  if(m) return m[3]+"."+m[2]+"."+m[1]+(zeit&&m[4]?" "+m[4]+":"+m[5]:"");
+  return s; }
+function pkTagDruck(btn){ const g=btn.closest(".pgrp"); document.body.classList.add("printone"); g.classList.add("printme");
+  const fertig=()=>{ document.body.classList.remove("printone"); g.classList.remove("printme"); window.removeEventListener("afterprint",fertig); };
+  window.addEventListener("afterprint",fertig); window.print(); setTimeout(fertig,60000); }
+async function pkLoad(ps, pre){ pre=pre||"pk"; const T=$("#"+pre+"Titel")||{set textContent(v){}}, SUB=$("#"+pre+"Sub"), LST=$("#"+pre+"List");
+  clearTimeout(PK_TIMER); const weiter=()=>{ PK_TIMER=setTimeout(()=>{ if(pre==="pk"||document.body.classList.contains("pkmode")) pkLoad(ps,pre); },60000); };
+  if(!ps){ T.textContent="Packstelle wählen"; SUB.textContent="";
+    LST.innerHTML=CONFIG.packstellen.map(x=>'<a class="pk" href="?packstelle='+encodeURIComponent(x)+'">'+esc(x)+'</a>').join(""); return; }
+  T.textContent="Packstelle "+ps;
+  const kws=[...new Set([isoWeek(new Date())].concat(DAYS.map(d=>abholung(d).kw), DAYS.map(d=>abholung(d+"+").kw)))].sort((a,b)=>a-b);
+  const a=await sende(CONFIG.webhook,new URLSearchParams({token:CONFIG.token,action:"packstelle",packstelle:ps,kws:kws.join(","),jahr:new Date().getFullYear()}),45000);
+  if(!a.ok){ SUB.innerHTML='<span style="color:#9a3324">'+esc(a.error||"Keine Verbindung")+'</span>'; weiter(); return; }
+  const heute=new Date(); heute.setHours(0,0,0,0);
+  const dat=t=>{ const m=String(t).replace(/^'/,"").match(/(\d+)\.(\d+)\.(\d{4})/); return m?new Date(+m[3],m[2]-1,+m[1]):null; };
+  const Z=(a.zeilen||[]).filter(z=>{ const d=dat(z.abholung); return !d||d>=heute; });
+  SUB.textContent="Stand "+a.jetzt+" · aktualisiert sich jede Minute · KW "+kws.join(" / ")+(a.fehlt&&a.fehlt.length?" · keine Wochendatei für KW "+a.fehlt.join(", "):"");
+  if(!Z.length){ LST.innerHTML='<div class="mempty">Noch keine Meldungen für die nächsten Liefertage.</div>'; weiter(); return; }
+  const G={}; Z.forEach(z=>{ const k=String(z.abholung).replace(/^'/,""); (G[k]=G[k]||[]).push(z); });
+  const vkZeilen=v=>String(v||"").split(",").filter(x=>x).map(x=>{ const m=x.split("="); return m[1]+"× "+(VKLBL[m[0]]||m[0]); });
+  /* jeder Tag einzeln druckbar (Jasmin 18.11.2026) */
+  LST.innerHTML=Object.keys(G).sort((x,y)=>dat(x)-dat(y)).map(k=>'<div class="pgrp"><div class="pday"><span>'+esc((DAYNAME[G[k][0].tag]||G[k][0].tag)+", "+k)+' · '+G[k].length+' Meldung'+(G[k].length===1?'':'en')+'</span><button type="button" class="pdp" onclick="pkTagDruck(this)">🖨️ Diesen Tag drucken</button></div>'+
+    G[k].sort((x,y)=>String(x.betrieb).localeCompare(String(y.betrieb))||(+x.stall)-(+y.stall)).map(z=>{ const fin=z.art!=="prognose";
+      return '<div class="prow'+(fin?' fin':'')+'"><div class="h"><span>'+esc(z.betrieb)+(z.stall?' · Stall '+esc(z.stall):'')+'</span><span style="color:'+(fin?'#1f6b45':'#b26a12')+'">'+(fin?'final':'Prognose')+'</span></div>'+
+        /* Reihenfolge (Michael 16.11.2026): MHD → Ovum-Nummer → je Artikel eine Zeile */
+        '<div class="m">'+(z.mhd?'📅 MHD <b>'+esc(deD(z.mhd))+'</b><br>':'')+
+        (z.ovum?'<span class="ov">🧾 Ovum '+esc(z.ovum)+'</span><br>':(fin?'<span style="color:#9a3324">🧾 Ovum-Nummer fehlt</span><br>':''))+
+        (fin&&z.verpackt ? vkZeilen(z.verpackt).map(t=>'📦 '+esc(t)).join('<br>')
+                         : '🥚 Premium <b>'+fmt(+z.p||0)+'</b> Stück<br>🌿 Wiesen <b>'+fmt(+z.w||0)+'</b> Stück')+
+        '<br><small style="color:var(--muted)">gemeldet '+esc(deD(z.zeit,true))+'</small></div></div>'; }).join("")+'</div>').join("");
+  weiter(); }
+/* Reiter „Packstelle“ in der App (Jasmin 12.11.2026): alle Meldungen aus einem Pool, standardmäßig die Packstelle des eigenen Betriebs */
+function pkReiter(an){ document.body.classList.toggle("pkmode",an); $("#btnK").classList.toggle("on",an);
+  if(!an) return; $("#btnP").classList.remove("on"); $("#btnF").classList.remove("on");
+  const sel=$("#pkSel"); if(!sel.options.length){ sel.innerHTML=CONFIG.packstellen.map(x=>'<option>'+esc(x)+'</option>').join(""); sel.onchange=()=>{ $("#pkiList").innerHTML=""; $("#pkiSub").textContent="Lade Meldungen …"; pkLoad(sel.value,"pki"); }; }
+  const eigen=(state.farm&&farmOf().packstelle)||$("#ps").value; if(eigen && !sel.dataset.gesetzt){ sel.value=eigen; sel.dataset.gesetzt=1; }
+  $("#pkiSub").textContent="Lade Meldungen …"; pkLoad(sel.value,"pki"); }
+$("#btnK").onclick=()=>pkReiter(true);
+(function init(){ const p=new URLSearchParams(location.search);
+  { const tr=document.getElementById("testReset"); if(tr) tr.onclick=e=>{ e.preventDefault(); if(!confirm("Alle Testdaten auf diesem Handy löschen?")) return;
+      try{ Object.keys(localStorage).filter(k=>k.indexOf("TEST_")===0).forEach(k=>localStorage.removeItem(k)); }catch(x){} location.reload(); }; }
+  /* Testversion: kein Master-Zugang */
+  if(p.has("packstelle")){ document.body.classList.add("ispack"); pkLoad(p.get("packstelle")||""); return; }
+  let q=(p.get("betrieb")||p.get("b")||"").trim()||ls("wh_farm")||"";
+  const keys=Object.keys(CONFIG.farms);
+  const hit=keys.find(k=>k.toLowerCase()===q.toLowerCase())||keys.find(k=>q&&k.toLowerCase().startsWith(q.toLowerCase()));
+  const now=new Date();
+  $("#kw").textContent="Heute "+now.getDate()+". "+MONTHS[now.getMonth()]+" · Meldung für die nächste Abholung";
+  {const m=new Date(now.getFullYear(),now.getMonth(),now.getDate()+CONFIG.mhdTageStandard);$("#mhd").value=m.getFullYear()+"-"+("0"+(m.getMonth()+1)).slice(-2)+"-"+("0"+m.getDate()).slice(-2);}
+  buildPS(); renderDays(); buildPicker(); setMode("prognose");
+  if(hit){setFarm(hit);} else {$("#pick").classList.add("show");} })();
+</script></body></html>
